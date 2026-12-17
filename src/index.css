@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Geist:wght@100..900&family=PT+Mono&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -11,61 +10,64 @@
 /* webild:theme-ai */
 :root {
   --primary-cta: #a48960;
-  --primary-cta-text: #282622;
-  --secondary-cta: #e8dfd0;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #eae6df;
   --secondary-cta-text: #202421;
-  --background-accent: #362000;
+  --background-accent: #a48960;
 
-  --background: #f5f3ee;
+  --background: #faf8f5;
   --foreground: #202421;
-  --card: #e7e5e0;
+  --card: #f3efe6;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--primary-cta);
-  --primary-foreground: var(--primary-cta-text);
+  --primary-foreground: #ffffff;
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #e7e5e0;
-  --muted-foreground: #5e625f;
-  --accent: var(--background-accent);
-  --accent-foreground: #888d89;
-  --deep: #acb1ad;
-  --deep-foreground: #23211d;
-  --destructive: #fb6b3c;
-  --destructive-foreground: #052424;
-  --border: #d6d4cf;
-  --input: #d6d4cf;
+  --muted: #eee9e0;
+  --muted-foreground: #63615a;
+  --accent: #a48960;
+  --accent-foreground: #ffffff;
+  --deep: #e8e3d8;
+  --deep-foreground: #202421;
+  --destructive: #d9534f;
+  --destructive-foreground: #ffffff;
+  --border: #e3ded5;
+  --input: #e3ded5;
   --ring: var(--primary-cta);
+  --tint-1: #dfd8cb;
+  --tint-2: #f4efdf;
+  --tint-3: #f7f3e8;
 
-  --font-heading: "Cormorant Garamond", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Source Serif 4", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "Geist Mono", ui-monospace, Menlo, monospace;
+  --font-heading: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "PT Mono", ui-monospace, Menlo, monospace;
   --heading-weight: 400;
   --heading-tracking: -0.04em;
-  --heading-leading: 1;
-  --text-display: clamp(3.625rem, 3.06rem + 2.32vw, 5.25rem);
-  --text-h1: clamp(2.5rem, 1.8rem + 2.857vw, 4.375rem);
-  --text-h2: clamp(1.875rem, 1.457rem + 1.714vw, 3rem);
-  --text-h3: clamp(1.5rem, 1.256rem + 1vw, 2.156rem);
-  --text-body-lg: clamp(1.125rem, 1.009rem + 0.476vw, 1.4375rem);
-  --text-body: clamp(1rem, 0.953rem + 0.19vw, 1.125rem);
-  --text-small: clamp(0.875rem, 0.851rem + 0.095vw, 0.9375rem);
+  --heading-leading: 1.05;
+  --text-display: clamp(2.5rem, 1.664rem + 3.429vw, 4.75rem);
+  --text-h1: clamp(2.5rem, 1.664rem + 3.429vw, 4.75rem);
+  --text-h2: clamp(2.25rem, 1.6rem + 2.667vw, 4rem);
+  --text-h3: clamp(1.5rem, 1.221rem + 1.143vw, 2.25rem);
+  --text-body-lg: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+  --text-body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);
+  --text-small: 0.9375rem;
   --text-label: 0.8125rem;
-  --label-tracking: 0.18em;
+  --label-tracking: 0em;
   --label-case: uppercase;
 
-  --gutter: clamp(1.25rem, 0.3625rem + 3.646vw, 3.5rem);
+  --gutter: 1rem;
   --max-w: 1280px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
-  --section-space: clamp(5rem, 4.6rem + 1.1vw, 5.625rem);
-  --gap: clamp(1.25rem, 1.11rem + 0.57vw, 1.625rem);
+  --section-space: clamp(6.25rem, 4.857rem + 5.714vw, 10rem);
+  --gap: 1rem;
   --grid-columns: 12;
 
-  --radius: 0.5rem;
-  --radius-card: 1.5rem;
-  --radius-button: 0.5rem;
-  --radius-image: 0.75rem;
+  --radius: 0.1875rem;
+  --radius-card: 0.125rem;
+  --radius-button: 999px;
+  --radius-image: 0rem;
 
   --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-in-out: cubic-bezier(0.52, 0, 0, 1);
@@ -73,7 +75,6 @@
   --dur-base: 0.7s;
   --dur-slow: 1.2s;
   --reveal-distance: 2rem;
-
 }
 
 @theme inline {
@@ -123,14 +124,19 @@
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "Source Serif 4", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: var(--font-body);
     font-weight: 400;
     letter-spacing: -0.01em;
     min-height: 100vh;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: "Cormorant Garamond", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
@@ -147,16 +153,16 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.625rem;
-    padding: 0.5rem min(1.458vw, 2.333rem);
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
     border-radius: var(--radius-button);
-    font-family: var(--font-label);
-    font-size: 0.6875rem;
-    font-weight: 600;
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 400;
     line-height: 1.2;
-    letter-spacing: 0.1125rem;
+    letter-spacing: -0.01em;
     text-align: center;
-    text-transform: var(--label-case);
+    text-transform: none;
     white-space: nowrap;
     cursor: pointer;
     transition:
@@ -173,7 +179,7 @@
     width: calc(100% + 2px);
     height: calc(100% + 2px);
     z-index: -1;
-    background: var(--primary);
+    background: var(--foreground);
     clip-path: inset(100% 0 0 0);
     transition: clip-path var(--dur-base) var(--ease-out);
   }
@@ -195,31 +201,48 @@
     clip-path: inset(0 0 0 0);
   }
 
+  .btn-pair > .btn-primary,
+  .btn-pair > .btn-secondary,
+  .btn-pair:hover > .btn-primary,
+  .btn-pair:hover > .btn-secondary,
+  .btn-pair:focus-visible > .btn-primary,
+  .btn-pair:focus-visible > .btn-secondary {
+    transition: color var(--dur-base) var(--ease-out);
+  }
+
+  .btn-pair > .btn-primary::before,
+  .btn-pair > .btn-secondary::before {
+    transition: clip-path var(--dur-base) var(--ease-out);
+  }
+
+  .btn-pair > .btn-primary > svg,
+  .btn-pair > .btn-secondary > svg {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .btn-pair:hover > .btn-primary::before,
+  .btn-pair:hover > .btn-secondary::before,
+  .btn-pair:focus-visible > .btn-primary::before,
+  .btn-pair:focus-visible > .btn-secondary::before {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .btn-pair:hover > .btn-primary,
+  .btn-pair:focus-visible > .btn-primary {
+    background-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-pair:hover > .btn-secondary,
+  .btn-pair:focus-visible > .btn-secondary {
+    background-color: var(--foreground);
+    color: var(--foreground);
+  }
+
   .btn-label {
     position: relative;
     display: inline-block;
     margin: 0;
-  }
-
-  .btn-label::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -0.1875rem;
-    width: 100%;
-    height: 1px;
-    background-color: currentColor;
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
-  .btn-primary:hover .btn-label::after,
-  .btn-secondary:hover .btn-label::after,
-  .btn-primary:focus-visible .btn-label::after,
-  .btn-secondary:focus-visible .btn-label::after {
-    transform: scaleX(1);
-    transform-origin: left center;
   }
 
   .btn-primary {
@@ -233,13 +256,17 @@
   }
 
   .btn-secondary {
-    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    background: var(--card);
     color: var(--foreground);
+  }
+
+  .btn-secondary::before {
+    background: var(--accent);
   }
 
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
-    color: var(--accent);
+    color: var(--accent-foreground);
   }
 
   .btn-link {
@@ -300,11 +327,6 @@
   }
 
   [data-card="deep"] .kit-card {
-    --foreground: var(--deep-foreground);
-    --card-foreground: var(--deep-foreground);
-    --muted-foreground: #5e625f;
-    --primary: #a48960;
-    --border: #d6d4cf;
     background: var(--deep);
     color: var(--deep-foreground);
   }
@@ -341,12 +363,33 @@
   }
 }
 
+[data-tone="deep"] {
+  --background: var(--deep);
+  --foreground: var(--deep-foreground);
+  --card: var(--tint-1);
+  --card-foreground: var(--deep-foreground);
+  --primary: var(--primary-cta);
+  --primary-foreground: #ffffff;
+  --secondary: color-mix(in srgb, var(--foreground) 10%, var(--deep));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 8%, var(--deep));
+  --muted-foreground: color-mix(in srgb, var(--foreground) 62%, var(--deep));
+  --border: color-mix(in srgb, var(--foreground) 16%, var(--deep));
+  --input: color-mix(in srgb, var(--foreground) 30%, var(--deep));
+  --ring: var(--primary-cta);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+[data-section][data-tone="deep"] > * {
+  background-color: var(--background);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn-primary,
   .btn-secondary,
   .btn-primary::before,
   .btn-secondary::before,
-  .btn-label::after,
   .btn-link,
   .kit-card {
     transition: none;
