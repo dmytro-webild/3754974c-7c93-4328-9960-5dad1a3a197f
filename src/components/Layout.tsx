@@ -8,7 +8,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarGlassPlate
           brand="Hoffman Builder"
-          logoSrc="https://hoffmanbuilder.com/wp-content/uploads/2023/09/H_B_logo_2-removebg-preview.png"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797540901574-ji1d6skt.png"
           navItems={[
             { name: "About", href: "/#about" },
             { name: "Services", href: "/#services" },
@@ -29,7 +29,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterNotchReveal
           brand="Hoffman Builder"
-          logoSrc="https://hoffmanbuilder.com/wp-content/uploads/2023/09/H_B_logo_2-removebg-preview.png"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797540901574-ji1d6skt.png"
           note="Residential and commercial construction, built on quality and trust."
           columns={[
             {
