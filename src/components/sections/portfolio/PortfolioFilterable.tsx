@@ -46,8 +46,8 @@ const PROPERTIES: PropertyGroup[] = [
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991860-ne5qx51j.jpg", caption: "Dining Room & Custom Wet Bar Area", tag: "1_hl7a5134" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991858-s4yvsx62.jpg", caption: "Executive Office with Coffered Ceiling", tag: "8_hl7a5152" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991861-ennkoyb2.jpg", caption: "Luxury Spa Primary Bathroom with Tub & Double Vanity", tag: "16_hl7a5179" },
-      { src: "photo://17 Rodeo luxury residence open living space 3_hl7a5140", caption: "Main Living Area & Architectural Details", tag: "3_hl7a5140" },
-      { src: "photo://17 Rodeo architectural detail framing finish 12_hl7a5167", caption: "Custom Trimwork & Architectural Features", tag: "12_hl7a5167" },
+      { src: "https://img.b2bpic.net/free-photo/3d-rendering-loft-luxury-living-room-with-design-chandelier_105762-2226.jpg", caption: "Main Living Area & Architectural Details", tag: "3_hl7a5140" },
+      { src: "https://img.b2bpic.net/free-photo/vertical-shot-wooden-pillars_181624-4569.jpg", caption: "Custom Trimwork & Architectural Features", tag: "12_hl7a5167" },
     ],
   },
   {
@@ -60,7 +60,7 @@ const PROPERTIES: PropertyGroup[] = [
     caption: "Modern residential estate construction engineered for structural durability, seamless indoor-outdoor flow, and refined architectural proportions.",
     photos: [
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg", caption: "Custom Estate Architectural Build", tag: "Still086" },
-      { src: "photo://163 Skyline estate modern residence Still003", caption: "Front Elevation & Architectural Entryway", tag: "Still003" },
+      { src: "https://img.b2bpic.net/free-photo/low-angle-building-with-many-windows_23-2148252801.jpg", caption: "Front Elevation & Architectural Entryway", tag: "Still003" },
     ],
   },
 ];
