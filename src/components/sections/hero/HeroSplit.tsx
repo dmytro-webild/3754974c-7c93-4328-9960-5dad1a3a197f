@@ -39,7 +39,7 @@ export default function HeroSplit({
 
   const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / (geo.H || 1))));
   const imageY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-8%"]);
-  const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-40vh"]);
+  const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-12vh"]);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);

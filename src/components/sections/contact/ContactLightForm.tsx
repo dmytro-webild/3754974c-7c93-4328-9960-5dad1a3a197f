@@ -219,10 +219,10 @@ export default function ContactLightForm({
                 </dd>
               </div>
 
-              <div className="flex flex-col gap-1 min-w-0 overflow-hidden">
+              <div className="flex flex-col gap-1 min-w-0">
                 <dt className="font-label text-xs font-semibold uppercase tracking-[var(--label-tracking)] text-accent">Email</dt>
                 <dd className="min-w-0">
-                  <a href={`mailto:${email}`} className="font-body text-sm font-medium text-foreground hover:text-accent break-all sm:break-normal block truncate sm:whitespace-normal">
+                  <a href={`mailto:${email}`} className="font-body text-sm font-medium text-foreground hover:text-accent break-words block">
                     {email}
                   </a>
                 </dd>

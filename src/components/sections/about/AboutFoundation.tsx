@@ -39,7 +39,7 @@ export default function AboutFoundation({
   label = "About Hoffman",
   title = "Built on a Foundation of Trust.",
   imageSrc = "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg",
-  imageAlt = "Hoffman Builder custom residential estate exterior construction in Lakewood NJ",
+  imageAlt = "Hoffman Builder architectural interior staircase and custom millwork in Lakewood NJ",
   ariaLabel,
   className,
 }: AboutFoundationProps) {

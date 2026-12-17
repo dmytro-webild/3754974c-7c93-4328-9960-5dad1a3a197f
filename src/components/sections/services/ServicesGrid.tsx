@@ -39,8 +39,8 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     id: "commercial",
     title: "Commercial Construction",
     description: "Modern commercial facilities and corporate developments built for structural durability, safety compliance, and operational efficiency.",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg",
-    imageAlt: "Hoffman Builder commercial construction and structural timber framing in Lakewood NJ",
+    imageSrc: "https://img.b2bpic.net/free-photo/landscape-silver-modern-power-tower-cloudy-sky_181624-8353.jpg",
+    imageAlt: "Landscape of a silver modern power tower under a cloudy sky",
     assetTag: "Commercial",
   },
   {
@@ -177,7 +177,7 @@ export default function ServicesGrid({
                     aria-pressed={i === active}
                     onClick={() => select(i)}
                     className={cn(
-                      "relative block cursor-pointer text-left font-heading text-[length:clamp(1.5rem,1.1rem+1.8vw,2.75rem)] uppercase leading-tight transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 pb-3 break-words",
+                      "relative block cursor-pointer text-left font-heading text-[length:clamp(1.35rem,1rem+1.6vw,2.75rem)] uppercase leading-tight transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 pb-3 break-words",
                       i === active ? "opacity-100 text-white font-bold" : "opacity-40 text-white/70",
                     )}
                   >

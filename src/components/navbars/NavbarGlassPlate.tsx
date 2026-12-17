@@ -142,7 +142,7 @@ export default function NavbarGlassPlate({
           >
             <div className="flex items-center justify-between pb-6 border-b border-deep-foreground/20">
               {logoSrc ? (
-                <img src={logoSrc} alt={brand} className="h-[2.75rem] sm:h-[3.25rem] w-auto max-w-[170px] sm:max-w-[200px] object-contain invert brightness-200" />
+                <img src={logoSrc} alt={brand} className="h-[2.75rem] sm:h-[3.25rem] w-auto max-w-[170px] sm:max-w-[200px] object-contain brightness-0 invert" />
               ) : (
                 <span className="font-heading text-lg font-bold">{brand}</span>
               )}
