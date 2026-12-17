@@ -52,7 +52,7 @@ export default function LoaderNotchSplit({
           <img
             src={logoSrc}
             alt={brand}
-            className="w-[180px] h-auto max-h-[70px] object-contain"
+            className="w-[280px] sm:w-[360px] md:w-[420px] h-auto max-h-[140px] sm:max-h-[180px] object-contain drop-shadow-md"
           />
         </motion.div>
       </motion.div>

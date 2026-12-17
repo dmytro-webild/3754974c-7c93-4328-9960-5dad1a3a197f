@@ -53,14 +53,14 @@ export default function NavbarGlassPlate({
       >
         {/* Brand Logo / Seal */}
         <div className="pointer-events-auto flex items-center gap-3">
-          <a href="#" aria-label={brand} className="relative block h-[3.25rem] w-auto max-w-[190px] flex items-center">
+          <a href="#" aria-label={brand} className="relative block h-[3.75rem] sm:h-[4.25rem] w-auto max-w-[220px] sm:max-w-[260px] flex items-center">
             {logoSrc ? (
               <img
                 src={logoSrc}
                 alt={brand}
                 loading="eager"
                 decoding="async"
-                className="h-full w-auto object-contain drop-shadow-sm transition-transform duration-300 hover:scale-[1.02]"
+                className="h-full w-auto object-contain drop-shadow-md brightness-105 transition-transform duration-300 hover:scale-[1.02]"
               />
             ) : (
               <span className="font-heading text-xl font-bold tracking-tight uppercase text-foreground">{brand}</span>
@@ -142,7 +142,7 @@ export default function NavbarGlassPlate({
           >
             <div className="flex items-center justify-between pb-6 border-b border-deep-foreground/20">
               {logoSrc ? (
-                <img src={logoSrc} alt={brand} className="h-[2.25rem] w-auto max-w-[140px] object-contain invert brightness-200" />
+                <img src={logoSrc} alt={brand} className="h-[2.75rem] sm:h-[3.25rem] w-auto max-w-[170px] sm:max-w-[200px] object-contain invert brightness-200" />
               ) : (
                 <span className="font-heading text-lg font-bold">{brand}</span>
               )}

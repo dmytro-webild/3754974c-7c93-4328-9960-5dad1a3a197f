@@ -84,7 +84,7 @@ export default function FooterNotchReveal({
             alt={brand}
             loading="lazy"
             decoding="async"
-            className="h-[2.75rem] w-auto max-w-[170px] object-contain invert brightness-200"
+            className="h-[3.75rem] sm:h-[4.25rem] w-auto max-w-[220px] sm:max-w-[260px] object-contain invert brightness-200 drop-shadow-md"
           />
         ) : (
           <p className="font-heading text-2xl uppercase tracking-tight text-white">{brand}</p>
@@ -101,12 +101,12 @@ export default function FooterNotchReveal({
           initial={reduce ? false : "hidden"}
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
-          className="mt-[clamp(2rem,5vw,4rem)] overflow-hidden pb-[0.06em]"
+          className="mt-8 sm:mt-12 overflow-hidden pb-[0.06em]"
         >
           <motion.a
             href={`tel:${phone.replace(/\D/g, "")}`}
             variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.1, ease: EASE_OUT } } }}
-            className="block font-heading text-[length:min(var(--text-display),10vw)] uppercase leading-[0.92] tracking-tight text-white hover:text-accent transition-colors"
+            className="block font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-tight tracking-tight text-white hover:text-accent transition-colors"
           >
             {phone}
           </motion.a>

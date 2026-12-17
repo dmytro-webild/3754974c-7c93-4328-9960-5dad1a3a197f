@@ -74,10 +74,10 @@ export default function HeroSplit({
           loading="eager"
           decoding="async"
           style={reduce ? undefined : { y: imageY }}
-          className="size-full object-cover object-center brightness-90"
+          className="size-full object-cover object-center brightness-95"
         />
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/40 to-black/30" />
+        <div className="absolute inset-0 bg-black/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/25 to-black/15" />
       </div>
 
       {/* Hero Header & Architectural Poster Details */}

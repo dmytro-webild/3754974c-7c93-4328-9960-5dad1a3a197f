@@ -61,8 +61,7 @@ const PROPERTIES: PropertyGroup[] = [
     specs: "Architectural Residence • Modern Exterior & Framing",
     caption: "Modern residential estate construction engineered for structural durability, seamless indoor-outdoor flow, and refined architectural proportions.",
     photos: [
-      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg", caption: "Custom Estate Architectural Build & Timber Framing", tag: "Exterior Framing" },
-      { src: "https://img.b2bpic.net/free-photo/low-angle-building-with-many-windows_23-2148252801.jpg", caption: "Front Elevation & Structural Design", tag: "Front Elevation" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg", caption: "Grand Architectural Interior Staircase & Custom Millwork", tag: "Interior Staircase" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816708-xmoxdq9l.jpg", caption: "Vaulted Great Room with Cove Lighting & Arched Window", tag: "Great Room" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816709-6ltz9kqa.jpg", caption: "Custom Marble Fireplace & Wood Chevron Chimney Breast", tag: "Fireplace Hearth" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816710-aqc4fh9e.jpg", caption: "Executive Study with Coffered Ceiling & Built-in Shelving", tag: "Executive Study" },
@@ -237,13 +236,16 @@ export default function PortfolioFilterable({
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-deep border border-deep-foreground/20 p-6 sm:p-10 rounded-[var(--radius-card)] shadow-2xl"
             >
-              <button
-                onClick={() => setSelectedProperty(null)}
-                className="absolute top-6 right-6 flex size-10 items-center justify-center rounded-full border border-deep-foreground/30 text-deep-foreground hover:border-accent transition-colors cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="size-5" />
-              </button>
+              <div className="sticky top-0 z-30 flex justify-end -mt-2 -mr-2 mb-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProperty(null)}
+                  className="flex size-10 items-center justify-center rounded-full bg-deep/90 border border-deep-foreground/40 text-deep-foreground hover:border-accent hover:text-accent shadow-md backdrop-blur-md transition-colors cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X className="size-5" />
+                </button>
+              </div>
 
               <div className="mb-8 pr-12">
                 <div className="flex items-center gap-2 mb-2 font-label text-xs uppercase tracking-[var(--label-tracking)] text-accent">
