@@ -14,7 +14,7 @@ export default function ProcessPage() {
         </div>
 
         <div className="relative z-10 w-[var(--container)] mx-auto text-center max-w-3xl flex flex-col items-center">
-          <div className="mb-4 inline-block bg-accent px-3 py-1 text-accent-foreground font-mono text-[length:var(--text-label)] uppercase tracking-wider">
+          <div className="mb-4 inline-block bg-accent px-3 py-1 text-accent-foreground font-body text-xs font-semibold tracking-wide">
             Hoffman Builder • Lakewood, NJ
           </div>
           <MaskedLineReveal
@@ -33,8 +33,7 @@ export default function ProcessPage() {
       {/* Main Process Steps Component */}
       <div id="process" data-webild-section="OurProcessSteps" data-webild-section-id="OurProcessSteps-1">
         <OurProcessSteps
-          label="Methodology"
-          title="Our Four-Step Build Workflow"
+          title="Our Build Workflow"
           description="Consultation, Planning, Construction, and Completion — structured to provide complete transparency, quality assurance, and peace of mind."
         />
       </div>
@@ -42,7 +41,7 @@ export default function ProcessPage() {
       {/* Call to Action Banner */}
       <section className="relative w-[var(--container)] mx-auto mt-16 p-8 lg:p-12 bg-card border border-border flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="max-w-xl">
-          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-accent-foreground font-semibold bg-accent px-2.5 py-1 inline-block mb-3">
+          <span className="font-body text-xs font-semibold text-accent mb-2 inline-block">
             Start Your Build Journey
           </span>
           <h2 className="font-heading text-[length:var(--text-h3)] lg:text-[length:var(--text-h2)] text-foreground font-normal leading-tight mb-2">
@@ -56,7 +55,7 @@ export default function ProcessPage() {
           <HydraArrowPill text="Start Your Project" href="/#contact" tone="lime" />
           <a
             href="/#projects"
-            className="btn-secondary min-h-[2.5rem] px-6 text-xs font-mono uppercase tracking-wider text-foreground border border-border hover:border-accent flex items-center justify-center"
+            className="btn-secondary min-h-[2.5rem] px-6 text-xs font-body font-semibold text-foreground border border-border hover:border-accent flex items-center justify-center"
           >
             <span className="btn-label">View Our Portfolio</span>
           </a>

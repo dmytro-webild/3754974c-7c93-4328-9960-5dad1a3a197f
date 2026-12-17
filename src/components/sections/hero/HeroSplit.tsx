@@ -1,7 +1,7 @@
+import { useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import HydraArrowPill from "@/components/kit/HydraArrowPill";
 import Media from "@/components/kit/Media";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 
 type Button = { text: string; href: string };
 
@@ -13,121 +13,109 @@ type HeroSplitProps = {
   secondaryButton?: Button;
   imageSrc?: string;
   imageAlt?: string;
-  stats?: { value: string; label: string }[];
 };
 
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
 export default function HeroSplit({
   label = "Hoffman Builder • Lakewood, NJ",
-  title = "Building Your Vision. Bringing It to Life.",
-  description = "Premier residential, commercial construction, and custom remodeling defined by unyielding craftsmanship, structural excellence, and architectural integrity.",
-  primaryButton = { text: "Explore Our Work", href: "#projects" },
-  secondaryButton = { text: "Start Your Project", href: "#contact" },
-  imageSrc = "https://hoffmanbuilder.com/wp-content/uploads/2023/09/13-2.png",
-  imageAlt = "Hoffman Builder custom luxury residential project",
-  stats = [
-    { value: "25+", label: "Years Experience" },
-    { value: "100%", label: "Satisfaction Rate" },
-    { value: "500+", label: "Builds Delivered" },
-  ],
+  title = "Built with Purpose.",
+  description = "Residential and commercial construction, built on quality and trust.",
+  primaryButton = { text: "Start Your Project", href: "#contact" },
+  secondaryButton = { text: "Our Projects", href: "#projects" },
+  imageSrc = "photo://10_hl7a5161.jpg",
+  imageAlt = "Hoffman Builder Residential Construction Project",
 }: HeroSplitProps) {
   const reduce = Boolean(useReducedMotion());
+  const sectionRef = useRef<HTMLElement>(null);
+  const hasButtons = Boolean(primaryButton || secondaryButton);
 
   return (
-    <section className="relative overflow-hidden bg-background pt-[clamp(7.5rem,14vh,10rem)] pb-[var(--section-space)] text-foreground">
-      {/* Hydra Hairline Grid background overlay */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-0 w-full -translate-x-1/2 lg:w-[var(--container)]">
-        {["0%", "25%", "50%", "75%"].map((left) => (
-          <div key={left} style={{ left }} className="absolute inset-y-0 w-px bg-border/40" />
-        ))}
-        <div className="absolute inset-y-0 right-0 hidden w-px bg-border/40 lg:block" />
-      </div>
-
-      <div className="relative z-10 w-[var(--container)] mx-auto grid items-center gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-12">
-        {/* Left Split Column: Text & Content */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EXPO_OUT }}
-          className="flex flex-col items-start lg:col-span-6"
-        >
+    <section
+      ref={sectionRef}
+      aria-label={title}
+      className="relative z-[1] min-h-[90vh] bg-background py-[var(--section-space)] pt-[clamp(6rem,14vh,9rem)] text-foreground"
+    >
+      <div className="mx-auto flex h-full w-[var(--container)] flex-col justify-center lg:grid lg:grid-cols-12 lg:items-center lg:gap-[clamp(2rem,4vw,4rem)]">
+        {/* Text Content */}
+        <div className="flex flex-col items-start text-left lg:col-span-6">
           {label && (
-            <div className="mb-5 inline-flex items-center gap-2 bg-accent px-2.5 py-1 text-accent-foreground font-mono text-[length:var(--text-label)] uppercase tracking-wider">
-              <span className="size-1.5 rounded-full bg-accent-foreground" />
-              {label}
-            </div>
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: EXPO_OUT, delay: 0.2 }}
+              className="mb-[clamp(0.75rem,1.4vw,1.25rem)] flex items-center gap-[0.625rem]"
+            >
+              <div aria-hidden="true" className="size-[0.5rem] shrink-0 bg-accent rounded-full" />
+              <p className="font-body text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] text-muted-foreground">
+                {label}
+              </p>
+            </motion.div>
           )}
 
-          <MaskedLineReveal
-            tag="h1"
+          <TerminalTitleSweep
             text={title}
-            immediate
-            stagger={0.08}
-            duration={1}
-            className="font-heading text-[length:var(--text-display)] font-normal leading-[1.05] tracking-tight text-foreground"
+            className="max-w-[min(100%,12em)] text-[length:var(--text-display)] leading-[1.02] tracking-[var(--heading-tracking)] text-foreground [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
           />
 
           {description && (
-            <p className="mt-6 max-w-xl text-[length:var(--text-body-lg)] leading-relaxed text-muted-foreground">
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: EXPO_OUT, delay: 0.4 }}
+              className="mt-[clamp(1rem,2vw,1.75rem)] max-w-[32rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.45] text-muted-foreground font-body"
+            >
               {description}
-            </p>
+            </motion.p>
           )}
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {primaryButton && (
-              <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
-            )}
-            {secondaryButton && (
-              <a
-                href={secondaryButton.href}
-                className="btn-secondary min-h-[2.5rem] border border-border px-6 text-xs font-mono uppercase tracking-wider text-foreground hover:border-primary/50"
-              >
-                <span className="btn-label">{secondaryButton.text}</span>
-              </a>
-            )}
-          </div>
-
-          {stats && stats.length > 0 && (
-            <div className="mt-12 grid grid-cols-3 gap-6 border-t border-border/80 pt-6 w-full">
-              {stats.map((stat, idx) => (
-                <div key={idx} className="flex flex-col">
-                  <span className="font-heading text-2xl font-normal text-foreground lg:text-3xl">{stat.value}</span>
-                  <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">{stat.label}</span>
-                </div>
-              ))}
-            </div>
+          {hasButtons && (
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: EXPO_OUT, delay: 0.55 }}
+              className="mt-[clamp(1.5rem,2.8vw,2.5rem)] flex w-full flex-col items-stretch gap-[0.75rem] sm:w-auto sm:flex-row sm:items-center"
+            >
+              {primaryButton && (
+                <a
+                  href={primaryButton.href}
+                  className="btn-primary min-h-[3.25rem] px-[clamp(1.5rem,3vw,2.5rem)] font-body text-sm font-semibold tracking-wide"
+                >
+                  <span className="btn-label">{primaryButton.text}</span>
+                </a>
+              )}
+              {secondaryButton && (
+                <a
+                  href={secondaryButton.href}
+                  className="btn-secondary min-h-[3.25rem] bg-card px-[clamp(1.5rem,3vw,2.5rem)] font-body text-sm font-semibold tracking-wide"
+                >
+                  <span className="btn-label">{secondaryButton.text}</span>
+                </a>
+              )}
+            </motion.div>
           )}
-        </motion.div>
+        </div>
 
-        {/* Right Split Column: Photography Grid framing */}
+        {/* Media Frame in Reference Card Style */}
         <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: EXPO_OUT, delay: 0.15 }}
-          className="relative lg:col-span-6"
+          initial={reduce ? false : { opacity: 0, scale: 0.96, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1, ease: EXPO_OUT, delay: 0.3 }}
+          className="mt-[clamp(2rem,4vw,3.5rem)] lg:mt-0 lg:col-span-6"
         >
-          <div className="relative overflow-hidden bg-card border border-border/80 shadow-sm rounded-[var(--radius-card)]">
-            <div className="relative aspect-[4/3] lg:aspect-[1/1] w-full overflow-hidden">
+          <div className="relative overflow-hidden rounded-[calc(var(--radius-card)*0.85)] bg-card p-3 border border-border/80 shadow-lg">
+            <div className="relative aspect-[4/3] lg:aspect-[1/1] w-full overflow-hidden rounded-[calc(var(--radius-card)*0.7)] bg-muted">
               <Media
                 src={imageSrc}
                 alt={imageAlt}
-                className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                loading="eager"
+                decoding="async"
+                className="size-full object-cover"
               />
-              <div className="absolute inset-0 ring-1 ring-inset ring-black/5 pointer-events-none" />
             </div>
-
-            {/* Micro Caption Bar */}
-            <div className="p-4 bg-card/95 border-t border-border/70 flex items-center justify-between gap-4">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-accent-foreground font-semibold bg-accent px-2 py-0.5 inline-block mb-1">
-                  Featured Build
-                </p>
-                <p className="font-heading text-base text-foreground font-normal">Custom Residential Estate in Lakewood, NJ</p>
-              </div>
-              <span className="font-mono text-[11px] text-muted-foreground shrink-0 uppercase tracking-widest">
-                Hoffman Builder
-              </span>
+            <div className="px-3 pt-3 pb-1 flex items-center justify-between gap-4">
+              <p className="font-body text-xs text-muted-foreground font-medium">Residential Project • Lakewood, NJ</p>
+              <div className="size-[0.375rem] rounded-full bg-accent" />
             </div>
           </div>
         </motion.div>

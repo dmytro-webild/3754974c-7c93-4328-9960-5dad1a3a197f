@@ -1,19 +1,22 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import HydraArrowPill from "@/components/kit/HydraArrowPill";
-import { X, ExternalLink, MapPin, Tag } from "lucide-react";
+import { X } from "lucide-react";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 import Media from "@/components/kit/Media";
 
-type PortfolioItem = {
+type ProjectPhoto = {
+  src: string;
+  caption: string;
+};
+
+type PropertyGroup = {
   id: string;
-  title: string;
-  category: "Residential" | "Commercial" | "Remodeling";
+  propertyName: string;
+  category: string;
   location: string;
-  imageSrc: string;
-  imageAlt: string;
-  summary: string;
-  details: string[];
+  mainImageSrc: string;
+  photos: ProjectPhoto[];
+  caption: string;
 };
 
 type PortfolioFilterableProps = {
@@ -22,245 +25,167 @@ type PortfolioFilterableProps = {
   description?: string;
 };
 
-const ALL_PROJECTS: PortfolioItem[] = [
+const PROPERTIES: PropertyGroup[] = [
   {
-    id: "p1",
-    title: "Lakewood Premier Residence",
-    category: "Residential",
+    id: "17-rodeo",
+    propertyName: "17 Rodeo",
+    category: "Residential Construction",
     location: "Lakewood, NJ",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/13-2.png?_wi=2",
-    imageAlt: "Lakewood Custom Luxury Residence Exterior",
-    summary: "Complete ground-up luxury single-family build with custom timber framing, energy-efficient envelope, and architectural exterior detailing.",
-    details: ["Custom Framing", "Architectural Windows", "High-End Masonry", "Full Interior Completion"],
+    mainImageSrc: "photo://1_hl7a5134.jpg",
+    caption: "Custom residential build featuring precision framing, exterior masonry, and refined interior detailing.",
+    photos: [
+      { src: "photo://1_hl7a5134.jpg", caption: "17 Rodeo — Project Photo 1" },
+      { src: "photo://3_hl7a5142.jpg", caption: "17 Rodeo — Project Photo 3" },
+      { src: "photo://8_hl7a5152.jpg", caption: "17 Rodeo — Project Photo 8" },
+      { src: "photo://10_hl7a5161.jpg", caption: "17 Rodeo — Project Photo 10" },
+      { src: "photo://12_hl7a5165.jpg", caption: "17 Rodeo — Project Photo 12" },
+      { src: "photo://16_hl7a5175.jpg", caption: "17 Rodeo — Project Photo 16" },
+    ],
   },
   {
-    id: "p2",
-    title: "Modern Executive Office Plaza",
-    category: "Commercial",
+    id: "163-skyline",
+    propertyName: "163 Skyline",
+    category: "Residential Construction",
     location: "Lakewood, NJ",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/10.png?_wi=2",
-    imageAlt: "Modern Executive Commercial Office Plaza",
-    summary: "Multi-story corporate facility featuring modern glass facades, reinforced concrete structural framing, and custom interior office layouts.",
-    details: ["Steel & Concrete Frame", "Energy Envelope", "Commercial Grade HVAC", "ADA Compliance"],
+    mainImageSrc: "photo://Skyline Still086.jpg",
+    caption: "Modern residential estate construction engineered for structural durability and architectural elegance.",
+    photos: [
+      { src: "photo://Skyline Still086.jpg", caption: "163 Skyline — Still 086" },
+      { src: "photo://Skyline Still003.jpg", caption: "163 Skyline — Still 003" },
+    ],
   },
   {
-    id: "p3",
-    title: "Commercial Development Center",
-    category: "Commercial",
+    id: "commercial-builds",
+    propertyName: "Commercial Projects",
+    category: "Commercial Construction",
     location: "Lakewood, NJ",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-481.png?_wi=3",
-    imageAlt: "Commercial Development Center",
-    summary: "High-visibility commercial structure engineered for retail, executive operations, and structural durability.",
-    details: ["Structural Engineering", "Custom Facade", "Flexible Floor Plan", "Turnkey Handover"],
-  },
-  {
-    id: "p4",
-    title: "Architectural Custom Estate",
-    category: "Residential",
-    location: "Lakewood, NJ",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-482.png?_wi=2",
-    imageAlt: "Architectural Custom Residence",
-    summary: "Spacious luxury residence showcasing classic architectural lines, solid timber framing, and fine exterior stonework.",
-    details: ["Spacious Layout", "Custom Millwork", "Stone Veneer Exterior", "Custom Roofing"],
-  },
-  {
-    id: "p5",
-    title: "Bespoke Gourmet Kitchen & Living",
-    category: "Remodeling",
-    location: "Lakewood, NJ",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-483.png?_wi=2",
-    imageAlt: "Bespoke Kitchen & Living Remodel",
-    summary: "Complete interior luxury renovation replacing load-bearing walls with steel beams, custom cabinetry, and premium stone surfaces.",
-    details: ["Open-Concept Structural Removal", "Custom Cabinetry", "Quartz Surfaces", "Designer Lighting Integration"],
-  },
-  {
-    id: "p6",
-    title: "Precision Structural Framing",
-    category: "Residential",
-    location: "Lakewood, NJ",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/8.png?_wi=3",
-    imageAlt: "Structural Framing Construction",
-    summary: "Heavy-duty custom wood framing and joist installation for a complex residential build.",
-    details: ["Laser-Leveled Framing", "Load Distribution Engineering", "Sheathing & Insulation", "Code Compliance Guaranteed"],
+    mainImageSrc: "photo://Commercial project exterior placeholder",
+    caption: "Commercial facilities built for operational efficiency and structural compliance.",
+    photos: [
+      { src: "photo://Commercial project exterior placeholder", caption: "Commercial Facility — Exterior View (Placeholder)" },
+    ],
   },
 ];
 
-const CATEGORIES = ["All", "Residential", "Commercial", "Remodeling"] as const;
+const pad = (v: number) => String(v).padStart(2, "0");
 
 export default function PortfolioFilterable({
-  label = "Our Work",
-  title = "Curated Projects & Portfolio",
-  description = "Filter our extensive portfolio of completed custom builds by category to examine our craftsmanship across Lakewood, NJ.",
+  label,
+  title = "Our Projects",
+  description,
 }: PortfolioFilterableProps) {
   const reduce = Boolean(useReducedMotion());
-  const [activeTab, setActiveTab] = useState<(typeof CATEGORIES)[number]>("All");
-  const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
-
-  const filteredProjects = activeTab === "All"
-    ? ALL_PROJECTS
-    : ALL_PROJECTS.filter((p) => p.category === activeTab);
+  const [selectedProperty, setSelectedProperty] = useState<PropertyGroup | null>(null);
 
   return (
-    <section id="projects" className="relative bg-card/30 py-[var(--section-space)] text-foreground border-y border-border/80">
-      {/* Background hairlines */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-0 w-full -translate-x-1/2 lg:w-[var(--container)]">
-        {["0%", "25%", "50%", "75%"].map((left) => (
-          <div key={left} style={{ left }} className="absolute inset-y-0 w-px bg-border/40" />
-        ))}
-      </div>
-
-      <div className="relative z-10 w-[var(--container)] mx-auto">
-        {/* Header & Category Filter Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
-          <div>
-            {label && (
-              <div className="mb-3 inline-block bg-accent px-2.5 py-1 text-accent-foreground font-mono text-[length:var(--text-label)] uppercase tracking-wider">
-                {label}
-              </div>
-            )}
-            <MaskedLineReveal
-              tag="h2"
-              text={title}
-              stagger={0.06}
-              className="font-heading text-[length:var(--text-h2)] font-normal leading-tight text-foreground"
-            />
-            {description && (
-              <p className="mt-3 text-muted-foreground text-[length:var(--text-body)] max-w-lg leading-relaxed">
-                {description}
-              </p>
-            )}
-          </div>
-
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-card border border-border/80 self-start lg:self-auto">
-            {CATEGORIES.map((cat) => {
-              const active = activeTab === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveTab(cat)}
-                  className={`relative px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors duration-200 ${
-                    active ? "bg-accent text-accent-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
+    <section id="projects" className="relative bg-background py-[var(--section-space)] text-foreground">
+      <div className="mx-auto w-[var(--container)]">
+        {/* Section Heading */}
+        <div className="mx-auto flex max-w-[58rem] flex-col items-center text-center">
+          {label && <p className="font-body text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
+          <TerminalTitleSweep
+            text={title}
+            className="mt-[clamp(0.75rem,1.4vw,1.25rem)] max-w-[16em] text-balance text-[length:var(--text-h1)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+          />
+          {description && (
+            <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.45] text-muted-foreground font-body">{description}</p>
+          )}
         </div>
 
-        {/* Gallery Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((item) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={reduce ? false : { opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reduce ? undefined : { opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.4 }}
-                onClick={() => setSelectedProject(item)}
-                className="group cursor-pointer bg-card border border-border/80 overflow-hidden shadow-sm hover:border-accent transition-all duration-300 flex flex-col justify-between"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                  <Media
-                    src={item.imageSrc}
-                    alt={item.imageAlt}
-                    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-foreground/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <span className="bg-background/95 text-foreground font-mono text-xs uppercase tracking-wider font-semibold px-4 py-2 border border-border shadow-md inline-flex items-center gap-2">
-                      View Project Details <ExternalLink className="size-3.5 text-accent" />
-                    </span>
-                  </div>
-                </div>
+        {/* Property Grid in Reference Style */}
+        <div className="mt-[clamp(3rem,6vw,4.5rem)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[var(--gap)]">
+          {PROPERTIES.map((prop, index) => (
+            <motion.div
+              key={prop.id}
+              initial={reduce ? false : { opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: index * 0.1 }}
+              onClick={() => setSelectedProperty(prop)}
+              className="group cursor-pointer relative isolate flex flex-col overflow-hidden rounded-[calc(var(--radius-card)*0.85)] bg-card border border-border/80 p-[clamp(1.25rem,2.5vw,2rem)] transition-all duration-500 hover:border-accent hover:shadow-lg"
+            >
+              <div className="flex justify-between items-center mb-4">
+                <span className="font-body text-[length:var(--text-label)] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-accent">
+                  {pad(index + 1)} / {prop.category}
+                </span>
+                <span className="font-body text-xs text-muted-foreground">{prop.location}</span>
+              </div>
 
-                <div className="p-5 flex flex-col border-t border-border/60">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-accent-foreground font-medium bg-accent px-2 py-0.5">
-                      {item.category}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground flex items-center gap-1">
-                      <MapPin className="size-3 text-accent" /> {item.location}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-xl font-normal text-foreground group-hover:text-accent transition-colors">
-                    {item.title}
-                  </h3>
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius-card)*0.6)] bg-muted mb-5">
+                <Media
+                  src={prop.mainImageSrc}
+                  alt={prop.propertyName}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+
+              <div className="flex flex-col grow">
+                <h3 className="font-heading text-[length:var(--text-h3)] font-normal text-foreground leading-[1.2] group-hover:text-accent transition-colors">
+                  {prop.propertyName}
+                </h3>
+                <p className="font-body text-[length:var(--text-body)] text-muted-foreground mt-2 line-clamp-2 leading-[1.45]">
+                  {prop.caption}
+                </p>
+                <div className="mt-auto pt-5 flex items-center justify-between">
+                  <span className="btn-link font-body text-xs font-semibold text-foreground">
+                    View Property Gallery ({prop.photos.length}) →
+                  </span>
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-      {/* Lightbox / Modal for Individual Project View */}
+      {/* Lightbox Modal for Property Gallery */}
       <AnimatePresence>
-        {selectedProject && (
+        {selectedProperty && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-foreground/40 backdrop-blur-sm"
+            onClick={() => setSelectedProperty(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-foreground/40 backdrop-blur-md"
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 16 }}
+              transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-background border border-border shadow-2xl p-6 md:p-8"
+              className="relative w-full max-w-5xl max-h-[88vh] overflow-y-auto bg-card border border-border p-6 sm:p-8 rounded-[var(--radius-card)] shadow-2xl text-card-foreground"
             >
               <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 p-2 bg-card hover:bg-accent hover:text-accent-foreground text-foreground transition-colors border border-border"
+                onClick={() => setSelectedProperty(null)}
+                className="absolute top-5 right-5 p-2 rounded-full bg-muted/60 text-foreground hover:bg-muted transition-colors"
                 aria-label="Close modal"
               >
                 <X className="size-5" />
               </button>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                <div className="border border-border bg-muted overflow-hidden">
-                  <Media
-                    src={selectedProject.imageSrc}
-                    alt={selectedProject.imageAlt}
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
+              <div className="mb-6 pr-10">
+                <span className="font-body text-xs font-semibold uppercase text-accent tracking-wider">
+                  {selectedProperty.category} • {selectedProperty.location}
+                </span>
+                <h3 className="font-heading text-3xl font-normal text-foreground mt-1">
+                  {selectedProperty.propertyName}
+                </h3>
+                <p className="font-body text-sm text-muted-foreground mt-2 leading-relaxed">
+                  {selectedProperty.caption}
+                </p>
+              </div>
 
-                <div className="flex flex-col">
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="font-mono text-xs uppercase tracking-widest text-accent-foreground font-semibold bg-accent px-2.5 py-1">
-                      {selectedProject.category}
-                    </span>
-                    <span className="font-mono text-xs text-muted-foreground flex items-center gap-1">
-                      <MapPin className="size-3.5 text-accent" /> {selectedProject.location}
-                    </span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {selectedProperty.photos.map((photo, i) => (
+                  <div key={i} className="flex flex-col bg-background border border-border/80 p-3 rounded-[calc(var(--radius-card)*0.6)]">
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius-card)*0.5)] bg-muted">
+                      <Media src={photo.src} alt={photo.caption} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    </div>
+                    <p className="mt-3 text-xs font-body text-muted-foreground px-1">{photo.caption}</p>
                   </div>
-
-                  <h3 className="font-heading text-3xl font-normal text-foreground mb-4">
-                    {selectedProject.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                    {selectedProject.summary}
-                  </p>
-
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-foreground font-semibold mb-3 flex items-center gap-2">
-                    <Tag className="size-3.5 text-accent" /> Key Project Scope
-                  </h4>
-                  <ul className="grid grid-cols-1 gap-2 mb-8">
-                    {selectedProject.details.map((d, i) => (
-                      <li key={i} className="text-xs font-mono text-muted-foreground flex items-center gap-2">
-                        <span className="size-1.5 bg-accent" />
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <HydraArrowPill text="Inquire About Similar Build" href="#contact" tone="lime" className="self-start" />
-                </div>
+                ))}
               </div>
             </motion.div>
           </motion.div>

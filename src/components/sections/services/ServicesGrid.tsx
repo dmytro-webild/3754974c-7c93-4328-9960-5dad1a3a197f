@@ -1,23 +1,18 @@
-import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import HydraArrowPill from "@/components/kit/HydraArrowPill";
-import { MotionMedia } from "@/components/kit/Media";
-import { Check } from "lucide-react";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type ServiceItem = {
+export type ServiceItem = {
   id: string;
   title: string;
-  subtitle: string;
   description: string;
   imageSrc: string;
   imageAlt: string;
-  features: string[];
-  ctaHref: string;
 };
 
 type ServicesGridProps = {
@@ -25,256 +20,197 @@ type ServicesGridProps = {
   title?: string;
   description?: string;
   services?: ServiceItem[];
+  ariaLabel?: string;
+  className?: string;
 };
 
 const DEFAULT_SERVICES: ServiceItem[] = [
   {
     id: "residential",
     title: "Residential Construction",
-    subtitle: "Custom Luxury Estates & Homes",
-    description: "From custom structural framing to pristine architectural finishes, we build custom luxury homes designed to endure for generations with unyielding structural integrity.",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-482.png?_wi=3",
-    imageAlt: "Hoffman Builder Custom Residential Construction",
-    features: [
-      "Architectural Plan Review & Site Prep",
-      "Heavy Timber & Steel Structural Framing",
-      "High-Efficiency Building Envelopes",
-      "Custom Interior & Exterior Finishes",
-    ],
-    ctaHref: "#contact",
+    description: "Custom single-family homes and estates built with unyielding structural integrity, quality materials, and fine craftsmanship.",
+    imageSrc: "photo://1_hl7a5134.jpg",
+    imageAlt: "Hoffman Builder Custom Residential Construction Project 1_hl7a5134.jpg",
   },
   {
     id: "commercial",
     title: "Commercial Construction",
-    subtitle: "Corporate, Retail & Institutional",
-    description: "Delivering modern commercial developments, corporate headquarters, and retail facilities engineered for operational efficiency, safety, and architectural distinction.",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/10.png?_wi=3",
-    imageAlt: "Hoffman Builder Commercial Construction",
-    features: [
-      "Executive Office Facilities & Outlets",
-      "Concrete, Steel & Structural Systems",
-      "Full Commercial Code & ADA Compliance",
-      "Accelerated Schedule Management",
-    ],
-    ctaHref: "#contact",
+    description: "Modern commercial developments and retail facilities engineered for durability, safety, and operational excellence.",
+    imageSrc: "photo://Hoffman Builder commercial construction project placeholder",
+    imageAlt: "Hoffman Builder Commercial Construction Project",
   },
   {
     id: "remodeling",
-    title: "Remodeling & Additions",
-    subtitle: "Whole-Home & Luxury Renovations",
-    description: "Transform existing spaces with surgical precision. We execute comprehensive interior remodels, gourmet kitchen overhauls, structural expansions, and exterior modernizations.",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-483.png?_wi=3",
-    imageAlt: "Hoffman Builder Custom Remodeling",
-    features: [
-      "Gourmet Kitchen & Suite Renovations",
-      "Structural Wall Removal & Steel Beams",
-      "Second-Story & Expansion Additions",
-      "Custom Millwork & Detailing",
-    ],
-    ctaHref: "#contact",
+    title: "Interior Craftsmanship",
+    description: "Comprehensive interior remodels, custom millwork, kitchen overhauls, structural expansions, and refined finishes.",
+    imageSrc: "photo://8_hl7a5152.jpg",
+    imageAlt: "Hoffman Builder Interior Craftsmanship 8_hl7a5152.jpg",
   },
 ];
 
-type ServiceFlipCardProps = {
-  item: ServiceItem;
-  index: number;
-  reduce: boolean;
-};
-
-function ServiceFlipCard({ item, index, reduce }: ServiceFlipCardProps) {
-  const backId = useId();
-  const liRef = useRef<HTMLLIElement>(null);
-  const inView = useInView(liRef, { once: true, margin: "0px 0px -10% 0px" });
-  const [flipped, setFlipped] = useState(false);
-  const frontRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  const openCard = () => {
-    setFlipped(true);
-    requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
-  };
-
-  const closeCard = () => {
-    setFlipped(false);
-    requestAnimationFrame(() => frontRef.current?.focus({ preventScroll: true }));
-  };
-
-  const onFrontKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openCard();
-    }
-  };
-
-  const onBackKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Escape") closeCard();
-  };
-
-  return (
-    <motion.li
-      ref={liRef}
-      initial={reduce ? false : "hidden"}
-      animate={reduce || inView ? "shown" : "hidden"}
-      variants={{
-        hidden: { opacity: 0, y: "2rem" },
-        shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: index * 0.1 } },
-      }}
-      className="flex"
-    >
-      <div className="relative aspect-[4/5] w-full perspective-[1400px] lg:aspect-[3/4]">
-        <div
-          className={cn(
-            "relative size-full transform-3d",
-            !reduce && "transition-transform duration-700 ease-in-out",
-            !reduce && flipped && "rotate-y-180"
-          )}
-        >
-          {/* Front Face */}
-          <div
-            ref={frontRef}
-            role="button"
-            tabIndex={flipped ? -1 : 0}
-            aria-expanded={flipped}
-            aria-controls={backId}
-            aria-label={`Show capabilities for ${item.title}`}
-            aria-hidden={flipped}
-            inert={flipped}
-            onClick={openCard}
-            onKeyDown={onFrontKey}
-            className={cn(
-              "kit-card group absolute inset-0 flex cursor-pointer flex-col justify-between overflow-hidden p-6 text-left border border-border/80 outline-none backface-hidden focus-visible:ring-2 focus-visible:ring-accent",
-              flipped && "pointer-events-none",
-              reduce && "transition-opacity duration-500 ease-out",
-              reduce && flipped && "opacity-0"
-            )}
-          >
-            <div aria-hidden="true" className="flex items-center justify-between w-full">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-accent-foreground font-semibold bg-accent px-2 py-0.5">
-                0{index + 1} • {item.subtitle}
-              </span>
-              <div className="grid size-9 place-items-center rounded-full bg-background border border-border text-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
-                <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                  <path d="M4 12L12 4M12 4H6M12 4V10" />
-                </svg>
-              </div>
-            </div>
-
-            {item.imageSrc && (
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted my-4 border border-border/60">
-                <MotionMedia
-                  src={item.imageSrc}
-                  alt={item.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-            )}
-
-            <div>
-              <h3 className="font-heading text-2xl font-normal text-foreground group-hover:text-accent transition-colors">
-                {item.title}
-              </h3>
-              <p className="font-mono text-xs text-muted-foreground mt-1">Click or tap to flip for scope & details →</p>
-            </div>
-          </div>
-
-          {/* Back Face */}
-          <div
-            id={backId}
-            aria-hidden={!flipped}
-            inert={!flipped}
-            onKeyDown={onBackKey}
-            className={cn(
-              "absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[var(--radius-card)] bg-deep p-6 text-foreground border border-border backface-hidden",
-              !flipped && "pointer-events-none",
-              reduce ? cn("transition-opacity duration-500 ease-out", flipped ? "opacity-100" : "opacity-0") : "rotate-y-180"
-            )}
-          >
-            <button
-              ref={closeRef}
-              type="button"
-              aria-label="Close details"
-              onClick={closeCard}
-              className="absolute right-4 top-4 grid size-8 cursor-pointer place-items-center rounded-full bg-accent text-accent-foreground border border-accent hover:opacity-90 outline-none"
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 rotate-45" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                <path d="M8 3v10M3 8h10" />
-              </svg>
-            </button>
-
-            <div className="flex flex-col gap-3 pt-6">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                {item.subtitle}
-              </span>
-              <h3 className="font-heading text-2xl font-normal text-foreground">{item.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-            </div>
-
-            {item.features && item.features.length > 0 && (
-              <ul className="flex flex-col gap-2 py-4 border-y border-border/70 my-2">
-                {item.features.map((feat, i) => (
-                  <li key={i} className="flex items-center gap-2 text-xs font-mono text-foreground">
-                    <Check className="size-3.5 text-accent shrink-0" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <HydraArrowPill text={`Inquire About ${item.title.split(" ")[0]}`} href={item.ctaHref} tone="lime" className="self-start" />
-          </div>
-        </div>
-      </div>
-    </motion.li>
-  );
-}
+const pad = (value: number) => String(value).padStart(2, "0");
+const DESKTOP = "(min-width: 880px)";
 
 export default function ServicesGrid({
-  label = "Services & Capabilities",
-  title = "Build Right, Live Better",
-  description = "Comprehensive construction solutions tailored for residential estate owners, commercial developers, and property investors across Lakewood, NJ.",
+  label,
+  title = "Our Services",
+  description,
   services = DEFAULT_SERVICES,
+  ariaLabel,
+  className,
 }: ServicesGridProps) {
-  const reduce = Boolean(useReducedMotion());
+  const [active, setActive] = useState(0);
+  const [desktop, setDesktop] = useState(() => typeof window !== "undefined" && window.matchMedia(DESKTOP).matches);
+  const intent = useRef<number | undefined>(undefined);
+  const reduce = useReducedMotion();
+  const count = services.length;
+  const grow = Math.max(2.4, count * 0.65);
+
+  useEffect(() => {
+    const query = window.matchMedia(DESKTOP);
+    const update = () => setDesktop(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => {
+      query.removeEventListener("change", update);
+      window.clearTimeout(intent.current);
+    };
+  }, []);
+
+  const hoverOpen = (index: number) => {
+    window.clearTimeout(intent.current);
+    intent.current = window.setTimeout(() => setActive(index), 140);
+  };
+
+  const rise = (open: boolean, step: number): CSSProperties =>
+    reduce
+      ? {}
+      : {
+          opacity: open ? 1 : 0,
+          transform: open ? "translate3d(0,0,0)" : "translate3d(0,1.5rem,0)",
+          transitionProperty: "opacity, transform",
+          transitionDuration: open ? "900ms" : "200ms",
+          transitionTimingFunction: "cubic-bezier(0.19, 1, 0.22, 1)",
+          transitionDelay: open ? `${0.22 + step * 0.08}s` : "0s",
+        };
 
   return (
-    <section id="services" className="relative bg-card/30 py-[var(--section-space)] text-foreground border-y border-border/80">
-      {/* Background hairlines */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-0 w-full -translate-x-1/2 lg:w-[var(--container)]">
-        {["0%", "25%", "50%", "75%"].map((left) => (
-          <div key={left} style={{ left }} className="absolute inset-y-0 w-px bg-border/40" />
-        ))}
-      </div>
-
-      <div className="relative z-10 mx-auto w-[var(--container)]">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
-            {label && (
-              <div className="mb-3 inline-block bg-accent px-2.5 py-1 text-accent-foreground font-mono text-[length:var(--text-label)] uppercase tracking-wider">
-                {label}
-              </div>
-            )}
-            <MaskedLineReveal
-              tag="h2"
-              text={title}
-              stagger={0.06}
-              className="font-heading text-[length:var(--text-h2)] font-normal leading-tight text-foreground"
-            />
-          </div>
+    <section id="services" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground bg-background", className)}>
+      <div className="mx-auto w-[var(--container)]">
+        <div className="mx-auto flex max-w-[58rem] flex-col items-center text-center">
+          {label && <p className="font-body text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
+          <TerminalTitleSweep
+            text={title}
+            className="mt-[clamp(0.75rem,1.4vw,1.25rem)] max-w-[16em] text-balance text-[length:var(--text-h1)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+          />
           {description && (
-            <p className="max-w-md text-muted-foreground text-[length:var(--text-body)] leading-relaxed">
-              {description}
-            </p>
+            <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.45] text-muted-foreground font-body">{description}</p>
           )}
         </div>
 
-        {/* 3D Flip Card Grid */}
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((item, index) => (
-            <ServiceFlipCard key={item.id} item={item} index={index} reduce={reduce} />
-          ))}
+        <ul
+          onPointerLeave={() => window.clearTimeout(intent.current)}
+          style={{ "--n": count, "--g": grow } as CSSProperties}
+          className="@container mt-[clamp(3rem,6vw,5rem)] flex flex-col gap-[var(--gap)] lg:min-h-[clamp(30rem,40vw,36rem)] lg:flex-row lg:pt-[0.875rem]"
+        >
+          {services.map((item, index) => {
+            const open = !desktop || index === active;
+            return (
+              <motion.li
+                key={item.id}
+                initial={reduce ? false : { opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: index * 0.08 }}
+                onPointerEnter={desktop ? () => hoverOpen(index) : undefined}
+                style={{ flexGrow: desktop ? (open ? grow : 1) : undefined }}
+                className="relative min-w-0 transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(0.19,1,0.22,1)] lg:basis-0"
+              >
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute bottom-[calc(100%-1px)] left-[14%] right-[14%] hidden h-[0.875rem] origin-bottom bg-card border-t border-x border-border transition-transform duration-[700ms] ease-[cubic-bezier(0.19,1,0.22,1)] [clip-path:polygon(0.875rem_0,calc(100%-0.875rem)_0,100%_100%,0_100%)] lg:block",
+                    open ? "scale-y-100 delay-200" : "scale-y-0",
+                  )}
+                />
+                <div
+                  className={cn(
+                    "relative isolate flex h-full flex-col overflow-hidden rounded-[calc(var(--radius-card)*0.85)] border border-border/80 transition-colors duration-500",
+                    open
+                      ? "bg-card text-card-foreground shadow-lg"
+                      : "bg-card/40 text-foreground hover:bg-card/70",
+                  )}
+                >
+                  {item.imageSrc && (
+                    <div
+                      aria-hidden="true"
+                      className={cn("absolute inset-0 -z-10 transition-opacity duration-700 ease-out", open ? "opacity-100" : "opacity-0")}
+                    >
+                      <Media
+                        src={item.imageSrc}
+                        alt={item.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        className={cn(
+                          "size-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.19,1,0.22,1)]",
+                          open ? "scale-100" : "scale-110",
+                        )}
+                      />
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--card)_70%,transparent)_0%,color-mix(in_srgb,var(--card)_85%,transparent)_50%,var(--card)_100%)]" />
+                    </div>
+                  )}
+
+                  <div className="relative flex min-h-[18rem] grow flex-col p-[clamp(1.5rem,3.5vw,3rem)] lg:min-h-0 lg:w-[calc((100cqw-(var(--n)-1)*var(--gap))*var(--g)/(var(--g)+var(--n)-1))]">
+                    <div style={rise(open, 0)} className="font-body text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] text-accent">
+                      <p aria-hidden="true" className="inline">{pad(index + 1)}</p>
+                    </div>
+                    <h3
+                      style={rise(open, 1)}
+                      className="mt-3 text-balance text-[length:var(--text-h3)] leading-[1.15] tracking-[var(--heading-tracking)] text-foreground [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+                    >
+                      {item.title}
+                    </h3>
+                    <p style={rise(open, 2)} className="mt-[clamp(1rem,2vw,1.5rem)] max-w-[36rem] font-body text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
+                      {item.description}
+                    </p>
+                    <div style={rise(open, 3)} className="mt-auto pt-[clamp(1.5rem,2.5vw,2.25rem)]">
+                      <a
+                        href="#contact"
+                        tabIndex={open ? undefined : -1}
+                        className="btn-secondary min-h-[2.75rem] px-5 font-body text-xs font-semibold"
+                      >
+                        <span className="btn-label">Inquire About {item.title}</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-label={item.title}
+                    tabIndex={open ? -1 : undefined}
+                    onClick={() => setActive(index)}
+                    onFocus={() => setActive(index)}
+                    className={cn(
+                      "group absolute inset-0 hidden cursor-pointer flex-col justify-between p-[clamp(1.25rem,2vw,2rem)] text-left transition-[opacity,display] transition-discrete focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
+                      open ? "pointer-events-none opacity-0 duration-200" : "opacity-100 delay-300 duration-500 starting:opacity-0 lg:flex",
+                    )}
+                  >
+                    <div className="flex w-full items-start justify-between gap-3">
+                      <p aria-hidden="true" className="font-body text-[length:var(--text-label)] font-semibold leading-[1.3] text-accent">{pad(index + 1)}</p>
+                      <div aria-hidden="true" className="relative size-[0.875rem] shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:rotate-90">
+                        <div className="absolute left-0 top-1/2 h-px w-full bg-current" />
+                        <div className="absolute left-1/2 top-0 h-full w-px bg-current" />
+                      </div>
+                    </div>
+                    <p className="max-h-full whitespace-nowrap text-[length:clamp(1.125rem,0.85rem+0.7vw,1.5rem)] leading-none tracking-[-0.01em] [font-family:var(--font-heading)] [writing-mode:vertical-rl] rotate-180 text-foreground">
+                      {item.title}
+                    </p>
+                  </button>
+                </div>
+              </motion.li>
+            );
+          })}
         </ul>
       </div>
     </section>

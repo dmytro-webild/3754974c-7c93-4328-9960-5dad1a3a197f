@@ -1,194 +1,132 @@
 import { useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
-import { ShieldCheck, MessageSquare, Sparkles, Quote, CheckCircle2 } from "lucide-react";
-import HydraArrowPill from "@/components/kit/HydraArrowPill";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import Media from "@/components/kit/Media";
+
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type AboutFoundationProps = {
   label?: string;
   title?: string;
-  description?: string;
   imageSrc?: string;
   imageAlt?: string;
+  ariaLabel?: string;
+  className?: string;
 };
 
-const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
+const EXPO_IN_OUT: [number, number, number, number] = [0.87, 0, 0.13, 1];
+const EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const Cross = ({ index, still }: { index: number; still: boolean }) => (
+  <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-[1] size-3 -translate-x-1/2 -translate-y-1/2">
+    <motion.div
+      className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-border"
+      animate={still ? undefined : { scaleY: [1, 0, 1] }}
+      transition={{ duration: 5, ease: EXPO_IN_OUT, repeat: Infinity, delay: ((index * 7) % 20) / 10 }}
+    />
+    <motion.div
+      className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-border"
+      animate={still ? undefined : { scaleX: [1, 0, 1] }}
+      transition={{ duration: 5, ease: EXPO_IN_OUT, repeat: Infinity, delay: ((index * 11) % 20) / 10 }}
+    />
+  </div>
+);
+
+const differentiators = [
+  {
+    title: "Quality Craftsmanship",
+    text: "Premium materials and meticulous assembly engineered to exceed building standards.",
+  },
+  {
+    title: "Clear Communication",
+    text: "Direct site lead contact and transparent progress tracking from start to finish.",
+  },
+  {
+    title: "Structural Integrity",
+    text: "Precision framing and construction built to endure for generations.",
+  },
+];
 
 export default function AboutFoundation({
-  label = "About Hoffman Builder",
-  title = "Built on a Foundation of Trust.",
-  description = "Hoffman Builders is an experienced and professional construction company dedicated to providing our clients with the highest quality of construction in Lakewood, NJ. We use only the best materials and craftsmanship, take the time to understand your exact specifications, and deliver unyielding structural integrity on every project.",
-  imageSrc = "https://img.b2bpic.net/free-photo/scene-from-wood-working-industry-factory_23-2151352568.jpg",
-  imageAlt = "Scene from the wood working industry and factory",
+  label,
+  title = "About Hoffman",
+  imageSrc = "photo://Skyline Still086.jpg",
+  imageAlt = "Hoffman Builder Architectural Residence Skyline Still086",
+  ariaLabel,
+  className,
 }: AboutFoundationProps) {
-  const reduce = Boolean(useReducedMotion());
-  const mediaRef = useRef<HTMLDivElement>(null);
-
-  const whyPillars = [
-    {
-      icon: ShieldCheck,
-      title: "Uncompromising Quality",
-      text: "We source only premium grade materials and utilize advanced framing techniques designed to exceed local NJ building codes.",
-      points: [
-        "Rigorous material selection",
-        "Engineered for structural longevity",
-        "Zero shortcuts on foundation and framing",
-      ],
-    },
-    {
-      icon: MessageSquare,
-      title: "Transparent Communication",
-      text: "No guesswork or hidden costs. We provide structured progress reports, transparent budgets, and direct site lead access.",
-      points: [
-        "Dedicated single point-of-contact site supervisor",
-        "Weekly photo updates & milestone tracking",
-        "Upfront transparent line-item estimating",
-      ],
-    },
-    {
-      icon: Sparkles,
-      title: "Surgical Attention to Detail",
-      text: "From laser-leveled structural framing to seamless trim joints, every millimeter of your build receives meticulous care.",
-      points: [
-        "Precision joinery & architectural alignment",
-        "Flawless interior & exterior finish execution",
-        "Multi-point quality control checklist",
-      ],
-    },
-  ];
-
-  const highlights = [
-    "Unmatched material standards & structural engineering",
-    "Dedicated single point-of-contact project management",
-    "Complete compliance with Lakewood & NJ building codes",
-    "100% commitment to client satisfaction and peace of mind",
-  ];
+  const reduce = useReducedMotion();
+  const gridRef = useRef<HTMLDivElement>(null);
+  const visible = useInView(gridRef);
+  const still = !!reduce || !visible;
 
   return (
-    <section id="about" className="relative bg-background py-[var(--section-space)] text-foreground">
-      {/* Background Hairlines */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-0 w-full -translate-x-1/2 lg:w-[var(--container)]">
-        {["0%", "25%", "50%", "75%"].map((left) => (
-          <div key={left} style={{ left }} className="absolute inset-y-0 w-px bg-border/40" />
-        ))}
+    <section id="about" aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
+        {label && <p className="font-body text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
+        <TerminalTitleSweep
+          text={title}
+          className={cn("max-w-[16em] text-[length:var(--text-h1)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]", label && "mt-[clamp(0.75rem,1.4vw,1.25rem)]")}
+        />
+        <motion.p
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, ease: EXPO_OUT, delay: 0.2 }}
+          className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[42rem] text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground font-body text-pretty"
+        >
+          Hoffman Builder is an experienced residential and commercial construction company based in Lakewood, NJ. We work closely with our clients to understand exact specifications and deliver lasting structural quality. Every build is executed with fine craftsmanship, premium materials, and complete integrity.
+        </motion.p>
       </div>
 
-      <div className="relative z-10 w-[var(--container)] mx-auto flex flex-col gap-16">
-        {/* Top Text & Statement Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
-          <div className="flex flex-col items-start gap-4 max-w-2xl">
-            {label && (
-              <div className="bg-accent px-2.5 py-1 text-accent-foreground font-mono text-[length:var(--text-label)] uppercase tracking-wider">
-                {label}
-              </div>
-            )}
-
-            <MaskedLineReveal
-              tag="h2"
-              text={title}
-              stagger={0.06}
-              className="font-heading text-[length:var(--text-h2)] font-normal leading-tight text-foreground"
+      {/* Feature Photo Frame */}
+      <div className="mx-auto mt-[clamp(2.5rem,5vw,4rem)] w-[var(--container)]">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.97, y: 20 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: EXPO_OUT }}
+          className="relative h-[42vh] min-h-[18rem] w-full overflow-hidden rounded-[calc(var(--radius-card)*0.85)] bg-card border border-border/80 p-2.5 shadow-md"
+        >
+          <div className="relative size-full overflow-hidden rounded-[calc(var(--radius-card)*0.7)] bg-muted">
+            <Media
+              src={imageSrc}
+              alt={imageAlt}
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover"
             />
           </div>
+        </motion.div>
+      </div>
 
-          <div className="max-w-lg flex flex-col items-start gap-4">
-            <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
-              {description}
-            </p>
-            <HydraArrowPill text="Explore Our Dedicated Build Process" href="/process" tone="lime" />
-          </div>
-        </div>
-
-        {/* Parallax Image Band with 4-Column Hairline Strips */}
-        <div ref={mediaRef} className="relative h-[55vh] min-h-[22rem] w-full overflow-hidden border border-border bg-card shadow-sm">
-          <ImageScrollParallax imageSrc={imageSrc} imageAlt={imageAlt} strength={0.15} className="absolute inset-0 aspect-auto h-full rounded-none" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid grid-cols-4">
-            {[0, 1, 2, 3].map((column) => (
-              <div key={column} className="relative h-full border-r border-white/20 last:border-r-0" />
-            ))}
-          </div>
-          <div className="absolute bottom-6 left-6 right-6 lg:left-8 lg:right-auto max-w-md bg-background/95 backdrop-blur-md p-6 border border-border shadow-lg">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-accent-foreground font-semibold bg-accent px-2 py-0.5 inline-block mb-2">
-              Our Core Guarantee
-            </p>
-            <p className="font-heading text-lg text-foreground font-normal">
-              "We build your trust while you build your future."
-            </p>
-          </div>
-        </div>
-
-        {/* Why Hoffman Core Differentiators Grid */}
-        <div>
-          <div className="mb-8">
-            <span className="font-mono text-xs uppercase tracking-wider text-accent-foreground font-semibold bg-accent px-2.5 py-1 inline-block mb-2">
-              Why Choose Hoffman
-            </span>
-            <h3 className="font-heading text-2xl lg:text-3xl font-normal text-foreground">
-              Uncompromising Standards in Every Detail
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {whyPillars.map((item, idx) => {
-              const IconComp = item.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  initial={reduce ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, ease: EXPO_OUT, delay: idx * 0.1 }}
-                  className="bg-card p-6 border border-border/80 flex flex-col justify-between shadow-sm"
-                >
-                  <div>
-                    <div className="size-10 bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-4">
-                      <IconComp className="size-5" />
-                    </div>
-                    <h4 className="font-heading text-xl font-normal text-foreground mb-2">
-                      {item.title}
-                    </h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                      {item.text}
-                    </p>
-                  </div>
-
-                  <ul className="pt-4 border-t border-border/60 flex flex-col gap-2">
-                    {item.points.map((pt, i) => (
-                      <li key={i} className="text-[11px] font-mono text-foreground flex items-center gap-2">
-                        <span className="size-1.5 bg-accent shrink-0" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Testimonial Quote Banner */}
-        <div className="bg-card border border-border/80 p-8 lg:p-10 flex flex-col md:flex-row items-center gap-6 justify-between">
-          <div className="flex items-start gap-4 max-w-3xl">
-            <Quote className="size-8 text-accent shrink-0 opacity-80" />
-            <div>
-              <p className="font-heading text-lg md:text-xl font-normal text-foreground leading-snug mb-1">
-                "The most professional construction experience we have ever had. The attention to detail on our build and continuous communication throughout was remarkable."
-              </p>
-              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                — Lakewood Homeowner & Client
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Highlights Checklist Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8 border-t border-border/80">
-          {highlights.map((h, i) => (
-            <div key={i} className="flex items-center gap-3">
-              <CheckCircle2 className="size-4 shrink-0 text-accent" />
-              <span className="text-xs font-mono text-foreground">{h}</span>
-            </div>
+      {/* Differentiators Grid with Reference Line Accents */}
+      <div ref={gridRef} className="mx-auto mt-[clamp(2.5rem,5vw,4rem)] w-[var(--container)]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[var(--gap)]">
+          {differentiators.map((diff, i) => (
+            <motion.div
+              key={i}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: EXPO_OUT, delay: i * 0.1 }}
+              className="relative flex flex-col justify-between rounded-[calc(var(--radius-card)*0.75)] bg-card border border-border/80 p-[clamp(1.5rem,3vw,2.25rem)] shadow-sm"
+            >
+              <Cross index={i} still={still} />
+              <div className="flex flex-col gap-3">
+                <span className="font-body text-[length:var(--text-label)] font-semibold uppercase text-accent tracking-[var(--label-tracking)]">
+                  0{i + 1}
+                </span>
+                <h3 className="font-heading text-[length:var(--text-h3)] font-normal text-foreground leading-[1.2]">
+                  {diff.title}
+                </h3>
+                <p className="font-body text-[length:var(--text-body)] text-muted-foreground leading-[1.45]">
+                  {diff.text}
+                </p>
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

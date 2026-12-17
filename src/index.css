@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Geist:wght@100..900&family=PT+Mono&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -40,34 +40,34 @@
   --tint-2: #f4efdf;
   --tint-3: #f7f3e8;
 
-  --font-heading: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "PT Mono", ui-monospace, Menlo, monospace;
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-body: "Manrope", sans-serif;
+  --font-label: "Manrope", sans-serif;
   --heading-weight: 400;
-  --heading-tracking: -0.04em;
-  --heading-leading: 1.05;
-  --text-display: clamp(2.5rem, 1.664rem + 3.429vw, 4.75rem);
-  --text-h1: clamp(2.5rem, 1.664rem + 3.429vw, 4.75rem);
-  --text-h2: clamp(2.25rem, 1.6rem + 2.667vw, 4rem);
-  --text-h3: clamp(1.5rem, 1.221rem + 1.143vw, 2.25rem);
-  --text-body-lg: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
-  --text-body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);
-  --text-small: 0.9375rem;
+  --heading-tracking: -0.01em;
+  --heading-leading: 1;
+  --text-display: clamp(3.625rem, 3.06rem + 2.32vw, 5.25rem);
+  --text-h1: clamp(2.5rem, 1.8rem + 2.857vw, 4.375rem);
+  --text-h2: clamp(1.875rem, 1.457rem + 1.714vw, 3rem);
+  --text-h3: clamp(1.5rem, 1.256rem + 1vw, 2.156rem);
+  --text-body-lg: clamp(1.125rem, 1.009rem + 0.476vw, 1.4375rem);
+  --text-body: clamp(1rem, 0.953rem + 0.19vw, 1.125rem);
+  --text-small: clamp(0.875rem, 0.851rem + 0.095vw, 0.9375rem);
   --text-label: 0.8125rem;
   --label-tracking: 0em;
-  --label-case: uppercase;
+  --label-case: none;
 
-  --gutter: 1rem;
+  --gutter: clamp(1.25rem, 0.3625rem + 3.646vw, 3.5rem);
   --max-w: 1280px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
-  --section-space: clamp(6.25rem, 4.857rem + 5.714vw, 10rem);
-  --gap: 1rem;
+  --section-space: clamp(5rem, 4.6rem + 1.1vw, 5.625rem);
+  --gap: clamp(1.25rem, 1.11rem + 0.57vw, 1.625rem);
   --grid-columns: 12;
 
-  --radius: 0.1875rem;
-  --radius-card: 0.125rem;
-  --radius-button: 999px;
-  --radius-image: 0rem;
+  --radius: 0.5rem;
+  --radius-card: 1.5rem;
+  --radius-button: 0.5rem;
+  --radius-image: 0.75rem;
 
   --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-in-out: cubic-bezier(0.52, 0, 0, 1);
@@ -101,7 +101,7 @@
   --color-ring: var(--ring);
 
   --font-sans: var(--font-body);
-  --font-mono: var(--font-label);
+  --font-mono: var(--font-body);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

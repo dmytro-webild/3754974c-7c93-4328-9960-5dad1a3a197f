@@ -4,30 +4,25 @@ import FooterNotchReveal from "@/components/sections/footer/FooterNotchReveal";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="solid" data-card="outline" data-pattern="grid">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="solid" data-card="outline">
       <header data-webild-section="Header">
         <NavbarGlassPlate
           brand="Hoffman Builder"
           logoSrc="https://hoffmanbuilder.com/wp-content/uploads/2023/09/H_B_logo_2-removebg-preview.png"
           navItems={[
+            { name: "About", href: "/#about" },
             { name: "Services", href: "/#services" },
             { name: "Projects", href: "/#projects" },
-            { name: "About", href: "/#about" },
-            { name: "Our Process", href: "/process" },
             { name: "Contact", href: "/#contact" },
           ]}
           primaryButton={{
             text: "Start Your Project",
             href: "/#contact",
           }}
-          secondaryButton={{
-            text: "Explore Work",
-            href: "/#projects",
-          }}
         />
       </header>
 
-      <main className="flex-grow" data-button="solid" data-card="outline" data-pattern="grid">
+      <main className="flex-grow">
         <Outlet />
       </main>
 
@@ -35,8 +30,17 @@ export default function Layout() {
         <FooterNotchReveal
           brand="Hoffman Builder"
           logoSrc="https://hoffmanbuilder.com/wp-content/uploads/2023/09/H_B_logo_2-removebg-preview.png"
-          note="Premier residential, commercial construction, and custom remodeling in Lakewood, NJ. Built on a foundation of trust, craftsmanship, and experience."
+          note="Residential and commercial construction, built on quality and trust."
           columns={[
+            {
+              title: "Navigation",
+              links: [
+                { text: "About", href: "/#about" },
+                { text: "Services", href: "/#services" },
+                { text: "Projects", href: "/#projects" },
+                { text: "Contact", href: "/#contact" },
+              ],
+            },
             {
               title: "Services",
               links: [
@@ -46,28 +50,14 @@ export default function Layout() {
               ],
             },
             {
-              title: "Navigation",
-              links: [
-                { text: "Services", href: "/#services" },
-                { text: "Projects Portfolio", href: "/#projects" },
-                { text: "About Hoffman", href: "/#about" },
-                { text: "Our Four-Step Process", href: "/process" },
-                { text: "Contact Us", href: "/#contact" },
-              ],
-            },
-            {
               title: "Contact Info",
               links: [
-                { text: "Phone: 732-684-6969", href: "tel:7326846969" },
+                { text: "Phone: (732) 684-6969", href: "tel:7326846969" },
                 { text: "Email: office@hoffmanbuilder.com", href: "mailto:office@hoffmanbuilder.com" },
-                { text: "141 Lehigh Ave, Unit 1", href: "/#contact" },
+                { text: "1105 E County Line Rd, Suite 209", href: "/#contact" },
                 { text: "Lakewood, NJ 08701", href: "/#contact" },
               ],
             },
-          ]}
-          socials={[
-            { text: "Instagram", href: "https://instagram.com" },
-            { text: "LinkedIn", href: "https://linkedin.com" },
           ]}
           copyright="© 2026 Hoffman Builder. All rights reserved."
           legal="Lakewood, NJ • Licensed & Insured Contractor"
