@@ -101,7 +101,7 @@ export default function FooterNotchReveal({
           initial={reduce ? false : "hidden"}
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
-          className="mt-8 sm:mt-12 overflow-hidden pb-[0.06em]"
+          className="mt-8 sm:mt-12 overflow-hidden pb-2 -mb-2"
         >
           <motion.a
             href={`tel:${phone.replace(/\D/g, "")}`}

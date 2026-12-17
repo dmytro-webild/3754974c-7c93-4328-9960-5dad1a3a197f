@@ -42,7 +42,7 @@
   --font-script: "Pinyon Script", cursive;
   --heading-weight: 600;
   --heading-tracking: -0.02em;
-  --heading-leading: 0.95;
+  --heading-leading: 1.05;
   --text-display: clamp(3.5rem, 2.5rem + 7.5vw, 9.5rem);
   --text-h1: clamp(2.5rem, 1.5rem + 5vw, 6rem);
   --text-h2: clamp(1.875rem, 1.3rem + 2.6vw, 3.5rem);

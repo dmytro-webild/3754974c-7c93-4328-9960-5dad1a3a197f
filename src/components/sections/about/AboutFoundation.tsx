@@ -58,7 +58,7 @@ export default function AboutFoundation({
           </p>
         )}
 
-        <EraTitle text={title} script="trust" align="center" rule />
+        <EraTitle text={title} align="center" rule />
 
         {/* Central Arch Framed Photography Frame */}
         <motion.div

@@ -17,7 +17,6 @@ type HeroSplitProps = {
 };
 
 const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
-const EASE_RISE: [number, number, number, number] = [0.75, 0, 0.25, 1];
 
 export default function HeroSplit({
   label = "Hoffman Builder • Lakewood, NJ",
@@ -81,7 +80,7 @@ export default function HeroSplit({
       </div>
 
       {/* Hero Header & Architectural Poster Details */}
-      <div className="relative z-10 mx-auto flex w-[var(--container)] grow flex-col justify-center pt-[clamp(7rem,16vh,10rem)] pb-[clamp(4rem,10vh,7rem)] text-center">
+      <div className="relative z-10 mx-auto flex w-[var(--container)] grow flex-col justify-center pt-[clamp(8rem,18vh,11rem)] pb-[clamp(4rem,10vh,7rem)] text-center">
         <motion.div
           style={reduce ? undefined : { y: titleY }}
           className="flex flex-col items-center"
@@ -106,26 +105,16 @@ export default function HeroSplit({
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.3 }}
-            className="max-w-[16em] text-balance font-heading text-[length:var(--text-display)] font-bold leading-[0.92] tracking-tight uppercase text-white"
+            className="max-w-[16em] text-balance font-heading text-[length:var(--text-display)] font-bold leading-[1.02] pb-1 tracking-tight uppercase text-white"
           >
             {title}
           </motion.h1>
-
-          {/* Script Accent line */}
-          <motion.p
-            initial={reduce ? false : { opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: EASE_RISE, delay: 0.45 }}
-            className="mt-2 font-script text-[length:clamp(2.5rem,5vw,4.5rem)] text-accent/90 -rotate-3"
-          >
-            Hoffman Craftsmanship
-          </motion.p>
 
           {description && (
             <motion.p
               initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.55 }}
+              transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.45 }}
               className="mt-6 max-w-[34rem] font-body text-[length:var(--text-body-lg)] leading-[1.6] text-white/85 text-pretty"
             >
               {description}

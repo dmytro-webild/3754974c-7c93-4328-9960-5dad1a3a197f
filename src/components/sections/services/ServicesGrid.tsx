@@ -151,7 +151,7 @@ export default function ServicesGrid({
             <p className="font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
               {label}
             </p>
-            <h2 className="font-heading text-[length:var(--text-h1)] uppercase leading-[0.92] tracking-tight text-white">
+            <h2 className="font-heading text-[length:var(--text-h1)] uppercase leading-[1.02] pb-1 tracking-tight text-white">
               {title}
             </h2>
             {description && (
@@ -166,7 +166,7 @@ export default function ServicesGrid({
         <div className="relative z-10 mx-auto w-[var(--container)] my-auto py-12">
           <ul className="flex flex-col gap-4 lg:ml-auto lg:max-w-2xl">
             {services.map((item, i) => (
-              <li key={item.id || i} className="overflow-hidden">
+              <li key={item.id || i} className="overflow-hidden pb-1">
                 <motion.h3
                   initial={reduce ? false : { y: "105%" }}
                   animate={{ y: seen ? "0%" : "105%" }}
@@ -204,7 +204,7 @@ export default function ServicesGrid({
             <AnimatePresence mode="wait" initial={false}>
               {seen && current && (
                 <motion.div key={active} initial="enter" animate="show" exit="leave" className="flex flex-col gap-3">
-                  <div className="overflow-hidden">
+                  <div className="overflow-hidden pb-1">
                     <motion.p variants={rise(0)} className="font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
                       Discipline 0{active + 1} / {current.assetTag}
                     </motion.p>
@@ -214,7 +214,7 @@ export default function ServicesGrid({
                       <p className="sr-only">{current.description}</p>
                       {words.map((word, i) => (
                         <Fragment key={i}>
-                          <div aria-hidden="true" className="inline-block overflow-hidden pb-[0.06em] align-top">
+                          <div aria-hidden="true" className="inline-block overflow-hidden pb-[0.25em] -mb-[0.2em] align-top">
                             <motion.div variants={rise(0.08 + i * 0.02)} className="inline-block">
                               {word}
                             </motion.div>

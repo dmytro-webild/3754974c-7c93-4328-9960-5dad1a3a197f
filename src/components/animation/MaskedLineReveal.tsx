@@ -178,7 +178,7 @@ const MaskedLineReveal = ({
         </div>
       )}
       {rows.map((row, i) => (
-        <div key={i} aria-hidden={separateLines ? undefined : true} className={cn("block overflow-hidden pb-[0.12em] -mb-[0.12em]", i > 0 && "indent-0")}>
+        <div key={i} aria-hidden={separateLines ? undefined : true} className={cn("block overflow-hidden pb-[0.25em] -mb-[0.2em]", i > 0 && "indent-0")}>
           <div
             className={cn("block", !lines && measured && "whitespace-nowrap")}
             style={{

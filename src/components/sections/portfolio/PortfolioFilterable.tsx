@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaCarouselType } from "embla-carousel";
-import { X, ArrowRight, Camera, ChevronDown, Maximize2 } from "lucide-react";
+import { X, ArrowRight, Camera, ChevronDown, Maximize2, ChevronLeft, ChevronRight } from "lucide-react";
 import EraArchWindow from "@/components/kit/EraArchWindow";
 import Media from "@/components/kit/Media";
 import EraTitle from "@/components/kit/EraTitle";
@@ -82,7 +82,8 @@ export default function PortfolioFilterable({
 }: PortfolioFilterableProps) {
   const [selectedProperty, setSelectedProperty] = useState<PropertyGroup | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [expandedPhoto, setExpandedPhoto] = useState<ProjectPhoto | null>(null);
+  const [expandedPhotoIndex, setExpandedPhotoIndex] = useState<number | null>(null);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center" });
   const [active, setActive] = useState(0);
@@ -90,7 +91,7 @@ export default function PortfolioFilterable({
   const handleOpenProperty = (prop: PropertyGroup) => {
     setSelectedProperty(prop);
     setIsExpanded(false);
-    setExpandedPhoto(null);
+    setExpandedPhotoIndex(null);
   };
 
   const onSelect = useCallback((api: EmblaCarouselType) => setActive(api.selectedScrollSnap()), []);
@@ -104,6 +105,66 @@ export default function PortfolioFilterable({
     };
   }, [emblaApi, onSelect]);
 
+  // Lock body scroll when modal or photo lightbox is open
+  useEffect(() => {
+    if (selectedProperty || expandedPhotoIndex !== null) {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+  }, [selectedProperty, expandedPhotoIndex]);
+
+  // Keyboard navigation for single photo view
+  useEffect(() => {
+    if (expandedPhotoIndex === null || !selectedProperty) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        setExpandedPhotoIndex((prev) =>
+          prev !== null && prev > 0 ? prev - 1 : selectedProperty.photos.length - 1
+        );
+      } else if (e.key === "ArrowRight") {
+        setExpandedPhotoIndex((prev) =>
+          prev !== null && prev < selectedProperty.photos.length - 1 ? prev + 1 : 0
+        );
+      } else if (e.key === "Escape") {
+        setExpandedPhotoIndex(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [expandedPhotoIndex, selectedProperty]);
+
+  const handleNextPhoto = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (selectedProperty && expandedPhotoIndex !== null) {
+      setExpandedPhotoIndex((expandedPhotoIndex + 1) % selectedProperty.photos.length);
+    }
+  };
+
+  const handlePrevPhoto = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (selectedProperty && expandedPhotoIndex !== null) {
+      setExpandedPhotoIndex((expandedPhotoIndex - 1 + selectedProperty.photos.length) % selectedProperty.photos.length);
+    }
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) handleNextPhoto();
+      else handlePrevPhoto();
+    }
+    setTouchStartX(null);
+  };
+
   return (
     <section id="projects" className="relative bg-background py-[var(--section-space)] text-foreground overflow-hidden">
       <div className="mx-auto w-[var(--container)] flex flex-col items-center">
@@ -113,7 +174,7 @@ export default function PortfolioFilterable({
             {label}
           </p>
         )}
-        <EraTitle text={title} script="portfolio" align="center" rule />
+        <EraTitle text={title} align="center" rule />
 
         {description && (
           <p className="mt-4 max-w-[36rem] text-center font-body text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">
@@ -157,7 +218,7 @@ export default function PortfolioFilterable({
                             <span>{prop.location}</span>
                           </div>
 
-                          <h3 className="font-heading text-[length:var(--text-h2)] font-bold text-foreground leading-[0.98] uppercase tracking-tight transition-colors group-hover:text-accent">
+                          <h3 className="font-heading text-[length:var(--text-h2)] font-bold text-foreground leading-[1.02] pb-1 uppercase tracking-tight transition-colors group-hover:text-accent">
                             {prop.propertyName}
                           </h3>
                           <p className="font-label text-xs font-semibold text-accent/90 mt-2 uppercase tracking-wider">
@@ -225,8 +286,11 @@ export default function PortfolioFilterable({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedProperty(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-deep/80 backdrop-blur-md overflow-y-auto text-deep-foreground"
+            onClick={() => {
+              setSelectedProperty(null);
+              setExpandedPhotoIndex(null);
+            }}
+            className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md p-4 sm:p-6 lg:p-10 text-deep-foreground flex justify-center items-start"
           >
             <motion.div
               initial={{ scale: 0.96, opacity: 0, y: 20 }}
@@ -234,38 +298,41 @@ export default function PortfolioFilterable({
               exit={{ scale: 0.96, opacity: 0, y: 20 }}
               transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-deep border border-deep-foreground/20 p-6 sm:p-10 rounded-[var(--radius-card)] shadow-2xl"
+              className="relative my-auto sm:my-8 w-full max-w-5xl bg-deep border border-deep-foreground/20 p-6 sm:p-10 rounded-[var(--radius-card)] shadow-2xl"
             >
-              <div className="sticky top-0 z-30 flex justify-end -mt-2 -mr-2 mb-2">
+              <div className="sticky top-0 z-40 flex justify-between items-center bg-deep/95 pb-4 mb-6 border-b border-deep-foreground/15 backdrop-blur-md">
+                <div className="pr-4">
+                  <div className="flex items-center gap-2 font-label text-xs uppercase tracking-[var(--label-tracking)] text-accent mb-1">
+                    <span>{selectedProperty.category}</span>
+                    <span>•</span>
+                    <span>{selectedProperty.location}</span>
+                  </div>
+                  <h3 className="font-heading text-2xl sm:text-3xl lg:text-4xl uppercase font-bold text-white leading-tight">
+                    {selectedProperty.propertyName}
+                  </h3>
+                </div>
                 <button
                   type="button"
-                  onClick={() => setSelectedProperty(null)}
-                  className="flex size-10 items-center justify-center rounded-full bg-deep/90 border border-deep-foreground/40 text-deep-foreground hover:border-accent hover:text-accent shadow-md backdrop-blur-md transition-colors cursor-pointer"
+                  onClick={() => {
+                    setSelectedProperty(null);
+                    setExpandedPhotoIndex(null);
+                  }}
+                  className="flex size-11 shrink-0 items-center justify-center rounded-full bg-deep border border-deep-foreground/40 text-white hover:border-accent hover:text-accent shadow-md backdrop-blur-md transition-colors cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="size-5" />
                 </button>
               </div>
 
-              <div className="mb-8 pr-12">
-                <div className="flex items-center gap-2 mb-2 font-label text-xs uppercase tracking-[var(--label-tracking)] text-accent">
-                  <span>{selectedProperty.category}</span>
-                  <span>•</span>
-                  <span>{selectedProperty.location}</span>
-                </div>
-                <h3 className="font-heading text-3xl sm:text-4xl uppercase font-bold text-white">
-                  {selectedProperty.propertyName}
-                </h3>
-                <p className="font-body text-sm text-deep-foreground/80 mt-2 max-w-2xl leading-relaxed">
-                  {selectedProperty.caption}
-                </p>
-              </div>
+              <p className="font-body text-sm sm:text-base text-deep-foreground/80 mb-8 max-w-3xl leading-relaxed">
+                {selectedProperty.caption}
+              </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {(isExpanded ? selectedProperty.photos : selectedProperty.photos.slice(0, 4)).map((photo, i) => (
                   <div
                     key={i}
-                    onClick={() => setExpandedPhoto(photo)}
+                    onClick={() => setExpandedPhotoIndex(i)}
                     className="group/card cursor-pointer flex flex-col bg-deep-foreground/5 border border-deep-foreground/15 p-3 rounded-none shadow-xs hover:border-accent/60 transition-all duration-300"
                   >
                     <EraArchWindow className="relative aspect-[4/3] w-full bg-muted overflow-hidden">
@@ -313,34 +380,70 @@ export default function PortfolioFilterable({
 
       {/* Expanded Single Photo Lightbox View */}
       <AnimatePresence>
-        {expandedPhoto && (
+        {expandedPhotoIndex !== null && selectedProperty && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setExpandedPhoto(null)}
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-lg"
+            onClick={() => setExpandedPhotoIndex(null)}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-lg select-none"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl max-h-[90vh] flex flex-col items-center justify-center"
+              className="relative w-full max-w-5xl max-h-[92vh] flex flex-col items-center justify-center"
             >
+              {/* Close Button */}
               <button
                 type="button"
-                onClick={() => setExpandedPhoto(null)}
-                className="absolute -top-12 right-0 flex size-10 items-center justify-center rounded-full border border-white/30 text-white hover:border-accent hover:text-accent transition-colors cursor-pointer"
+                onClick={() => setExpandedPhotoIndex(null)}
+                className="absolute -top-12 right-0 sm:right-2 flex size-10 items-center justify-center rounded-full border border-white/40 bg-black/60 text-white hover:border-accent hover:text-accent transition-colors cursor-pointer z-50"
                 aria-label="Close photo view"
               >
                 <X className="size-5" />
               </button>
-              <Media
-                src={expandedPhoto.src}
-                alt={expandedPhoto.caption}
-                className="max-h-[80vh] max-w-full object-contain rounded-sm border border-white/10 shadow-2xl"
-              />
-              <div className="mt-4 text-center font-label text-xs uppercase tracking-[var(--label-tracking)] text-white/90">
-                <span>{expandedPhoto.caption}</span>
-                <span className="text-accent ml-3">• {expandedPhoto.tag}</span>
+
+              {/* Navigation Arrows */}
+              {selectedProperty.photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handlePrevPhoto}
+                    className="absolute left-2 sm:-left-12 top-1/2 -translate-y-1/2 flex size-11 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white hover:border-accent hover:text-accent transition-colors cursor-pointer z-50"
+                    aria-label="Previous photograph"
+                  >
+                    <ChevronLeft className="size-6" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleNextPhoto}
+                    className="absolute right-2 sm:-right-12 top-1/2 -translate-y-1/2 flex size-11 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white hover:border-accent hover:text-accent transition-colors cursor-pointer z-50"
+                    aria-label="Next photograph"
+                  >
+                    <ChevronRight className="size-6" />
+                  </button>
+                </>
+              )}
+
+              {/* Photo Display */}
+              <div className="relative flex items-center justify-center max-h-[78vh] w-full overflow-hidden">
+                <Media
+                  src={selectedProperty.photos[expandedPhotoIndex].src}
+                  alt={selectedProperty.photos[expandedPhotoIndex].caption}
+                  className="max-h-[78vh] max-w-full object-contain rounded-sm border border-white/10 shadow-2xl"
+                />
+              </div>
+
+              {/* Photo Caption & Counter */}
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-center font-label text-xs uppercase tracking-[var(--label-tracking)] text-white/90">
+                <span className="text-accent font-semibold">
+                  Photo {expandedPhotoIndex + 1} of {selectedProperty.photos.length}
+                </span>
+                <span>•</span>
+                <span>{selectedProperty.photos[expandedPhotoIndex].caption}</span>
+                <span className="text-accent">• {selectedProperty.photos[expandedPhotoIndex].tag}</span>
               </div>
             </div>
           </motion.div>
@@ -349,4 +452,3 @@ export default function PortfolioFilterable({
     </section>
   );
 }
-
