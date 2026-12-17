@@ -3,13 +3,10 @@ import ServicesGrid from "@/components/sections/services/ServicesGrid";
 import PortfolioFilterable from "@/components/sections/portfolio/PortfolioFilterable";
 import AboutFoundation from "@/components/sections/about/AboutFoundation";
 import ContactLightForm from "@/components/sections/contact/ContactLightForm";
-import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 
 export default function HomePage() {
   return (
     <>
-      <LoaderNotchSplit brand="Hoffman Builder" />
-
       {/* 1. Hero Section */}
       <div id="home" data-webild-section="HeroSplit" data-webild-section-id="HeroSplit-1" data-section="home">
         <HeroSplit
