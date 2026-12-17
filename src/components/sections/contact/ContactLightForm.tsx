@@ -53,7 +53,7 @@ export default function ContactLightForm({
             {label}
           </p>
         )}
-        <EraTitle text={title} script="hello" align="center" rule />
+        <EraTitle text={title} align="center" rule />
 
         {description && (
           <p className="mt-4 max-w-[36rem] text-center font-body text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">

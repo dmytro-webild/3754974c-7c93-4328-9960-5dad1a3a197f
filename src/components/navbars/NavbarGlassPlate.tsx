@@ -161,7 +161,7 @@ export default function NavbarGlassPlate({
 
             <ul className="mt-[clamp(2.5rem,8vh,5rem)] flex flex-col items-center gap-6 text-center">
               {navItems.map((item, i) => (
-                <li key={`${i}-${item.href}`} className="overflow-hidden">
+                <li key={`${i}-${item.href}`} className="overflow-hidden pb-1">
                   <motion.a
                     href={item.href}
                     onClick={() => setOpen(false)}
