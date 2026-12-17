@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaCarouselType } from "embla-carousel";
-import { X, ArrowRight, Camera } from "lucide-react";
+import { X, ArrowRight, Camera, ChevronDown, Maximize2 } from "lucide-react";
 import EraArchWindow from "@/components/kit/EraArchWindow";
 import Media from "@/components/kit/Media";
 import EraTitle from "@/components/kit/EraTitle";
@@ -42,12 +42,12 @@ const PROPERTIES: PropertyGroup[] = [
     specs: "Custom Luxury Estate • Gourmet Kitchen & Primary Suite",
     caption: "A comprehensive custom luxury residential build featuring precision architectural framing, custom coffered ceilings, marble waterfall kitchen island, and bespoke interior millwork.",
     photos: [
-      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991862-xk3fbz1s.jpg", caption: "Gourmet Kitchen with Waterfall Marble Island", tag: "10_hl7a5161" },
-      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527535788-eccuub97.jpg", caption: "Chef's Kitchen with Marble Slab Wall & Island Sink", tag: "Gourmet Kitchen" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991862-xk3fbz1s.jpg", caption: "Gourmet Kitchen with Waterfall Marble Island", tag: "Gourmet Kitchen" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527535788-eccuub97.jpg", caption: "Chef's Kitchen with Marble Slab Wall & Island Sink", tag: "Chef's Kitchen" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527535787-ne47oe80.jpg", caption: "Integrated Refrigerator & Custom Cabinetry Nook", tag: "Custom Cabinetry" },
-      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991860-ne5qx51j.jpg", caption: "Dining Room & Custom Wet Bar Area", tag: "1_hl7a5134" },
-      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991858-s4yvsx62.jpg", caption: "Executive Office with Coffered Ceiling", tag: "8_hl7a5152" },
-      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991861-ennkoyb2.jpg", caption: "Luxury Spa Primary Bathroom with Tub & Double Vanity", tag: "16_hl7a5179" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991860-ne5qx51j.jpg", caption: "Dining Room & Custom Wet Bar Area", tag: "Dining Room" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991858-s4yvsx62.jpg", caption: "Executive Office with Coffered Ceiling", tag: "Executive Office" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991861-ennkoyb2.jpg", caption: "Luxury Spa Primary Bathroom with Tub & Double Vanity", tag: "Primary Spa Bath" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527535786-kw3prmza.jpg", caption: "En-Suite Walk-In Glass Shower & Pebble Tile", tag: "Walk-In Shower" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527535784-lrmo01sb.jpg", caption: "Custom Primary Walk-In Closet & Millwork", tag: "Walk-In Closet" },
     ],
@@ -61,8 +61,13 @@ const PROPERTIES: PropertyGroup[] = [
     specs: "Architectural Residence • Modern Exterior & Framing",
     caption: "Modern residential estate construction engineered for structural durability, seamless indoor-outdoor flow, and refined architectural proportions.",
     photos: [
-      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg", caption: "Custom Estate Architectural Build", tag: "Still086" },
-      { src: "https://img.b2bpic.net/free-photo/low-angle-building-with-many-windows_23-2148252801.jpg", caption: "Front Elevation & Architectural Entryway", tag: "Still003" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg", caption: "Custom Estate Architectural Build & Timber Framing", tag: "Exterior Framing" },
+      { src: "https://img.b2bpic.net/free-photo/low-angle-building-with-many-windows_23-2148252801.jpg", caption: "Front Elevation & Structural Design", tag: "Front Elevation" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816708-xmoxdq9l.jpg", caption: "Vaulted Great Room with Cove Lighting & Arched Window", tag: "Great Room" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816709-6ltz9kqa.jpg", caption: "Custom Marble Fireplace & Wood Chevron Chimney Breast", tag: "Fireplace Hearth" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816710-aqc4fh9e.jpg", caption: "Executive Study with Coffered Ceiling & Built-in Shelving", tag: "Executive Study" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816711-g01nu6ar.jpg", caption: "Gourmet Kitchen with Custom Wood Cabinetry & Brass Accents", tag: "Chef's Kitchen" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816712-wrd5vn6o.jpg", caption: "Bespoke Interior Millwork & Architectural Finishing", tag: "Interior Millwork" },
     ],
   },
 ];
@@ -75,8 +80,17 @@ export default function PortfolioFilterable({
   description = "A curated showcase of Hoffman Builder's residential and commercial architectural achievements.",
 }: PortfolioFilterableProps) {
   const [selectedProperty, setSelectedProperty] = useState<PropertyGroup | null>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [expandedPhoto, setExpandedPhoto] = useState<ProjectPhoto | null>(null);
+
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center" });
   const [active, setActive] = useState(0);
+
+  const handleOpenProperty = (prop: PropertyGroup) => {
+    setSelectedProperty(prop);
+    setIsExpanded(false);
+    setExpandedPhoto(null);
+  };
 
   const onSelect = useCallback((api: EmblaCarouselType) => setActive(api.selectedScrollSnap()), []);
 
@@ -118,7 +132,7 @@ export default function PortfolioFilterable({
                   className="min-w-0 shrink-0 grow-0 basis-full px-[calc(var(--gap)/2)] lg:basis-[82%]"
                 >
                   <div
-                    onClick={() => setSelectedProperty(prop)}
+                    onClick={() => handleOpenProperty(prop)}
                     className="group cursor-pointer relative overflow-hidden rounded-[var(--radius-card)] bg-card border border-border/80 p-4 sm:p-6 shadow-sm transition-all duration-500 hover:border-accent hover:shadow-xl"
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -223,7 +237,7 @@ export default function PortfolioFilterable({
             >
               <button
                 onClick={() => setSelectedProperty(null)}
-                className="absolute top-6 right-6 flex size-10 items-center justify-center rounded-full border border-deep-foreground/30 text-deep-foreground hover:border-accent transition-colors"
+                className="absolute top-6 right-6 flex size-10 items-center justify-center rounded-full border border-deep-foreground/30 text-deep-foreground hover:border-accent transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="size-5" />
@@ -244,28 +258,91 @@ export default function PortfolioFilterable({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {selectedProperty.photos.map((photo, i) => (
-                  <div key={i} className="flex flex-col bg-deep-foreground/5 border border-deep-foreground/15 p-3 rounded-none shadow-xs">
-                    <EraArchWindow className="aspect-[4/3] w-full bg-muted">
+                {(isExpanded ? selectedProperty.photos : selectedProperty.photos.slice(0, 4)).map((photo, i) => (
+                  <div
+                    key={i}
+                    onClick={() => setExpandedPhoto(photo)}
+                    className="group/card cursor-pointer flex flex-col bg-deep-foreground/5 border border-deep-foreground/15 p-3 rounded-none shadow-xs hover:border-accent/60 transition-all duration-300"
+                  >
+                    <EraArchWindow className="relative aspect-[4/3] w-full bg-muted overflow-hidden">
                       <Media
                         src={photo.src}
                         alt={photo.caption}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
                       />
+                      <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/card:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="p-2.5 rounded-full bg-deep/80 text-white border border-white/20 backdrop-blur-sm">
+                          <Maximize2 className="size-4 text-accent" />
+                        </span>
+                      </div>
                     </EraArchWindow>
                     <div className="mt-3 flex items-center justify-between px-1 font-label text-xs uppercase tracking-[var(--label-tracking)]">
-                      <span className="text-deep-foreground">{photo.caption}</span>
-                      <span className="text-accent">{photo.tag}</span>
+                      <span className="text-deep-foreground font-medium">{photo.caption}</span>
+                      <span className="text-accent shrink-0 ml-2">{photo.tag}</span>
                     </div>
                   </div>
                 ))}
               </div>
+
+              {selectedProperty.photos.length > 4 && (
+                <div className="mt-8 flex justify-center border-t border-deep-foreground/15 pt-6">
+                  <button
+                    type="button"
+                    onClick={() => setIsExpanded(!isExpanded)}
+                    className="flex items-center gap-2.5 px-6 py-3 rounded-full border border-accent/40 bg-accent/10 text-accent font-label text-xs uppercase tracking-[var(--label-tracking)] font-semibold transition-all hover:bg-accent hover:text-white hover:border-accent cursor-pointer"
+                  >
+                    <span>
+                      {isExpanded
+                        ? "Show Featured Only"
+                        : `Expand Full Gallery (${selectedProperty.photos.length} Photographs)`}
+                    </span>
+                    <ChevronDown className={`size-4 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`} />
+                  </button>
+                </div>
+              )}
             </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Expanded Single Photo Lightbox View */}
+      <AnimatePresence>
+        {expandedPhoto && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setExpandedPhoto(null)}
+            className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-lg"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-5xl max-h-[90vh] flex flex-col items-center justify-center"
+            >
+              <button
+                type="button"
+                onClick={() => setExpandedPhoto(null)}
+                className="absolute -top-12 right-0 flex size-10 items-center justify-center rounded-full border border-white/30 text-white hover:border-accent hover:text-accent transition-colors cursor-pointer"
+                aria-label="Close photo view"
+              >
+                <X className="size-5" />
+              </button>
+              <Media
+                src={expandedPhoto.src}
+                alt={expandedPhoto.caption}
+                className="max-h-[80vh] max-w-full object-contain rounded-sm border border-white/10 shadow-2xl"
+              />
+              <div className="mt-4 text-center font-label text-xs uppercase tracking-[var(--label-tracking)] text-white/90">
+                <span>{expandedPhoto.caption}</span>
+                <span className="text-accent ml-3">• {expandedPhoto.tag}</span>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
     </section>
   );
 }
+
