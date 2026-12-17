@@ -92,7 +92,7 @@ export default function ContactLightForm({
                       name="name"
                       type="text"
                       required
-                      placeholder="John Doe"
+                      placeholder="John Smith"
                       disabled={form.sent || form.sending}
                       className="border-0 border-b border-border bg-transparent py-2 font-body text-sm text-foreground outline-none transition-colors focus:border-accent disabled:opacity-60"
                     />
@@ -108,7 +108,7 @@ export default function ContactLightForm({
                       type="email"
                       required
                       autoComplete="email"
-                      placeholder="office@hoffmanbuilder.com"
+                      placeholder=""
                       disabled={form.sent || form.sending}
                       className="border-0 border-b border-border bg-transparent py-2 font-body text-sm text-foreground outline-none transition-colors focus:border-accent disabled:opacity-60"
                     />
@@ -125,7 +125,7 @@ export default function ContactLightForm({
                       name="phone"
                       type="tel"
                       required
-                      placeholder="(732) 684-6969"
+                      placeholder=""
                       disabled={form.sent || form.sending}
                       className="border-0 border-b border-border bg-transparent py-2 font-body text-sm text-foreground outline-none transition-colors focus:border-accent disabled:opacity-60"
                     />
@@ -204,7 +204,7 @@ export default function ContactLightForm({
                 />
               </EraArchWindow>
               <p className="mt-2 text-center font-label text-[10px] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                16_hl7a5179 • Luxury Interior Craftsmanship
+                Luxury Interior Craftsmanship
               </p>
             </div>
 
@@ -219,10 +219,10 @@ export default function ContactLightForm({
                 </dd>
               </div>
 
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-1 min-w-0 overflow-hidden">
                 <dt className="font-label text-xs font-semibold uppercase tracking-[var(--label-tracking)] text-accent">Email</dt>
-                <dd>
-                  <a href={`mailto:${email}`} className="btn-link font-body text-sm font-medium text-foreground hover:text-accent">
+                <dd className="min-w-0">
+                  <a href={`mailto:${email}`} className="font-body text-sm font-medium text-foreground hover:text-accent break-all sm:break-normal block truncate sm:whitespace-normal">
                     {email}
                   </a>
                 </dd>

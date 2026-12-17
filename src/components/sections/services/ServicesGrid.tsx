@@ -33,14 +33,14 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     description: "Architectural single-family homes and luxury estates engineered with precision framing, refined stonework, and custom details.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991860-ne5qx51j.jpg",
     imageAlt: "Hoffman Builder custom residential estate dining and bar craftsmanship",
-    assetTag: "1_hl7a5134",
+    assetTag: "Residential",
   },
   {
     id: "commercial",
     title: "Commercial Construction",
     description: "Modern commercial facilities and corporate developments built for structural durability, safety compliance, and operational efficiency.",
-    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-view-skyscrapers_1359-1047.jpg",
-    imageAlt: "low angle view of skyscrapers",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg",
+    imageAlt: "Hoffman Builder commercial construction and structural timber framing in Lakewood NJ",
     assetTag: "Commercial",
   },
   {
@@ -49,7 +49,7 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     description: "Comprehensive interior remodels, custom coffered ceilings, bespoke millwork, structural expansions, and premium interior finishes.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991858-s4yvsx62.jpg",
     imageAlt: "Hoffman Builder custom coffered ceiling and luxury interior executive office",
-    assetTag: "8_hl7a5152",
+    assetTag: "Millwork",
   },
 ];
 
@@ -177,7 +177,7 @@ export default function ServicesGrid({
                     aria-pressed={i === active}
                     onClick={() => select(i)}
                     className={cn(
-                      "relative block cursor-pointer whitespace-nowrap pb-3 text-left font-heading text-[length:clamp(1.75rem,1.2rem+2vw,3rem)] uppercase leading-none transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100",
+                      "relative block cursor-pointer text-left font-heading text-[length:clamp(1.5rem,1.1rem+1.8vw,2.75rem)] uppercase leading-tight transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 pb-3 break-words",
                       i === active ? "opacity-100 text-white font-bold" : "opacity-40 text-white/70",
                     )}
                   >

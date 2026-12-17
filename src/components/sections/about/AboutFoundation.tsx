@@ -49,9 +49,9 @@ export default function AboutFoundation({
     <section
       id="about"
       aria-label={ariaLabel ?? title}
-      className={cn("relative z-10 bg-secondary py-[var(--section-space)] text-secondary-foreground rounded-t-[50vw] sm:rounded-t-[35vw] overflow-hidden", className)}
+      className={cn("relative z-10 bg-secondary py-12 sm:py-16 lg:py-20 text-secondary-foreground rounded-t-[30vw] sm:rounded-t-[18vw] overflow-hidden", className)}
     >
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center pt-8">
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center pt-4">
         {label && (
           <p className="mb-2 font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
             {label}
@@ -66,7 +66,7 @@ export default function AboutFoundation({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 1, ease: EASE_OUT }}
-          className="mt-[clamp(2.5rem,5vw,4.5rem)] w-full max-w-[34rem] lg:max-w-[42rem]"
+          className="mt-8 sm:mt-12 w-full max-w-[34rem] lg:max-w-[42rem]"
         >
           <div className="border border-secondary-foreground/25 p-2 bg-background/50 backdrop-blur-xs">
             <EraArchWindow className="aspect-[16/10] w-full bg-muted">
@@ -80,12 +80,12 @@ export default function AboutFoundation({
             </EraArchWindow>
           </div>
           <p className="mt-3 text-center font-label text-xs uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">
-            Still086 • Lakewood, NJ Residence
+            Lakewood, NJ Residence
           </p>
         </motion.div>
 
         {/* Three Pillars Grid */}
-        <div className="mt-[clamp(3rem,6vw,5rem)] grid w-full grid-cols-1 md:grid-cols-3 gap-[var(--gap)]">
+        <div className="mt-10 sm:mt-14 grid w-full grid-cols-1 md:grid-cols-3 gap-[var(--gap)]">
           {pillars.map((pillar, i) => (
             <motion.div
               key={i}
