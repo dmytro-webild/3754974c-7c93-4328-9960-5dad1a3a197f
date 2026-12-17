@@ -41,7 +41,7 @@ const PROPERTIES: PropertyGroup[] = [
     location: "Lakewood, NJ",
     mainImageSrc: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991862-xk3fbz1s.jpg",
     specs: "Custom Luxury Estate • Gourmet Kitchen & Primary Suite",
-    caption: "A comprehensive custom luxury residential build featuring precision architectural framing, custom coffered ceilings, marble waterfall kitchen island, and bespoke interior millwork.",
+    caption: "",
     photos: [
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991862-xk3fbz1s.jpg", caption: "Gourmet Kitchen with Waterfall Marble Island", tag: "Gourmet Kitchen" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527535788-eccuub97.jpg", caption: "Chef's Kitchen with Marble Slab Wall & Island Sink", tag: "Chef's Kitchen" },
