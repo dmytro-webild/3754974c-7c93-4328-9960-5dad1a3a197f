@@ -53,7 +53,7 @@ export default function Layout() {
               title: "Contact Info",
               links: [
                 { text: "Phone: (732) 684-6969", href: "tel:7326846969" },
-                { text: "Email: mendy@hoffmanbuilder.com", href: "mailto:mendy@hoffmanbuilder.com" },
+                { text: "Email: mendyhoffmanbuilder.com", href: "mailto:mendy@hoffmanbuilder.com" },
                 { text: "1105 E County Line Rd, Suite 209", href: "/#contact" },
                 { text: "Lakewood, NJ 08701", href: "/#contact" },
               ],
