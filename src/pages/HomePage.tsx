@@ -45,7 +45,7 @@ export default function HomePage() {
         <ContactLightForm
           title="Let's Build Together."
           phone="(732) 684-6969"
-          email="mendy@hoffmanbuilder.com"
+          email="MENDY@HOFFMANBUILDER.COM"
           address="1105 E County Line Rd, Suite 209, Lakewood, NJ 08701"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991861-ennkoyb2.jpg"
         />
