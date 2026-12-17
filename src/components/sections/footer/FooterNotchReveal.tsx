@@ -84,7 +84,7 @@ export default function FooterNotchReveal({
             alt={brand}
             loading="lazy"
             decoding="async"
-            className="h-[3.75rem] sm:h-[4.25rem] w-auto max-w-[220px] sm:max-w-[260px] object-contain invert brightness-200 drop-shadow-md"
+            className="h-[4rem] sm:h-[4.75rem] w-auto max-w-[240px] sm:max-w-[280px] object-contain brightness-0 invert drop-shadow-md"
           />
         ) : (
           <p className="font-heading text-2xl uppercase tracking-tight text-white">{brand}</p>
