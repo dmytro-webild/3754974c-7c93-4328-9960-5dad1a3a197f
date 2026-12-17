@@ -90,7 +90,7 @@ export default function PortfolioFilterable({
 
   const handleOpenProperty = (prop: PropertyGroup) => {
     setSelectedProperty(prop);
-    setIsExpanded(false);
+    setIsExpanded(true);
     setExpandedPhotoIndex(null);
   };
 
@@ -116,20 +116,26 @@ export default function PortfolioFilterable({
     }
   }, [selectedProperty, expandedPhotoIndex]);
 
-  // Keyboard navigation for single photo view
+  // Keyboard navigation for photo viewer and modal escape
   useEffect(() => {
-    if (expandedPhotoIndex === null || !selectedProperty) return;
+    if (!selectedProperty) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") {
-        setExpandedPhotoIndex((prev) =>
-          prev !== null && prev > 0 ? prev - 1 : selectedProperty.photos.length - 1
-        );
-      } else if (e.key === "ArrowRight") {
-        setExpandedPhotoIndex((prev) =>
-          prev !== null && prev < selectedProperty.photos.length - 1 ? prev + 1 : 0
-        );
-      } else if (e.key === "Escape") {
-        setExpandedPhotoIndex(null);
+      if (e.key === "Escape") {
+        if (expandedPhotoIndex !== null) {
+          setExpandedPhotoIndex(null);
+        } else {
+          setSelectedProperty(null);
+        }
+      } else if (expandedPhotoIndex !== null) {
+        if (e.key === "ArrowLeft") {
+          setExpandedPhotoIndex((prev) =>
+            prev !== null && prev > 0 ? prev - 1 : selectedProperty.photos.length - 1
+          );
+        } else if (e.key === "ArrowRight") {
+          setExpandedPhotoIndex((prev) =>
+            prev !== null && prev < selectedProperty.photos.length - 1 ? prev + 1 : 0
+          );
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -290,7 +296,7 @@ export default function PortfolioFilterable({
               setSelectedProperty(null);
               setExpandedPhotoIndex(null);
             }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md p-4 sm:p-6 lg:p-10 text-deep-foreground flex justify-center items-start"
+            className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/85 backdrop-blur-md p-4 sm:p-6 lg:p-10 text-deep-foreground flex justify-center items-start scroll-smooth [-webkit-overflow-scrolling:touch]"
           >
             <motion.div
               initial={{ scale: 0.96, opacity: 0, y: 20 }}
@@ -298,9 +304,9 @@ export default function PortfolioFilterable({
               exit={{ scale: 0.96, opacity: 0, y: 20 }}
               transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative my-auto sm:my-8 w-full max-w-5xl bg-deep border border-deep-foreground/20 p-6 sm:p-10 rounded-[var(--radius-card)] shadow-2xl"
+              className="relative my-4 sm:my-8 w-full max-w-5xl bg-deep border border-deep-foreground/20 p-6 sm:p-10 rounded-[var(--radius-card)] shadow-2xl"
             >
-              <div className="sticky top-0 z-40 flex justify-between items-center bg-deep/95 pb-4 mb-6 border-b border-deep-foreground/15 backdrop-blur-md">
+              <div className="sticky -top-6 sm:-top-10 z-40 flex justify-between items-center bg-deep/95 pt-2 pb-4 mb-6 border-b border-deep-foreground/15 backdrop-blur-md -mx-6 sm:-mx-10 px-6 sm:px-10 rounded-t-[var(--radius-card)]">
                 <div className="pr-4">
                   <div className="flex items-center gap-2 font-label text-xs uppercase tracking-[var(--label-tracking)] text-accent mb-1">
                     <span>{selectedProperty.category}</span>
@@ -366,7 +372,7 @@ export default function PortfolioFilterable({
                   >
                     <span>
                       {isExpanded
-                        ? "Show Featured Only"
+                        ? "Show Featured View"
                         : `Expand Full Gallery (${selectedProperty.photos.length} Photographs)`}
                     </span>
                     <ChevronDown className={`size-4 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`} />
