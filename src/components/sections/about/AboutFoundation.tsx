@@ -52,8 +52,8 @@ const differentiators = [
 export default function AboutFoundation({
   label,
   title = "About Hoffman",
-  imageSrc = "photo://Skyline Still086.jpg",
-  imageAlt = "Hoffman Builder Architectural Residence Skyline Still086",
+  imageSrc = "https://img.b2bpic.net/free-photo/new-york-city-central-park-aerial-view_649448-1415.jpg",
+  imageAlt = "New York City Central Park aerial view",
   ariaLabel,
   className,
 }: AboutFoundationProps) {
