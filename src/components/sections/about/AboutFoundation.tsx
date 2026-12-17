@@ -19,8 +19,8 @@ export default function AboutFoundation({
   label = "About Hoffman Builder",
   title = "Built on a Foundation of Trust.",
   description = "Hoffman Builders is an experienced and professional construction company dedicated to providing our clients with the highest quality of construction in Lakewood, NJ. We use only the best materials and craftsmanship, take the time to understand your exact specifications, and deliver unyielding structural integrity on every project.",
-  imageSrc = "photo://wood structural framing construction site",
-  imageAlt = "Precision structural construction framing by Hoffman Builder",
+  imageSrc = "https://img.b2bpic.net/free-photo/scene-from-wood-working-industry-factory_23-2151352568.jpg",
+  imageAlt = "Scene from the wood working industry and factory",
 }: AboutFoundationProps) {
   const reduce = Boolean(useReducedMotion());
   const mediaRef = useRef<HTMLDivElement>(null);
