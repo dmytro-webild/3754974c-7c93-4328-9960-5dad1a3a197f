@@ -29,8 +29,8 @@ const ALL_PROJECTS: PortfolioItem[] = [
     category: "Residential",
     location: "Lakewood, NJ",
     imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/13-2.png",
-    imageAlt: "Lakewood Custom Residence Exterior",
-    summary: "Complete ground-up luxury single-family build with custom framing, energy-efficient envelope, and architectural exterior detailing.",
+    imageAlt: "Lakewood Custom Luxury Residence Exterior",
+    summary: "Complete ground-up luxury single-family build with custom timber framing, energy-efficient envelope, and architectural exterior detailing.",
     details: ["Custom Framing", "Architectural Windows", "High-End Masonry", "Full Interior Completion"],
   },
   {
@@ -50,16 +50,16 @@ const ALL_PROJECTS: PortfolioItem[] = [
     location: "Lakewood, NJ",
     imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-481.png",
     imageAlt: "Commercial Development Center",
-    summary: "High-visibility commercial structure built for corporate operations and retail flexibility.",
+    summary: "High-visibility commercial structure engineered for retail, executive operations, and structural durability.",
     details: ["Structural Engineering", "Custom Facade", "Flexible Floor Plan", "Turnkey Handover"],
   },
   {
     id: "p4",
-    title: "Custom Residential Estate",
+    title: "Architectural Custom Estate",
     category: "Residential",
     location: "Lakewood, NJ",
     imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-482.png",
-    imageAlt: "Custom Residential Estate",
+    imageAlt: "Architectural Custom Residence",
     summary: "Spacious luxury residence showcasing classic architectural lines, solid timber framing, and fine exterior stonework.",
     details: ["Spacious Layout", "Custom Millwork", "Stone Veneer Exterior", "Custom Roofing"],
   },
@@ -75,7 +75,7 @@ const ALL_PROJECTS: PortfolioItem[] = [
   },
   {
     id: "p6",
-    title: "Precision Structural Framing Project",
+    title: "Precision Structural Framing",
     category: "Residential",
     location: "Lakewood, NJ",
     imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/8.png",
@@ -88,9 +88,9 @@ const ALL_PROJECTS: PortfolioItem[] = [
 const CATEGORIES = ["All", "Residential", "Commercial", "Remodeling"] as const;
 
 export default function PortfolioFilterable({
-  label = "Curated Portfolio",
-  title = "Our Project Galleries",
-  description = "Browse through our extensive portfolio of custom builds. Filter by project scope to examine our craftsmanship across Lakewood, NJ.",
+  label = "Our Work",
+  title = "Curated Projects & Portfolio",
+  description = "Filter our extensive portfolio of completed custom builds by category to examine our craftsmanship across Lakewood, NJ.",
 }: PortfolioFilterableProps) {
   const reduce = Boolean(useReducedMotion());
   const [activeTab, setActiveTab] = useState<(typeof CATEGORIES)[number]>("All");
@@ -101,7 +101,7 @@ export default function PortfolioFilterable({
     : ALL_PROJECTS.filter((p) => p.category === activeTab);
 
   return (
-    <section id="portfolio" className="relative bg-background py-[var(--section-space)] text-foreground">
+    <section id="projects" className="relative bg-card/30 py-[var(--section-space)] text-foreground border-y border-border/80">
       {/* Background hairlines */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-0 w-full -translate-x-1/2 lg:w-[var(--container)]">
         {["0%", "25%", "50%", "75%"].map((left) => (

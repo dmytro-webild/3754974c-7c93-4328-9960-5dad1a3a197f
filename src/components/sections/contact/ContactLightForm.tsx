@@ -15,9 +15,9 @@ type ContactLightFormProps = {
 };
 
 const PROJECT_PHOTOS = [
-  { imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/13-2.png", imageAlt: "Hoffman Builder Luxury Residential Project" },
-  { imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/10.png", imageAlt: "Hoffman Builder Executive Commercial Building" },
-  { imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/8.png", imageAlt: "Precision Structural Construction Framing" },
+  { imageSrc: "photo://modern glass architectural building exterior", imageAlt: "Hoffman Commercial & Architectural Construction" },
+  { imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-481.png", imageAlt: "Executive Commercial Facility in Lakewood, NJ" },
+  { imageSrc: "photo://wood framing residential construction site", imageAlt: "Custom Structural Framing & Engineering" },
 ];
 
 export default function ContactLightForm({

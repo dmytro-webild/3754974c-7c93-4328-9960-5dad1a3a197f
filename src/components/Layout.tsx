@@ -10,21 +10,19 @@ export default function Layout() {
           brand="Hoffman Builder"
           logoSrc="https://hoffmanbuilder.com/wp-content/uploads/2023/09/H_B_logo_2-removebg-preview.png"
           navItems={[
-            { name: "Featured", href: "#featured" },
-            { name: "About", href: "#about" },
-            { name: "Services", href: "#services" },
-            { name: "Portfolio", href: "#portfolio" },
-            { name: "Our Process", href: "#process" },
-            { name: "Why Hoffman", href: "#why-hoffman" },
-            { name: "Contact", href: "#contact" },
+            { name: "Services", href: "/#services" },
+            { name: "Projects", href: "/#projects" },
+            { name: "About", href: "/#about" },
+            { name: "Our Process", href: "/process" },
+            { name: "Contact", href: "/#contact" },
           ]}
           primaryButton={{
             text: "Start Your Project",
-            href: "#contact",
+            href: "/#contact",
           }}
           secondaryButton={{
             text: "Explore Work",
-            href: "#featured",
+            href: "/#projects",
           }}
         />
       </header>
@@ -42,21 +40,19 @@ export default function Layout() {
             {
               title: "Services",
               links: [
-                { text: "Residential Construction", href: "#services" },
-                { text: "Commercial Construction", href: "#services" },
-                { text: "Custom Remodeling", href: "#services" },
-                { text: "Structural Framing", href: "#services" },
+                { text: "Residential Construction", href: "/#services" },
+                { text: "Commercial Construction", href: "/#services" },
+                { text: "Custom Remodeling", href: "/#services" },
               ],
             },
             {
               title: "Navigation",
               links: [
-                { text: "Featured Work", href: "#featured" },
-                { text: "About Hoffman", href: "#about" },
-                { text: "Project Portfolio", href: "#portfolio" },
-                { text: "Our Four-Step Process", href: "#process" },
-                { text: "Why Choose Us", href: "#why-hoffman" },
-                { text: "Contact Us", href: "#contact" },
+                { text: "Services", href: "/#services" },
+                { text: "Projects Portfolio", href: "/#projects" },
+                { text: "About Hoffman", href: "/#about" },
+                { text: "Our Four-Step Process", href: "/process" },
+                { text: "Contact Us", href: "/#contact" },
               ],
             },
             {
@@ -64,8 +60,8 @@ export default function Layout() {
               links: [
                 { text: "Phone: 732-684-6969", href: "tel:7326846969" },
                 { text: "Email: office@hoffmanbuilder.com", href: "mailto:office@hoffmanbuilder.com" },
-                { text: "141 Lehigh Ave, Unit 1", href: "#contact" },
-                { text: "Lakewood, NJ 08701", href: "#contact" },
+                { text: "141 Lehigh Ave, Unit 1", href: "/#contact" },
+                { text: "Lakewood, NJ 08701", href: "/#contact" },
               ],
             },
           ]}
