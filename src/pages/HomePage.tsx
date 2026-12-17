@@ -1,195 +1,102 @@
-import HeroParticleTruck from "@/components/sections/hero/HeroParticleTruck";
-import AboutCentredStatementLogos from "@/components/sections/about/AboutCentredStatementLogos";
-import FeaturesExpandCards from "@/components/sections/features/FeaturesExpandCards";
-import GalleryParticleYard from "@/components/sections/gallery/GalleryParticleYard";
-import TestimonialParticleRoad from "@/components/sections/testimonial/TestimonialParticleRoad";
-import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
-import ParticleYardStage from "@/components/kit/ParticleYardStage";
+import HeroSplit from "@/components/sections/hero/HeroSplit";
+import FeaturedProjectsGrid from "@/components/sections/featured/FeaturedProjectsGrid";
+import AboutFoundation from "@/components/sections/about/AboutFoundation";
+import ServicesGrid from "@/components/sections/services/ServicesGrid";
+import PortfolioFilterable from "@/components/sections/portfolio/PortfolioFilterable";
+import OurProcessSteps from "@/components/sections/process/OurProcessSteps";
+import WhyHoffmanValues from "@/components/sections/why/WhyHoffmanValues";
+import ContactLightForm from "@/components/sections/contact/ContactLightForm";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 
 export default function HomePage() {
   return (
     <>
-      <ParticleYardStage
-        introDelay={2.1}
-        variant="architecture"
-      />
+      <LoaderNotchSplit brand="Hoffman Builder" />
 
-      <LoaderNotchSplit
-        brand="Hoffman Builder"
-      />
-
-      <div id="home" data-webild-section="HeroParticleTruck" data-webild-section-id="HeroParticleTruck-1" data-section="home" data-scene>
-        <HeroParticleTruck
-          label="Architectural Builders"
-          title="Crafting Timeless Spaces"
-          description="Premier residential and commercial construction in Lakewood, New Jersey, built with architectural precision and enduring quality."
+      {/* Hero Section */}
+      <div id="home" data-webild-section="HeroSplit" data-webild-section-id="HeroSplit-1" data-section="home">
+        <HeroSplit
+          label="Hoffman Builder • Lakewood, NJ"
+          title="Building Your Vision. Bringing It to Life."
+          description="Premier residential, commercial construction, and custom remodeling in Lakewood, NJ. Dedicated to unyielding craftsmanship, structural excellence, and architectural integrity."
           primaryButton={{
-            text: "View Our Work",
-            href: "#work"
+            text: "Explore Our Work",
+            href: "#featured",
           }}
           secondaryButton={{
-            text: "Inquire Today",
-            href: "#contact"
+            text: "Start Your Project",
+            href: "#contact",
           }}
-          introDelay={2.1}
+          imageSrc="https://hoffmanbuilder.com/wp-content/uploads/2023/09/13-2.png"
+          imageAlt="Hoffman Builder Custom Luxury Build"
         />
       </div>
 
-      <div id="about" data-webild-section="AboutCentredStatementLogos" data-webild-section-id="AboutCentredStatementLogos-1" data-section="about">
-        <AboutCentredStatementLogos
-          label="Our Philosophy"
-          title="Precision, integrity, and architectural mastery defined over twenty-five years in Lakewood, New Jersey."
-          items={[
-            {
-              name: "AIA Affiliate"
-            },
-            {
-              name: "NAHB Member"
-            },
-            {
-              name: "NJ Builders"
-            },
-            {
-              name: "USGBC Alliance"
-            }
-          ]}
+      {/* 1. Featured Projects immediately below Hero */}
+      <div id="featured" data-webild-section="FeaturedProjectsGrid" data-webild-section-id="FeaturedProjectsGrid-1" data-section="featured">
+        <FeaturedProjectsGrid
+          label="Featured Projects"
+          title="Excellence in Every Framing & Detail"
+          description="Showcasing real completed luxury residences, commercial facilities, and interior remodels across Lakewood, NJ."
         />
       </div>
 
-      <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery>
-        <FeaturesExpandCards
-          label="Expertise"
-          title="Comprehensive Construction Services"
-          description="From concept development to the final finishing detail, our team handles every aspect of your residential or commercial project."
-          items={[
-            {
-              label: "Residential",
-              title: "Custom Homes",
-              description: "Custom estate homes and complex structural remodels defined by architectural elegance and superior finishes in Lakewood.",
-              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-view-hand-holding-small-house-model-pencil-blueprint_23-2148203980.jpg",
-              imageAlt: "High angle view of hand holding small house model and pencil over blueprint",
-              cta: {
-                text: "Inquire today",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Commercial",
-              title: "Commercial Spaces",
-              description: "Professional corporate environments and modern retail spaces engineered for efficiency, durability, and refined style.",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-stadium_1127-110.jpg",
-              imageAlt: "Modern stadium ",
-              cta: {
-                text: "Inquire today",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Craftsmanship",
-              title: "Custom Millwork",
-              description: "Bespoke carpentry, tailored cabinetry, and fine architectural detailing crafted to elevate living and working environments.",
-              imageSrc: "https://img.b2bpic.net/free-photo/handsome-carpenter-working-with-wood_1157-26125.jpg",
-              imageAlt: "Handsome carpenter working with a wood",
-              cta: {
-                text: "Inquire today",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Renovation",
-              title: "Estate Remodeling",
-              description: "Complete interior and exterior transformations executed with surgical precision and timeless architectural integrity.",
-              imageSrc: "https://img.b2bpic.net/free-photo/scenic-view-old-residential-building-urban-area_181624-60407.jpg",
-              imageAlt: "Scenic view of an old residential building in an urban area",
-              cta: {
-                text: "Inquire today",
-                href: "#contact"
-              }
-            }
-          ]}
+      {/* 2. About Section */}
+      <div id="about" data-webild-section="AboutFoundation" data-webild-section-id="AboutFoundation-1" data-section="about">
+        <AboutFoundation
+          label="About Hoffman Builder"
+          title="Built on a Foundation of Trust."
+          description="Hoffman Builders is an experienced and professional construction company dedicated to providing our clients with the highest quality of construction. We use only the best materials and craftsmanship, and take the time to get to know your needs and expectations. We are committed to providing you with a positive experience, and are confident that you will be satisfied with our work."
+          imageSrc="https://hoffmanbuilder.com/wp-content/uploads/2023/09/8.png"
+          imageAlt="Precision structural framing construction by Hoffman Builder"
         />
       </div>
 
-      <div id="work" data-webild-section="GalleryParticleYard" data-webild-section-id="GalleryParticleYard-1" data-section="work">
-        <GalleryParticleYard
-          label="Portfolio Benchmark"
-          title="Curated Architectural Works"
-          description="Defining Lakewood luxury residences and commercial spaces through unyielding precision, architectural discipline, and refined construction craftsmanship."
-          items={[
-            {
-              value: 25,
-              suffix: "+",
-              label: "Years of integrity"
-            },
-            {
-              value: 500,
-              suffix: "+",
-              label: "Completed projects"
-            },
-            {
-              value: 100,
-              suffix: "%",
-              label: "Client referral rate"
-            },
-            {
-              value: 100,
-              suffix: "%",
-              label: "On-time execution"
-            }
-          ]}
+      {/* 3. Services Section */}
+      <div id="services" data-webild-section="ServicesGrid" data-webild-section-id="ServicesGrid-1" data-section="services">
+        <ServicesGrid
+          label="Services & Capabilities"
+          title="Build Right, Live Better"
+          description="Large project photography and specialized engineering across Residential Construction, Commercial Construction, and Remodeling."
         />
       </div>
 
-      <div id="testimonial-particle-road-1" data-webild-section="TestimonialParticleRoad" data-webild-section-id="TestimonialParticleRoad-1" data-section="testimonial-particle-road-1">
-        <TestimonialParticleRoad
-          label="Client Stories"
-          quote="The most professional construction experience we have ever had. The attention to detail on our kitchen remodel was remarkable."
-          name="Callum Turner"
-          role="Homeowner"
-          company="Lakewood Residence"
-          avatarSrc="https://img.b2bpic.net/free-photo/beautiful-middle-aged-businesswoman-standing-looking-away_74855-8812.jpg"
+      {/* 4. Portfolio Section */}
+      <div id="portfolio" data-webild-section="PortfolioFilterable" data-webild-section-id="PortfolioFilterable-1" data-section="portfolio">
+        <PortfolioFilterable
+          label="Curated Works"
+          title="Our Project Galleries"
+          description="Filter our extensive portfolio of custom builds by project scope to examine our craftsmanship across Lakewood, NJ."
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactDarkFormCardTerminal" data-webild-section-id="ContactDarkFormCardTerminal-1" data-section="contact">
-        <ContactDarkFormCardTerminal
+      {/* 5. Our Process Section */}
+      <div id="process" data-webild-section="OurProcessSteps" data-webild-section-id="OurProcessSteps-1" data-section="process">
+        <OurProcessSteps
+          label="How We Work"
+          title="Our Four-Step Build Process"
+          description="Consultation, Planning, Construction, and Completion — executed with architectural precision every step of the way."
+        />
+      </div>
+
+      {/* 6. Why Hoffman Section */}
+      <div id="why-hoffman" data-webild-section="WhyHoffmanValues" data-webild-section-id="WhyHoffmanValues-1" data-section="why-hoffman">
+        <WhyHoffmanValues
+          label="Why Hoffman Builder"
+          title="Quality, Communication & Precision"
+          description="High-grade materials, direct site supervisor access, and laser-focused attention to detail on every residential and commercial build."
+        />
+      </div>
+
+      {/* 7. Contact Section */}
+      <div id="contact" data-webild-section="ContactLightForm" data-webild-section-id="ContactLightForm-1" data-section="contact">
+        <ContactLightForm
           label="Get In Touch"
-          title="Start Your Construction Project With Us"
-          description="Discuss your architectural vision and residential or commercial build with our team."
-          itemsTitle="What Happens Next"
-          items={[
-            "We review your site plans promptly",
-            "Initial consultation at our office",
-            "Detailed estimate and project timeline"
-          ]}
-          note="No obligation consultation"
-          topics={[
-            "New Custom Home",
-            "Commercial Build",
-            "Home Remodeling",
-            "Architectural Planning"
-          ]}
-          submitText="Send Consultation"
-          labels={{
-            name: "Full Name",
-            role: "Property Type or Role",
-            phone: "Phone Number",
-            email: "Email Address",
-            company: "Company or Organization",
-            topic: "Project Scope"
-          }}
-          placeholders={{
-            name: "Your full name",
-            role: "e.g. Homeowner, Developer",
-            phone: "(732) 905-1200",
-            email: "you@example.com",
-            company: "Company name (optional)",
-            topic: "Select project type"
-          }}
-          successText="Thank you. Our team will review your project inquiry and reach out shortly."
-          sendingText="Sending..."
-          errorText="Submission error. Please try again."
+          title="Your Vision Starts Here."
+          description="Contact our office today for a comprehensive consultation on your residential build, commercial development, or custom remodeling project."
+          phone="732-684-6969"
+          email="office@hoffmanbuilder.com"
+          address="141 Lehigh ave, Unit 1, Lakewood, NJ 08701"
         />
       </div>
     </>
