@@ -23,8 +23,8 @@ export default function HomePage() {
             text: "Our Projects",
             href: "#projects",
           }}
-          imageSrc="photo://10_hl7a5161.jpg"
-          imageAlt="Hoffman Builder Residential Construction Project"
+          imageSrc="https://img.b2bpic.net/free-photo/young-engineer-uniform-pointing-clipboard-front-view_176474-21304.jpg"
+          imageAlt="Young engineer in uniform pointing at clipboard , front view."
         />
       </div>
 
