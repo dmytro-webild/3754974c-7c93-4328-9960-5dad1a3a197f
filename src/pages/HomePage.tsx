@@ -1,10 +1,7 @@
 import HeroSplit from "@/components/sections/hero/HeroSplit";
-import FeaturedProjectsGrid from "@/components/sections/featured/FeaturedProjectsGrid";
-import AboutFoundation from "@/components/sections/about/AboutFoundation";
 import ServicesGrid from "@/components/sections/services/ServicesGrid";
 import PortfolioFilterable from "@/components/sections/portfolio/PortfolioFilterable";
-import OurProcessSteps from "@/components/sections/process/OurProcessSteps";
-import WhyHoffmanValues from "@/components/sections/why/WhyHoffmanValues";
+import AboutFoundation from "@/components/sections/about/AboutFoundation";
 import ContactLightForm from "@/components/sections/contact/ContactLightForm";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 
@@ -13,7 +10,7 @@ export default function HomePage() {
     <>
       <LoaderNotchSplit brand="Hoffman Builder" />
 
-      {/* Hero Section */}
+      {/* 1. Hero Section */}
       <div id="home" data-webild-section="HeroSplit" data-webild-section-id="HeroSplit-1" data-section="home">
         <HeroSplit
           label="Hoffman Builder • Lakewood, NJ"
@@ -21,7 +18,7 @@ export default function HomePage() {
           description="Premier residential, commercial construction, and custom remodeling in Lakewood, NJ. Dedicated to unyielding craftsmanship, structural excellence, and architectural integrity."
           primaryButton={{
             text: "Explore Our Work",
-            href: "#featured",
+            href: "#projects",
           }}
           secondaryButton={{
             text: "Start Your Project",
@@ -32,63 +29,34 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 1. Featured Projects immediately below Hero */}
-      <div id="featured" data-webild-section="FeaturedProjectsGrid" data-webild-section-id="FeaturedProjectsGrid-1" data-section="featured">
-        <FeaturedProjectsGrid
-          label="Featured Projects"
-          title="Excellence in Every Framing & Detail"
-          description="Showcasing real completed luxury residences, commercial facilities, and interior remodels across Lakewood, NJ."
-        />
-      </div>
-
-      {/* 2. About Section */}
-      <div id="about" data-webild-section="AboutFoundation" data-webild-section-id="AboutFoundation-1" data-section="about">
-        <AboutFoundation
-          label="About Hoffman Builder"
-          title="Built on a Foundation of Trust."
-          description="Hoffman Builders is an experienced and professional construction company dedicated to providing our clients with the highest quality of construction. We use only the best materials and craftsmanship, and take the time to get to know your needs and expectations. We are committed to providing you with a positive experience, and are confident that you will be satisfied with our work."
-          imageSrc="https://hoffmanbuilder.com/wp-content/uploads/2023/09/8.png"
-          imageAlt="Precision structural framing construction by Hoffman Builder"
-        />
-      </div>
-
-      {/* 3. Services Section */}
+      {/* 2. Services Section */}
       <div id="services" data-webild-section="ServicesGrid" data-webild-section-id="ServicesGrid-1" data-section="services">
         <ServicesGrid
           label="Services & Capabilities"
           title="Build Right, Live Better"
-          description="Large project photography and specialized engineering across Residential Construction, Commercial Construction, and Remodeling."
+          description="Comprehensive construction solutions across Residential Construction, Commercial Construction, and Custom Remodeling."
         />
       </div>
 
-      {/* 4. Portfolio Section */}
-      <div id="portfolio" data-webild-section="PortfolioFilterable" data-webild-section-id="PortfolioFilterable-1" data-section="portfolio">
+      {/* 3. Projects Section (Consolidated Featured Work & Portfolio) */}
+      <div id="projects" data-webild-section="PortfolioFilterable" data-webild-section-id="PortfolioFilterable-1" data-section="projects">
         <PortfolioFilterable
-          label="Curated Works"
-          title="Our Project Galleries"
-          description="Filter our extensive portfolio of custom builds by project scope to examine our craftsmanship across Lakewood, NJ."
+          label="Our Projects"
+          title="Curated Work & Portfolio"
+          description="Filter our extensive portfolio of custom builds by category to examine our craftsmanship across Lakewood, NJ."
         />
       </div>
 
-      {/* 5. Our Process Section */}
-      <div id="process" data-webild-section="OurProcessSteps" data-webild-section-id="OurProcessSteps-1" data-section="process">
-        <OurProcessSteps
-          label="How We Work"
-          title="Our Four-Step Build Process"
-          description="Consultation, Planning, Construction, and Completion — executed with architectural precision every step of the way."
+      {/* 4. About Section (Merged with Why Hoffman Values) */}
+      <div id="about" data-webild-section="AboutFoundation" data-webild-section-id="AboutFoundation-1" data-section="about">
+        <AboutFoundation
+          label="About Hoffman Builder"
+          title="Built on a Foundation of Trust."
+          description="Hoffman Builders is an experienced and professional construction company dedicated to providing our clients with the highest quality of construction in Lakewood, NJ. We use only the best materials and craftsmanship, take the time to understand your exact specifications, and deliver unyielding structural integrity."
         />
       </div>
 
-      {/* 6. Why Hoffman Section */}
-      <div id="why-hoffman" data-webild-section="WhyHoffmanValues" data-webild-section-id="WhyHoffmanValues-1" data-section="why-hoffman">
-        <WhyHoffmanValues
-          label="Why Hoffman Builder"
-          title="Quality, Communication & Precision"
-          description="High-grade materials, direct site supervisor access, and laser-focused attention to detail on every residential and commercial build."
-        />
-      </div>
-
-      {/* 7. Contact Section */}
+      {/* 5. Contact Section */}
       <div id="contact" data-webild-section="ContactLightForm" data-webild-section-id="ContactLightForm-1" data-section="contact">
         <ContactLightForm
           label="Get In Touch"

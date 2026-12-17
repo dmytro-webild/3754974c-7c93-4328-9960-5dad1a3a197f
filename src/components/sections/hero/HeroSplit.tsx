@@ -22,7 +22,7 @@ export default function HeroSplit({
   label = "Hoffman Builder • Lakewood, NJ",
   title = "Building Your Vision. Bringing It to Life.",
   description = "Premier residential, commercial construction, and custom remodeling defined by unyielding craftsmanship, structural excellence, and architectural integrity.",
-  primaryButton = { text: "Explore Our Work", href: "#featured" },
+  primaryButton = { text: "Explore Our Work", href: "#projects" },
   secondaryButton = { text: "Start Your Project", href: "#contact" },
   imageSrc = "https://hoffmanbuilder.com/wp-content/uploads/2023/09/13-2.png",
   imageAlt = "Hoffman Builder custom luxury residential project",

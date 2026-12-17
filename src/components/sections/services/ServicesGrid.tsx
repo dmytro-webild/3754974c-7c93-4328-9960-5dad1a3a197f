@@ -33,7 +33,7 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     title: "Residential Construction",
     subtitle: "Custom Luxury Estates & Homes",
     description: "From custom structural framing to pristine architectural finishes, we build custom luxury homes designed to endure for generations with unyielding structural integrity.",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/13-2.png",
+    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-482.png",
     imageAlt: "Hoffman Builder Custom Residential Construction",
     features: [
       "Architectural Plan Review & Site Prep",
