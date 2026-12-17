@@ -68,6 +68,8 @@ const PROPERTIES: PropertyGroup[] = [
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816710-aqc4fh9e.jpg", caption: "Executive Study with Coffered Ceiling & Built-in Shelving", tag: "Executive Study" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816711-g01nu6ar.jpg", caption: "Gourmet Kitchen with Custom Wood Cabinetry & Brass Accents", tag: "Chef's Kitchen" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816712-wrd5vn6o.jpg", caption: "Bespoke Interior Millwork & Architectural Finishing", tag: "Interior Millwork" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797528275259-iytx4wo6.jpg", caption: "Coffered Ceiling Detail & Marble Fireplace Craftsmanship", tag: "Ceiling Craftsmanship" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797528275261-jxo3asm5.jpg", caption: "Luxury Primary Bath with Floating Double Vanity & Brass Accents", tag: "Bathroom Finishes" },
     ],
   },
 ];
