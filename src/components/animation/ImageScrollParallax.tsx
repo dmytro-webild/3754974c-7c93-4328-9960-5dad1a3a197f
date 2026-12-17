@@ -16,8 +16,8 @@ type ImageScrollParallaxProps = {
 };
 
 const ImageScrollParallax = ({
-  imageSrc = "https://images.pexels.com/photos/1179863/pexels-photo-1179863.jpeg?auto=compress&cs=tinysrgb&w=1600",
-  imageAlt = "",
+  imageSrc = "https://img.b2bpic.net/free-photo/facade-modern-new-building_23-2147694757.jpg",
+  imageAlt = "Facade of modern new building",
   strength = 0.15,
   className = "",
 }: ImageScrollParallaxProps) => {
