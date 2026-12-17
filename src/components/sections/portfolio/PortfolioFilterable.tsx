@@ -60,7 +60,7 @@ const PROPERTIES: PropertyGroup[] = [
     location: "Lakewood, NJ",
     mainImageSrc: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg",
     specs: "Custom Architectural Interiors",
-    caption: "Modern residential estate construction engineered for structural durability, seamless indoor-outdoor flow, and refined architectural proportions.",
+    caption: "",
     photos: [
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg", caption: "Grand Architectural Interior Staircase & Custom Millwork", tag: "Interior Staircase" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527816708-xmoxdq9l.jpg", caption: "Vaulted Great Room with Cove Lighting & Arched Window", tag: "Great Room" },
