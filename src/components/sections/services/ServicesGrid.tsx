@@ -29,22 +29,22 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     id: "residential",
     title: "Residential Construction",
     description: "Custom single-family homes and estates built with unyielding structural integrity, quality materials, and fine craftsmanship.",
-    imageSrc: "photo://1_hl7a5134.jpg",
-    imageAlt: "Hoffman Builder Custom Residential Construction Project 1_hl7a5134.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/side-view-architect-with-safety-vest-plans_23-2148269295.jpg",
+    imageAlt: "Side view architect with safety vest and plans",
   },
   {
     id: "commercial",
     title: "Commercial Construction",
     description: "Modern commercial developments and retail facilities engineered for durability, safety, and operational excellence.",
-    imageSrc: "photo://Hoffman Builder commercial construction project placeholder",
-    imageAlt: "Hoffman Builder Commercial Construction Project",
+    imageSrc: "https://img.b2bpic.net/free-photo/construction-site_1112-937.jpg",
+    imageAlt: "construction site",
   },
   {
     id: "remodeling",
     title: "Interior Craftsmanship",
     description: "Comprehensive interior remodels, custom millwork, kitchen overhauls, structural expansions, and refined finishes.",
-    imageSrc: "photo://8_hl7a5152.jpg",
-    imageAlt: "Hoffman Builder Interior Craftsmanship 8_hl7a5152.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67244.jpg",
+    imageAlt: "Male electrician working in electrical panel male electrician in overalls",
   },
 ];
 
