@@ -1,9 +1,8 @@
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import HydraArrowPill from "@/components/kit/HydraArrowPill";
+import TerminalNotch from "@/components/kit/TerminalNotch";
 import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -27,164 +26,126 @@ const DEFAULT_COLUMNS: Column[] = [
   {
     title: "Navigation",
     links: [
-      { text: "Featured Work", href: "#featured" },
-      { text: "About Hoffman", href: "#about" },
+      { text: "About", href: "#about" },
       { text: "Services", href: "#services" },
-      { text: "Project Portfolio", href: "#portfolio" },
-      { text: "Our Process", href: "#process" },
-      { text: "Why Choose Us", href: "#why-hoffman" },
-      { text: "Contact Us", href: "#contact" },
+      { text: "Projects", href: "#projects" },
+      { text: "Contact", href: "#contact" },
     ],
   },
   {
     title: "Services",
     links: [
-      { text: "Custom Residential Construction", href: "#services" },
+      { text: "Residential Construction", href: "#services" },
       { text: "Commercial Construction", href: "#services" },
-      { text: "Custom Remodeling & Additions", href: "#services" },
-      { text: "Structural Framing", href: "#services" },
+      { text: "Interior Craftsmanship", href: "#services" },
     ],
   },
   {
     title: "Contact Info",
     links: [
-      { text: "Phone: 732-684-6969", href: "tel:7326846969" },
+      { text: "Phone: (732) 684-6969", href: "tel:7326846969" },
       { text: "Email: office@hoffmanbuilder.com", href: "mailto:office@hoffmanbuilder.com" },
-      { text: "141 Lehigh Ave, Unit 1, Lakewood, NJ 08701", href: "#contact" },
+      { text: "1105 E County Line Rd, Suite 209", href: "#contact" },
+      { text: "Lakewood, NJ 08701", href: "#contact" },
     ],
   },
 ];
 
-const EASE_OUT = [0.19, 1, 0.22, 1] as const;
-
-const formatTime = (timeZone: string) => {
-  try {
-    return new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone }).format(new Date());
-  } catch {
-    return new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).format(new Date());
-  }
-};
-
 export default function FooterNotchReveal({
-  brand = "HOFFMAN BUILDER",
-  logoSrc,
-  note = "Premier custom residential homes, commercial developments, and comprehensive structural remodels built on a foundation of trust in Lakewood, NJ.",
+  brand = "Hoffman Builder",
+  logoSrc = "https://hoffmanbuilder.com/wp-content/uploads/2023/09/H_B_logo_2-removebg-preview.png",
+  note = "Residential and commercial construction, built on quality and trust.",
   columns = DEFAULT_COLUMNS,
   socials = [],
   copyright = "© 2026 Hoffman Builder. All rights reserved.",
-  legal = "Lakewood, NJ • Custom Construction & Remodeling",
-  ariaLabel = "Footer",
+  legal = "Lakewood, NJ • Licensed & Insured Contractor",
+  ariaLabel,
   className,
 }: FooterNotchRevealProps) {
+  const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const tick = () => setTime(formatTime("America/New_York"));
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const rise = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 16 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "0px 0px -5% 0px" },
-    transition: { duration: 0.7, ease: EASE_OUT, delay },
-  });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-25%", "0%"]);
 
   return (
-    <section
-      aria-label={ariaLabel}
-      data-tone="deep"
-      className={cn("relative flex flex-col overflow-hidden bg-deep pb-6 pt-[var(--section-space)] text-deep-foreground border-t border-border/80", className)}
+    <footer
+      ref={ref}
+      aria-label={ariaLabel ?? `${brand} footer`}
+      className={cn("relative z-[2] -mt-[1.25rem] text-foreground lg:-mt-[2.5rem]", className)}
     >
-      {/* Background hairlines */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 grid w-[var(--container)] -translate-x-1/2 grid-cols-4">
-        {[0, 1, 2, 3].map((column) => (
-          <div key={column} className="border-l border-border/40 last:border-r" />
-        ))}
-      </div>
-
-      <footer className="relative mx-auto flex w-[var(--container)] flex-col gap-[clamp(3rem,6vw,6rem)]">
-        {/* Top row: Brand summary & Navigation columns */}
-        <div className="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-[var(--gap)]">
-          <div className="flex max-w-sm flex-col items-start gap-5">
-            <a href="#" className="block">
-              {logoSrc ? (
-                <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[2.4rem] w-auto max-w-[14rem] object-contain" />
-              ) : (
-                <p className="font-heading text-2xl font-normal tracking-tight text-foreground">{brand}</p>
+      <TerminalNotch top={{ from: 1, to: -1 }} className="overflow-hidden bg-card border-t border-border/80">
+        <motion.div
+          style={reduce ? undefined : ({ y } as MotionStyle)}
+          className="mx-auto w-[var(--container)] pb-[clamp(2rem,4vw,3.5rem)] pt-[calc(var(--section-space)+2rem)]"
+        >
+          <div className="grid gap-[clamp(3rem,6vw,4rem)] lg:grid-cols-12 lg:gap-x-[var(--gap)]">
+            <div className="flex min-w-0 flex-col items-start gap-[clamp(1.5rem,3vw,2.5rem)] lg:col-span-4">
+              <a href="#" className="block max-w-full">
+                {logoSrc ? (
+                  <Media
+                    src={logoSrc}
+                    alt={brand}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[2.25rem] w-[140px] max-w-[140px] object-contain"
+                  />
+                ) : (
+                  <p className="text-[length:var(--text-h3)] font-heading leading-none tracking-tight">{brand}</p>
+                )}
+              </a>
+              {note && (
+                <p className="max-w-[20rem] text-pretty font-body text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
+                  {note}
+                </p>
               )}
-            </a>
-            {note && (
-              <p className="text-sm leading-relaxed text-muted-foreground font-body">
-                {note}
-              </p>
-            )}
-            <motion.div {...rise(0.1)}>
-              <HydraArrowPill text="Start Your Project" href="#contact" tone="lime" />
-            </motion.div>
-          </div>
+            </div>
 
-          {/* Nav Columns */}
-          <div className="flex flex-wrap gap-x-[clamp(2.5rem,5vw,4.5rem)] gap-y-10">
-            {columns.map((column, index) => (
-              <motion.div key={column.title} {...rise(0.1 + index * 0.08)} className="flex flex-col gap-4">
-                <p className="whitespace-nowrap font-mono text-xs uppercase tracking-wider text-accent font-semibold">
-                  ↳ {column.title}
-                </p>
-                <ul className="flex flex-col gap-2">
-                  {column.links.map((link) => (
-                    <li key={link.text}>
-                      <a
-                        href={link.href}
-                        className="text-sm font-body text-foreground transition-colors hover:text-accent"
-                      >
-                        {link.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-
-            {socials.length > 0 && (
-              <motion.div {...rise(0.3)} className="flex flex-col gap-4">
-                <p className="whitespace-nowrap font-mono text-xs uppercase tracking-wider text-accent font-semibold">
-                  ↳ Connect
-                </p>
-                <ul className="flex flex-col gap-2">
-                  {socials.map((social) => (
-                    <li key={social.text}>
-                      <a href={social.href} className="btn-link text-xs font-mono uppercase">
-                        {social.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
+            {columns.length > 0 && (
+              <div className="grid min-w-0 grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2.5rem,5vw,3rem)] sm:grid-cols-3 lg:col-span-8 lg:col-start-5 xl:col-span-7 xl:col-start-6">
+                {columns.map((column, i) => (
+                  <nav key={`${i}-${column.title}`} aria-label={column.title} className="min-w-0">
+                    <p className="font-body text-[0.75rem] font-semibold uppercase leading-none tracking-wider text-accent">
+                      {column.title}
+                    </p>
+                    <ul className="mt-[clamp(1.25rem,2.5vw,2rem)] flex flex-col gap-[0.7rem]">
+                      {column.links.map((link, j) => (
+                        <li key={`${j}-${link.text}`}>
+                          <a
+                            href={link.href}
+                            className="font-body text-[length:var(--text-body)] leading-[1.35] text-foreground/80 transition-colors duration-300 hover:text-accent"
+                          >
+                            {link.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ))}
+                {socials.length > 0 && (
+                  <nav aria-label="Social" className="col-span-2 min-w-0 sm:col-span-1">
+                    <ul className="flex flex-wrap gap-x-[1.25rem] gap-y-[0.75rem] sm:flex-col">
+                      {socials.map((social, i) => (
+                        <li key={`${i}-${social.text}`}>
+                          <a href={social.href} className="btn-link font-body text-foreground hover:text-accent">
+                            {social.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
+              </div>
             )}
           </div>
-        </div>
 
-        {/* Bottom row: Large Wordmark & Time/Copyright */}
-        <div className="flex flex-col gap-6 pt-8 border-t border-border/60 lg:flex-row lg:items-end lg:justify-between">
-          <MaskedLineReveal
-            tag="p"
-            text={brand}
-            duration={1.2}
-            className="w-auto font-heading text-[length:clamp(3rem,8vw,7.5rem)] font-normal leading-[0.95] tracking-tight text-foreground"
-          />
-          <motion.div {...rise(0.2)} className="flex flex-col gap-2 font-mono text-xs text-muted-foreground uppercase lg:text-right">
-            <p className="tabular-nums">
-              Lakewood, NJ: {time}
-            </p>
-            <p>{copyright}</p>
-            {legal && <p className="text-[10px] text-muted-foreground/80">{legal}</p>}
-          </motion.div>
-        </div>
-      </footer>
-    </section>
+          {(copyright || legal) && (
+            <div className="mt-[clamp(3.5rem,7vw,5.5rem)] flex flex-col gap-[0.5rem] border-t border-border/80 pt-6 sm:flex-row sm:items-end sm:justify-between sm:gap-[var(--gap)]">
+              {copyright && <p className="font-body text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">{copyright}</p>}
+              {legal && <p className="font-body text-[length:var(--text-small)] leading-[1.6] text-muted-foreground sm:text-right">{legal}</p>}
+            </div>
+          )}
+        </motion.div>
+      </TerminalNotch>
+    </footer>
   );
 }

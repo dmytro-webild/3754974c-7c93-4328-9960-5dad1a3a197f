@@ -1,9 +1,13 @@
-import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "motion/react";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import Media, { MotionMedia } from "@/components/kit/Media";
+import { useId, useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
 import { Phone, Mail, MapPin, CheckCircle2, AlertCircle } from "lucide-react";
+
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type ContactLightFormProps = {
   label?: string;
@@ -12,284 +16,231 @@ type ContactLightFormProps = {
   phone?: string;
   email?: string;
   address?: string;
+  ariaLabel?: string;
+  className?: string;
 };
 
-const PROJECT_PHOTOS = [
-  { imageSrc: "https://img.b2bpic.net/free-photo/beautiful-architecture-window-building-pattern_1203-2674.jpg", imageAlt: "Beautiful architecture window building pattern" },
-  { imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-481.png?_wi=1", imageAlt: "Executive Commercial Facility in Lakewood, NJ" },
-  { imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/8.png?_wi=1", imageAlt: "wood framing residential construction site" },
-];
+const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
 export default function ContactLightForm({
-  label = "Get In Touch",
-  title = "Your Vision Starts Here.",
-  description = "Ready to start your residential build, commercial development, or custom remodeling project? Contact our office today for a comprehensive consultation.",
-  phone = "732-684-6969",
+  label,
+  title = "Let's Build Together",
+  description = "Contact our office to discuss your residential or commercial project. We look forward to building with you.",
+  phone = "(732) 684-6969",
   email = "office@hoffmanbuilder.com",
-  address = "141 Lehigh ave, Unit 1, Lakewood, NJ 08701",
+  address = "1105 E County Line Rd, Suite 209, Lakewood, NJ 08701",
+  ariaLabel,
+  className,
 }: ContactLightFormProps) {
-  const reduce = Boolean(useReducedMotion());
-  const windowRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(windowRef, { once: true, amount: 0.15 });
+  const uid = useId();
+  const reduce = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const form = useSiteForm();
-  const [slide, setSlide] = useState({ current: 0, previous: -1, round: 0 });
-  const count = PROJECT_PHOTOS.length;
-
-  useEffect(() => {
-    if (!inView || reduce || count < 2) return;
-    const id = window.setInterval(() => setSlide((s) => ({ current: (s.current + 1) % count, previous: s.current, round: s.round + 1 })), 4500);
-    return () => window.clearInterval(id);
-  }, [inView, reduce, count]);
-
-  const current = PROJECT_PHOTOS[slide.current] ?? PROJECT_PHOTOS[0];
-  const previous = slide.previous >= 0 ? PROJECT_PHOTOS[slide.previous] : undefined;
 
   return (
-    <section id="contact" className="relative bg-card/40 py-[var(--section-space)] text-foreground border-t border-border/80">
-      {/* Background hairlines */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-0 w-full -translate-x-1/2 lg:w-[var(--container)]">
-        {["0%", "25%", "50%", "75%"].map((left) => (
-          <div key={left} style={{ left }} className="absolute inset-y-0 w-px bg-border/40" />
-        ))}
-      </div>
+    <section
+      ref={sectionRef}
+      id="contact"
+      aria-label={ariaLabel ?? title}
+      className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}
+    >
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center">
+        {label && <p className="text-center font-body text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
+        <TerminalTitleSweep
+          text={title}
+          className={cn("max-w-[16em] text-balance text-center text-[length:var(--text-h1)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]", label && "mt-[clamp(0.75rem,1.4vw,1.25rem)]")}
+        />
+        {description && (
+          <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-center font-body text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{description}</p>
+        )}
 
-      <div className="relative z-10 mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-12 lg:items-start">
-        {/* Left Column: Info & Form */}
-        <div className="flex flex-col lg:col-span-7">
-          {label && (
-            <div className="mb-3 inline-block bg-accent px-2.5 py-1 text-accent-foreground font-mono text-[length:var(--text-label)] uppercase tracking-wider self-start">
-              {label}
+        <div className="mt-[clamp(2.5rem,6vw,5rem)] grid w-full grid-cols-1 gap-x-[clamp(2rem,6vw,5rem)] gap-y-[clamp(2rem,6vw,4rem)] lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Direct Contact Info & Project Image */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: EXPO_OUT }}
+            className="flex flex-col gap-6 lg:col-span-5 lg:pt-2"
+          >
+            <div className="flex flex-col gap-4">
+              <a
+                href={`tel:${phone.replace(/\D/g, "")}`}
+                className="flex items-center gap-4 p-4 rounded-[calc(var(--radius-card)*0.5)] bg-card border border-border/80 hover:border-accent transition-colors shadow-xs"
+              >
+                <div className="flex size-10 items-center justify-center rounded-full bg-accent/10 text-accent shrink-0">
+                  <Phone className="size-5" />
+                </div>
+                <div>
+                  <span className="text-xs font-body font-semibold uppercase tracking-wider text-muted-foreground block">Phone</span>
+                  <span className="font-heading text-lg text-foreground">{phone}</span>
+                </div>
+              </a>
+
+              <a
+                href={`mailto:${email}`}
+                className="flex items-center gap-4 p-4 rounded-[calc(var(--radius-card)*0.5)] bg-card border border-border/80 hover:border-accent transition-colors shadow-xs"
+              >
+                <div className="flex size-10 items-center justify-center rounded-full bg-accent/10 text-accent shrink-0">
+                  <Mail className="size-5" />
+                </div>
+                <div>
+                  <span className="text-xs font-body font-semibold uppercase tracking-wider text-muted-foreground block">Email</span>
+                  <span className="font-heading text-lg text-foreground">{email}</span>
+                </div>
+              </a>
+
+              <div className="flex items-center gap-4 p-4 rounded-[calc(var(--radius-card)*0.5)] bg-card border border-border/80 shadow-xs">
+                <div className="flex size-10 items-center justify-center rounded-full bg-accent/10 text-accent shrink-0">
+                  <MapPin className="size-5" />
+                </div>
+                <div>
+                  <span className="text-xs font-body font-semibold uppercase tracking-wider text-muted-foreground block">Office Location</span>
+                  <span className="font-body text-sm font-medium text-foreground">{address}</span>
+                </div>
+              </div>
             </div>
-          )}
-          <MaskedLineReveal
-            tag="h2"
-            text={title}
-            stagger={0.06}
-            className="font-heading text-[length:var(--text-h2)] font-normal leading-tight text-foreground mb-4"
-          />
-          <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-8">
-            {description}
-          </p>
 
-          {/* Quick Contact Info Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-            <a
-              href={`tel:${phone.replace(/\D/g, "")}`}
-              className="flex items-center gap-3 p-3.5 bg-background border border-border/80 hover:border-accent transition-colors group"
-            >
-              <div className="size-9 bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-colors shrink-0">
-                <Phone className="size-4" />
-              </div>
-              <div className="min-w-0">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block">Call Direct</span>
-                <span className="font-heading text-base font-normal text-foreground group-hover:text-accent transition-colors truncate block">{phone}</span>
-              </div>
-            </a>
-
-            <a
-              href={`mailto:${email}`}
-              className="flex items-center gap-3 p-3.5 bg-background border border-border/80 hover:border-accent transition-colors group"
-            >
-              <div className="size-9 bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-colors shrink-0">
-                <Mail className="size-4" />
-              </div>
-              <div className="min-w-0">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block">Email Inquiry</span>
-                <span className="font-heading text-base font-normal text-foreground group-hover:text-accent transition-colors truncate block">{email}</span>
-              </div>
-            </a>
-
-            <div className="flex items-center gap-3 p-3.5 bg-background border border-border/80 sm:col-span-2">
-              <div className="size-9 bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0">
-                <MapPin className="size-4" />
-              </div>
-              <div>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block">Office Headquarters</span>
-                <span className="font-heading text-sm font-normal text-foreground">{address}</span>
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-card)*0.6)] bg-card border border-border/80 p-2 shadow-xs hidden sm:block">
+              <div className="relative size-full overflow-hidden rounded-[calc(var(--radius-card)*0.4)] bg-muted">
+                <Media
+                  src="https://img.b2bpic.net/free-photo/business-building-downtown-concept_53876-42976.jpg"
+                  alt="Business Building Downtown Concept"
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-cover"
+                />
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Inquiry Form */}
-          <div className="bg-background border border-border/80 p-6 sm:p-8">
-            <h3 className="font-heading text-2xl font-normal text-foreground mb-1">
-              Project Inquiry Form
-            </h3>
-            <p className="text-xs font-mono text-muted-foreground mb-6 uppercase tracking-wider">
-              Fill out the details below and a Hoffman Builder lead will respond promptly.
-            </p>
+          {/* Right Column: Terminal Form Card with Notch Tab */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: EXPO_OUT, delay: 0.15 }}
+            className="relative min-w-0 rounded-[calc(var(--radius-card)*0.85)] bg-card p-[clamp(1.5rem,3.5vw,3rem)] text-card-foreground border border-border/80 shadow-xl lg:col-span-7"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute bottom-[calc(100%-1px)] left-[16%] right-[16%] h-[0.875rem] bg-card border-t border-x border-border/80 [clip-path:polygon(0.875rem_0,calc(100%-0.875rem)_0,100%_100%,0_100%)]"
+            />
 
             {form.sent ? (
-              <div className="p-8 bg-accent/10 border border-accent/30 text-center flex flex-col items-center">
-                <CheckCircle2 className="size-12 text-accent mb-3" />
-                <h4 className="font-heading text-2xl font-normal text-foreground mb-2">Message Sent Successfully!</h4>
-                <p className="text-sm text-muted-foreground max-w-md">
-                  Thank you for reaching out to Hoffman Builder. We have received your inquiry and our team will get back to you shortly.
+              <div className="py-12 px-6 text-center flex flex-col items-center">
+                <div className="flex size-14 items-center justify-center rounded-full bg-accent/15 text-accent mb-4">
+                  <CheckCircle2 className="size-8" />
+                </div>
+                <h3 className="font-heading text-2xl font-normal text-foreground mb-2">Message Sent</h3>
+                <p className="text-sm font-body text-muted-foreground max-w-md">
+                  Thank you for reaching out to Hoffman Builder. Our team will review your inquiry and respond shortly.
                 </p>
               </div>
             ) : (
-              <form onSubmit={form.onSubmit} className="flex flex-col gap-5">
+              <form onSubmit={form.onSubmit} className="flex flex-col gap-[clamp(1.25rem,2.4vw,2rem)]">
                 {form.honeypot}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="firstName" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                      First Name *
+                <div className="grid grid-cols-1 gap-[clamp(1.25rem,2.4vw,2rem)] sm:grid-cols-2">
+                  <div className="flex min-w-0 flex-col gap-1.5">
+                    <label htmlFor={`${uid}-name`} className="font-body text-xs font-semibold text-foreground uppercase tracking-wider">
+                      Full Name *
                     </label>
                     <input
+                      id={`${uid}-name`}
+                      name="name"
                       type="text"
-                      id="firstName"
-                      name="firstName"
                       required
-                      placeholder="John"
-                      className="w-full border-b border-border bg-transparent py-2 text-sm text-foreground focus:outline-none focus:border-foreground transition-colors"
+                      placeholder="John Doe"
+                      disabled={form.sent}
+                      className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-2 pt-1 font-body text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-accent disabled:opacity-60"
                     />
                   </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="lastName" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                      Last Name *
-                    </label>
-                    <input
-                      type="text"
-                      id="lastName"
-                      name="lastName"
-                      required
-                      placeholder="Doe"
-                      className="w-full border-b border-border bg-transparent py-2 text-sm text-foreground focus:outline-none focus:border-foreground transition-colors"
-                    />
-                  </div>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="email" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                  <div className="flex min-w-0 flex-col gap-1.5">
+                    <label htmlFor={`${uid}-email`} className="font-body text-xs font-semibold text-foreground uppercase tracking-wider">
                       Email Address *
                     </label>
                     <input
-                      type="email"
-                      id="email"
+                      id={`${uid}-email`}
                       name="email"
+                      type="email"
                       required
                       placeholder=""
-                      className="w-full border-b border-border bg-transparent py-2 text-sm text-foreground focus:outline-none focus:border-foreground transition-colors"
+                      disabled={form.sent}
+                      className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-2 pt-1 font-body text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-accent disabled:opacity-60"
                     />
                   </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="phone" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                </div>
+
+                <div className="grid grid-cols-1 gap-[clamp(1.25rem,2.4vw,2rem)] sm:grid-cols-2">
+                  <div className="flex min-w-0 flex-col gap-1.5">
+                    <label htmlFor={`${uid}-phone`} className="font-body text-xs font-semibold text-foreground uppercase tracking-wider">
                       Phone Number *
                     </label>
                     <input
-                      type="tel"
-                      id="phone"
+                      id={`${uid}-phone`}
                       name="phone"
+                      type="tel"
                       required
                       placeholder="(732) 684-6969"
-                      className="w-full border-b border-border bg-transparent py-2 text-sm text-foreground focus:outline-none focus:border-foreground transition-colors"
+                      disabled={form.sent}
+                      className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-2 pt-1 font-body text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-accent disabled:opacity-60"
                     />
+                  </div>
+
+                  <div className="flex min-w-0 flex-col gap-1.5">
+                    <label htmlFor={`${uid}-topic`} className="font-body text-xs font-semibold text-foreground uppercase tracking-wider">
+                      Project Type *
+                    </label>
+                    <select
+                      id={`${uid}-topic`}
+                      name="topic"
+                      required
+                      disabled={form.sent}
+                      className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-2 pt-1 font-body text-sm text-foreground outline-none transition-colors duration-300 focus:border-accent disabled:opacity-60"
+                    >
+                      <option value="Residential Construction">Residential Construction</option>
+                      <option value="Commercial Construction">Commercial Construction</option>
+                      <option value="Custom Remodeling">Custom Remodeling</option>
+                    </select>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="projectType" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                    Project Type *
-                  </label>
-                  <select
-                    id="projectType"
-                    name="projectType"
-                    required
-                    className="w-full border-b border-border bg-transparent py-2 text-sm text-foreground focus:outline-none focus:border-foreground transition-colors"
-                  >
-                    <option value="Residential Construction">Residential Construction (Custom Estate/Home)</option>
-                    <option value="Commercial Construction">Commercial Construction (Office/Retail)</option>
-                    <option value="Remodeling & Addition">Remodeling & Addition</option>
-                    <option value="General Architectural Inquiry">General Architectural Inquiry</option>
-                  </select>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="comments" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                    Project Details & Comments *
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  <label htmlFor={`${uid}-message`} className="font-body text-xs font-semibold text-foreground uppercase tracking-wider">
+                    Project Details *
                   </label>
                   <textarea
-                    id="comments"
-                    name="comments"
+                    id={`${uid}-message`}
+                    name="message"
                     required
-                    rows={3}
-                    maxLength={600}
-                    placeholder="Tell us about your project, timeline, location, or questions..."
-                    className="w-full border-b border-border bg-transparent py-2 text-sm text-foreground focus:outline-none focus:border-foreground transition-colors resize-none"
+                    rows={4}
+                    placeholder="Describe your project, timeline, or location..."
+                    disabled={form.sent}
+                    className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-2 pt-1 font-body text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-accent disabled:opacity-60 resize-none"
                   />
                 </div>
 
                 {form.failed && (
-                  <div className="flex items-center gap-2 p-3 bg-destructive/10 border border-destructive/30 text-destructive text-xs font-mono">
+                  <div className="flex items-center gap-2 p-3 rounded-md bg-destructive/10 text-destructive text-xs font-body">
                     <AlertCircle className="size-4 shrink-0" />
-                    <span>{form.error || "Submission failed. Please check inputs or try again."}</span>
+                    <span>{form.error || "Submission failed. Please try again."}</span>
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={form.sending}
-                  className="btn-pair group inline-flex items-center gap-[2px] rounded-full self-start mt-4"
-                >
-                  <div className="btn-primary">
-                    <p className="btn-label">{form.sending ? "Sending..." : "Submit Project Inquiry"}</p>
-                  </div>
-                  <div className="btn-primary size-[2.5rem] shrink-0 px-0">
-                    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[0.875rem] group-hover:rotate-45" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
-                    </svg>
-                  </div>
-                </button>
+                <div className="mt-2 flex justify-end">
+                  <button
+                    type="submit"
+                    disabled={form.sending}
+                    className="btn-primary min-h-[3.25rem] w-full sm:w-auto px-8 font-body text-sm font-semibold"
+                  >
+                    <span className="btn-label">{form.sending ? "Sending..." : "Send Inquiry"}</span>
+                  </button>
+                </div>
               </form>
             )}
-          </div>
-        </div>
-
-        {/* Right Column: Reference Animated Window Showcase */}
-        <div ref={windowRef} className="relative h-[26rem] overflow-hidden border border-border bg-card lg:col-span-5 lg:h-full lg:min-h-[38rem]">
-          <div className="absolute inset-0">
-            {previous && <Media src={previous.imageSrc} alt="" aria-hidden="true" className="absolute inset-0 size-full object-cover" />}
-            <div key={slide.round} role="img" aria-label={current.imageAlt ?? ""} className="absolute inset-0">
-              {[0, 1, 2, 3].map((strip) => (
-                <div
-                  key={strip}
-                  style={{ left: `${strip * 25}%` }}
-                  className="absolute inset-y-0 w-[25.2%] overflow-hidden"
-                >
-                  <MotionMedia
-                    src={current.imageSrc}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    initial={reduce ? false : { scale: 1.08 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 1.2, ease: [0.19, 1, 0.22, 1] }}
-                    style={{ left: `${-strip * 100}%` }}
-                    className="absolute top-0 h-full w-[400%] max-w-none object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Vertical Hairline Divider Overlay */}
-          {[1, 2, 3].map((line) => (
-            <div
-              key={line}
-              aria-hidden="true"
-              style={{ left: `${line * 25}%` }}
-              className="absolute inset-y-0 w-px bg-white/30"
-            />
-          ))}
-
-          <div className="absolute bottom-6 left-6 right-6 bg-background/90 backdrop-blur-sm p-4 border border-border">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-accent-foreground font-semibold bg-accent px-2 py-0.5 inline-block mb-1">
-              Project Photography
-            </span>
-            <p className="font-heading text-sm text-foreground font-normal">{current.imageAlt}</p>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
