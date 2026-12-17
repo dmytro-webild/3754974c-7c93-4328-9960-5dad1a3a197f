@@ -23,8 +23,8 @@ export default function HeroSplit({
   description = "Residential and commercial construction, built on quality and trust.",
   primaryButton = { text: "Start Your Project", href: "#contact" },
   secondaryButton = { text: "Our Projects", href: "#projects" },
-  imageSrc = "photo://10_hl7a5161.jpg",
-  imageAlt = "Hoffman Builder Residential Construction Project",
+  imageSrc = "https://img.b2bpic.net/free-photo/front-view-young-wondering-unsure-male-construction-worker-warning-vest-with-safety-helmet-showing-blank-gray-wall_140725-149378.jpg",
+  imageAlt = "Front view of young wondering unsure male construction worker in warning vest with safety helmet and showing blank on gr",
 }: HeroSplitProps) {
   const reduce = Boolean(useReducedMotion());
   const sectionRef = useRef<HTMLElement>(null);
