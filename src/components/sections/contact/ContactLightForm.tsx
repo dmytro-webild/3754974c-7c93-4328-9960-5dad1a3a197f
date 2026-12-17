@@ -16,8 +16,8 @@ type ContactLightFormProps = {
 
 const PROJECT_PHOTOS = [
   { imageSrc: "https://img.b2bpic.net/free-photo/beautiful-architecture-window-building-pattern_1203-2674.jpg", imageAlt: "Beautiful architecture window building pattern" },
-  { imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-481.png", imageAlt: "Executive Commercial Facility in Lakewood, NJ" },
-  { imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/8.png", imageAlt: "wood framing residential construction site" },
+  { imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-481.png?_wi=1", imageAlt: "Executive Commercial Facility in Lakewood, NJ" },
+  { imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/8.png?_wi=1", imageAlt: "wood framing residential construction site" },
 ];
 
 export default function ContactLightForm({

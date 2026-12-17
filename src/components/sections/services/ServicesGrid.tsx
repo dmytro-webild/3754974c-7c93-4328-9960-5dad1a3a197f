@@ -33,7 +33,7 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     title: "Residential Construction",
     subtitle: "Custom Luxury Estates & Homes",
     description: "From custom structural framing to pristine architectural finishes, we build custom luxury homes designed to endure for generations with unyielding structural integrity.",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-482.png",
+    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-482.png?_wi=3",
     imageAlt: "Hoffman Builder Custom Residential Construction",
     features: [
       "Architectural Plan Review & Site Prep",
@@ -48,7 +48,7 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     title: "Commercial Construction",
     subtitle: "Corporate, Retail & Institutional",
     description: "Delivering modern commercial developments, corporate headquarters, and retail facilities engineered for operational efficiency, safety, and architectural distinction.",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/10.png",
+    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/10.png?_wi=3",
     imageAlt: "Hoffman Builder Commercial Construction",
     features: [
       "Executive Office Facilities & Outlets",
@@ -63,7 +63,7 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     title: "Remodeling & Additions",
     subtitle: "Whole-Home & Luxury Renovations",
     description: "Transform existing spaces with surgical precision. We execute comprehensive interior remodels, gourmet kitchen overhauls, structural expansions, and exterior modernizations.",
-    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-483.png",
+    imageSrc: "https://hoffmanbuilder.com/wp-content/uploads/2023/09/Rectangle-483.png?_wi=3",
     imageAlt: "Hoffman Builder Custom Remodeling",
     features: [
       "Gourmet Kitchen & Suite Renovations",

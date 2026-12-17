@@ -24,7 +24,7 @@ export default function HomePage() {
             text: "Start Your Project",
             href: "#contact",
           }}
-          imageSrc="https://hoffmanbuilder.com/wp-content/uploads/2023/09/13-2.png"
+          imageSrc="https://hoffmanbuilder.com/wp-content/uploads/2023/09/13-2.png?_wi=3"
           imageAlt="Hoffman Builder Custom Luxury Build"
         />
       </div>
