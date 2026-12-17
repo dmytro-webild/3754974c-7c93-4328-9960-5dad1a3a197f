@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaCarouselType } from "embla-carousel";
@@ -85,6 +85,9 @@ export default function PortfolioFilterable({
   const [expandedPhotoIndex, setExpandedPhotoIndex] = useState<number | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
+  const modalRef = useRef<HTMLDivElement>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center" });
   const [active, setActive] = useState(0);
 
@@ -105,16 +108,70 @@ export default function PortfolioFilterable({
     };
   }, [emblaApi, onSelect]);
 
-  // Lock body scroll when modal or photo lightbox is open
+  const isGalleryOpen = Boolean(selectedProperty || expandedPhotoIndex !== null);
+
+  // Complete background page scroll locking & position restoration
   useEffect(() => {
-    if (selectedProperty || expandedPhotoIndex !== null) {
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = prevOverflow;
-      };
+    if (!isGalleryOpen) return;
+
+    // Capture current scroll position before locking
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+    // Save existing inline styles
+    const prevBodyPosition = document.body.style.position;
+    const prevBodyTop = document.body.style.top;
+    const prevBodyLeft = document.body.style.left;
+    const prevBodyRight = document.body.style.right;
+    const prevBodyWidth = document.body.style.width;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+
+    // Lock background scroll completely on html and body across desktop and mobile browsers
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      // Restore inline styles
+      document.body.style.position = prevBodyPosition;
+      document.body.style.top = prevBodyTop;
+      document.body.style.left = prevBodyLeft;
+      document.body.style.right = prevBodyRight;
+      document.body.style.width = prevBodyWidth;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+
+      // Restore exact scroll position
+      window.scrollTo({
+        top: scrollY,
+        left: 0,
+        behavior: "instant" as ScrollBehavior,
+      });
+    };
+  }, [isGalleryOpen]);
+
+  // Direct scroll focus to gallery modal container immediately upon opening
+  useEffect(() => {
+    if (selectedProperty && expandedPhotoIndex === null) {
+      const timer = setTimeout(() => {
+        modalRef.current?.focus();
+      }, 30);
+      return () => clearTimeout(timer);
     }
   }, [selectedProperty, expandedPhotoIndex]);
+
+  useEffect(() => {
+    if (expandedPhotoIndex !== null) {
+      const timer = setTimeout(() => {
+        lightboxRef.current?.focus();
+      }, 30);
+      return () => clearTimeout(timer);
+    }
+  }, [expandedPhotoIndex]);
 
   // Keyboard navigation for photo viewer and modal escape
   useEffect(() => {
@@ -289,6 +346,11 @@ export default function PortfolioFilterable({
       <AnimatePresence>
         {selectedProperty && (
           <motion.div
+            ref={modalRef}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedProperty.propertyName} Gallery`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -296,7 +358,7 @@ export default function PortfolioFilterable({
               setSelectedProperty(null);
               setExpandedPhotoIndex(null);
             }}
-            className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/85 backdrop-blur-md p-4 sm:p-6 lg:p-10 text-deep-foreground flex justify-center items-start scroll-smooth [-webkit-overflow-scrolling:touch]"
+            className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/85 backdrop-blur-md p-4 sm:p-6 lg:p-10 text-deep-foreground flex justify-center items-start focus:outline-none [-webkit-overflow-scrolling:touch]"
           >
             <motion.div
               initial={{ scale: 0.96, opacity: 0, y: 20 }}
@@ -388,13 +450,18 @@ export default function PortfolioFilterable({
       <AnimatePresence>
         {expandedPhotoIndex !== null && selectedProperty && (
           <motion.div
+            ref={lightboxRef}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Photo ${expandedPhotoIndex + 1} of ${selectedProperty.photos.length}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setExpandedPhotoIndex(null)}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-lg select-none"
+            className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-lg select-none focus:outline-none"
           >
             <div
               onClick={(e) => e.stopPropagation()}
