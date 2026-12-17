@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaCarouselType } from "embla-carousel";
 import { X, ArrowRight, Camera, ChevronDown, Maximize2, ChevronLeft, ChevronRight } from "lucide-react";
+import { useLenis } from "lenis/react";
 import EraArchWindow from "@/components/kit/EraArchWindow";
 import Media from "@/components/kit/Media";
 import EraTitle from "@/components/kit/EraTitle";
@@ -85,6 +86,7 @@ export default function PortfolioFilterable({
   const [expandedPhotoIndex, setExpandedPhotoIndex] = useState<number | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
+  const lenis = useLenis();
   const modalRef = useRef<HTMLDivElement>(null);
   const lightboxRef = useRef<HTMLDivElement>(null);
 
@@ -113,6 +115,9 @@ export default function PortfolioFilterable({
   // Complete background page scroll locking & position restoration
   useEffect(() => {
     if (!isGalleryOpen) return;
+
+    // Stop Lenis smooth scrolling for body while modal is open
+    lenis?.stop();
 
     // Capture current scroll position before locking
     const scrollY = window.scrollY || document.documentElement.scrollTop;
@@ -151,8 +156,11 @@ export default function PortfolioFilterable({
         left: 0,
         behavior: "instant" as ScrollBehavior,
       });
+
+      // Resume Lenis smooth scrolling for body
+      lenis?.start();
     };
-  }, [isGalleryOpen]);
+  }, [isGalleryOpen, lenis]);
 
   // Direct scroll focus to gallery modal container immediately upon opening
   useEffect(() => {
@@ -346,11 +354,6 @@ export default function PortfolioFilterable({
       <AnimatePresence>
         {selectedProperty && (
           <motion.div
-            ref={modalRef}
-            tabIndex={-1}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${selectedProperty.propertyName} Gallery`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -358,17 +361,30 @@ export default function PortfolioFilterable({
               setSelectedProperty(null);
               setExpandedPhotoIndex(null);
             }}
-            className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/85 backdrop-blur-md p-4 sm:p-6 lg:p-10 text-deep-foreground flex justify-center items-start focus:outline-none [-webkit-overflow-scrolling:touch]"
+            onWheel={(e) => e.stopPropagation()}
+            data-lenis-prevent="true"
+            data-lenis-prevent-touch="true"
+            data-lenis-prevent-wheel="true"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-8 bg-black/85 backdrop-blur-md select-none focus:outline-none overflow-hidden"
           >
             <motion.div
+              ref={modalRef}
+              tabIndex={-1}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${selectedProperty.propertyName} Gallery`}
               initial={{ scale: 0.96, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0, y: 20 }}
               transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative my-4 sm:my-8 w-full max-w-5xl bg-deep border border-deep-foreground/20 p-6 sm:p-10 rounded-[var(--radius-card)] shadow-2xl"
+              onWheel={(e) => e.stopPropagation()}
+              data-lenis-prevent="true"
+              data-lenis-prevent-touch="true"
+              data-lenis-prevent-wheel="true"
+              className="relative my-auto w-full max-w-5xl max-h-[88vh] sm:max-h-[90vh] overflow-y-auto overscroll-contain bg-deep border border-deep-foreground/20 p-6 sm:p-10 rounded-[var(--radius-card)] shadow-2xl focus:outline-none select-text [-webkit-overflow-scrolling:touch]"
             >
-              <div className="sticky -top-6 sm:-top-10 z-40 flex justify-between items-center bg-deep/95 pt-2 pb-4 mb-6 border-b border-deep-foreground/15 backdrop-blur-md -mx-6 sm:-mx-10 px-6 sm:px-10 rounded-t-[var(--radius-card)]">
+              <div className="sticky top-0 z-40 flex justify-between items-center bg-deep/95 pt-2 pb-4 mb-6 border-b border-deep-foreground/15 backdrop-blur-md -mx-6 sm:-mx-10 -mt-6 sm:-mt-10 px-6 sm:px-10 rounded-t-[var(--radius-card)]">
                 <div className="pr-4">
                   <div className="flex items-center gap-2 font-label text-xs uppercase tracking-[var(--label-tracking)] text-accent mb-1">
                     <span>{selectedProperty.category}</span>
@@ -461,6 +477,10 @@ export default function PortfolioFilterable({
             onClick={() => setExpandedPhotoIndex(null)}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
+            onWheel={(e) => e.stopPropagation()}
+            data-lenis-prevent="true"
+            data-lenis-prevent-touch="true"
+            data-lenis-prevent-wheel="true"
             className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-lg select-none focus:outline-none"
           >
             <div
