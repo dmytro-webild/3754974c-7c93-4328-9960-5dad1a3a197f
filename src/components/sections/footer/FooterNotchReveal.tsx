@@ -61,7 +61,7 @@ export default function FooterNotchReveal({
   logoSrc = "https://hoffmanbuilder.com/wp-content/uploads/2023/09/H_B_logo_2-removebg-preview.png",
   note = "Residential and commercial construction, built on quality and trust.",
   phone = "(732) 684-6969",
-  email = "office@hoffmanbuilder.com",
+  email = "mendy@hoffmanbuilder.com",
   address = ["1105 E County Line Rd, Suite 209", "Lakewood, NJ 08701"],
   columns = DEFAULT_COLUMNS,
   copyright = "© 2026 Hoffman Builder. All rights reserved.",
