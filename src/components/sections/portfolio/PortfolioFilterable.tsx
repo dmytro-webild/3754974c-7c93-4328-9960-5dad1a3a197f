@@ -43,11 +43,13 @@ const PROPERTIES: PropertyGroup[] = [
     caption: "A comprehensive custom luxury residential build featuring precision architectural framing, custom coffered ceilings, marble waterfall kitchen island, and bespoke interior millwork.",
     photos: [
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991862-xk3fbz1s.jpg", caption: "Gourmet Kitchen with Waterfall Marble Island", tag: "10_hl7a5161" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527535788-eccuub97.jpg", caption: "Chef's Kitchen with Marble Slab Wall & Island Sink", tag: "Gourmet Kitchen" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527535787-ne47oe80.jpg", caption: "Integrated Refrigerator & Custom Cabinetry Nook", tag: "Custom Cabinetry" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991860-ne5qx51j.jpg", caption: "Dining Room & Custom Wet Bar Area", tag: "1_hl7a5134" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991858-s4yvsx62.jpg", caption: "Executive Office with Coffered Ceiling", tag: "8_hl7a5152" },
       { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991861-ennkoyb2.jpg", caption: "Luxury Spa Primary Bathroom with Tub & Double Vanity", tag: "16_hl7a5179" },
-      { src: "https://img.b2bpic.net/free-photo/3d-rendering-loft-luxury-living-room-with-design-chandelier_105762-2226.jpg", caption: "Main Living Area & Architectural Details", tag: "3_hl7a5140" },
-      { src: "https://img.b2bpic.net/free-photo/vertical-shot-wooden-pillars_181624-4569.jpg", caption: "Custom Trimwork & Architectural Features", tag: "12_hl7a5167" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527535786-kw3prmza.jpg", caption: "En-Suite Walk-In Glass Shower & Pebble Tile", tag: "Walk-In Shower" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797527535784-lrmo01sb.jpg", caption: "Custom Primary Walk-In Closet & Millwork", tag: "Walk-In Closet" },
     ],
   },
   {
