@@ -39,8 +39,8 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     id: "commercial",
     title: "Commercial Construction",
     description: "Modern commercial facilities and corporate developments built for structural durability, safety compliance, and operational efficiency.",
-    imageSrc: "photo://modern commercial building architectural structure Lakewood NJ",
-    imageAlt: "Hoffman Builder commercial architectural development project",
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-view-skyscrapers_1359-1047.jpg",
+    imageAlt: "low angle view of skyscrapers",
     assetTag: "Commercial",
   },
   {
