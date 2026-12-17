@@ -39,8 +39,8 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     id: "commercial",
     title: "Commercial Construction",
     description: "Modern commercial facilities and corporate developments built for structural durability, safety compliance, and operational efficiency.",
-    imageSrc: "photo://modern commercial building construction framing structural steel",
-    imageAlt: "Hoffman Builder commercial construction and structural steel framing in Lakewood NJ",
+    imageSrc: "https://img.b2bpic.net/free-photo/landscape-silver-modern-power-tower-cloudy-sky_181624-8353.jpg",
+    imageAlt: "Landscape of a silver modern power tower under a cloudy sky",
     assetTag: "Commercial",
   },
   {
