@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { motion, useReducedMotion } from "motion/react";
+"use client";
+
+import { Fragment, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { MotionMedia } from "@/components/kit/Media";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
-import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -13,6 +14,7 @@ export type ServiceItem = {
   description: string;
   imageSrc: string;
   imageAlt: string;
+  assetTag: string;
 };
 
 type ServicesGridProps = {
@@ -28,190 +30,228 @@ const DEFAULT_SERVICES: ServiceItem[] = [
   {
     id: "residential",
     title: "Residential Construction",
-    description: "Custom single-family homes and estates built with unyielding structural integrity, quality materials, and fine craftsmanship.",
-    imageSrc: "https://img.b2bpic.net/free-photo/side-view-architect-with-safety-vest-plans_23-2148269295.jpg",
-    imageAlt: "Side view architect with safety vest and plans",
+    description: "Architectural single-family homes and luxury estates engineered with precision framing, refined stonework, and custom details.",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991860-ne5qx51j.jpg",
+    imageAlt: "Hoffman Builder custom residential estate dining and bar craftsmanship",
+    assetTag: "1_hl7a5134",
   },
   {
     id: "commercial",
     title: "Commercial Construction",
-    description: "Modern commercial developments and retail facilities engineered for durability, safety, and operational excellence.",
-    imageSrc: "https://img.b2bpic.net/free-photo/construction-site_1112-937.jpg",
-    imageAlt: "construction site",
+    description: "Modern commercial facilities and corporate developments built for structural durability, safety compliance, and operational efficiency.",
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-view-skyscrapers_1359-1047.jpg",
+    imageAlt: "low angle view of skyscrapers",
+    assetTag: "Commercial",
   },
   {
     id: "remodeling",
-    title: "Interior Craftsmanship",
-    description: "Comprehensive interior remodels, custom millwork, kitchen overhauls, structural expansions, and refined finishes.",
-    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67244.jpg",
-    imageAlt: "Male electrician working in electrical panel male electrician in overalls",
+    title: "Custom Remodeling & Millwork",
+    description: "Comprehensive interior remodels, custom coffered ceilings, bespoke millwork, structural expansions, and premium interior finishes.",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991858-s4yvsx62.jpg",
+    imageAlt: "Hoffman Builder custom coffered ceiling and luxury interior executive office",
+    assetTag: "8_hl7a5152",
   },
 ];
 
-const pad = (value: number) => String(value).padStart(2, "0");
-const DESKTOP = "(min-width: 880px)";
+const STEP_MS = 5000;
+const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
+const EASE_IN_OUT: [number, number, number, number] = [0.75, 0, 0.25, 1];
 
 export default function ServicesGrid({
-  label,
+  label = "Core Disciplines",
   title = "Our Services",
-  description,
+  description = "Tailored architectural construction services executed with craftsmanship, precision, and complete structural integrity.",
   services = DEFAULT_SERVICES,
   ariaLabel,
   className,
 }: ServicesGridProps) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const animRef = useRef<Animation | null>(null);
+  const reduce = useReducedMotion() ?? false;
+  const seen = useInView(stageRef, { once: true, amount: 0.3 });
+  const visible = useInView(stageRef, { amount: 0.3 });
+  const [tabVisible, setTabVisible] = useState(true);
   const [active, setActive] = useState(0);
-  const [desktop, setDesktop] = useState(() => typeof window !== "undefined" && window.matchMedia(DESKTOP).matches);
-  const intent = useRef<number | undefined>(undefined);
-  const reduce = useReducedMotion();
-  const count = services.length;
-  const grow = Math.max(2.4, count * 0.65);
+  const [cycle, setCycle] = useState(0);
 
-  useEffect(() => {
-    const query = window.matchMedia(DESKTOP);
-    const update = () => setDesktop(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => {
-      query.removeEventListener("change", update);
-      window.clearTimeout(intent.current);
-    };
-  }, []);
+  const count = Math.max(services.length, 1);
+  const running = seen && visible && tabVisible && !reduce;
+  const current = services[Math.min(active, services.length - 1)];
+  const words = (current?.description ?? "").split(" ").filter(Boolean);
 
-  const hoverOpen = (index: number) => {
-    window.clearTimeout(intent.current);
-    intent.current = window.setTimeout(() => setActive(index), 140);
+  const rise = (delay: number) => ({
+    enter: { y: "105%" },
+    show: { y: "0%", transition: { duration: reduce ? 0 : 0.8, ease: EASE, delay: reduce ? 0 : delay } },
+    leave: { y: "-105%", transition: { duration: reduce ? 0 : 0.4, ease: EASE_IN_OUT } },
+  });
+
+  const select = (i: number) => {
+    setActive(i);
+    setCycle((c) => c + 1);
   };
 
-  const rise = (open: boolean, step: number): CSSProperties =>
-    reduce
-      ? {}
-      : {
-          opacity: open ? 1 : 0,
-          transform: open ? "translate3d(0,0,0)" : "translate3d(0,1.5rem,0)",
-          transitionProperty: "opacity, transform",
-          transitionDuration: open ? "900ms" : "200ms",
-          transitionTimingFunction: "cubic-bezier(0.19, 1, 0.22, 1)",
-          transitionDelay: open ? `${0.22 + step * 0.08}s` : "0s",
-        };
+  useEffect(() => {
+    const onChange = () => setTabVisible(!document.hidden);
+    onChange();
+    document.addEventListener("visibilitychange", onChange);
+    return () => document.removeEventListener("visibilitychange", onChange);
+  }, []);
+
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el || reduce || count < 2) return;
+    const anim = el.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
+      duration: STEP_MS,
+      easing: "linear",
+      fill: "forwards",
+    });
+    anim.pause();
+    anim.onfinish = () => setActive((a) => (a + 1) % count);
+    animRef.current = anim;
+    return () => {
+      anim.cancel();
+      animRef.current = null;
+    };
+  }, [active, cycle, reduce, count]);
+
+  useEffect(() => {
+    const anim = animRef.current;
+    if (!anim) return;
+    if (running) anim.play();
+    else anim.pause();
+  }, [running, active, cycle]);
 
   return (
-    <section id="services" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground bg-background", className)}>
-      <div className="mx-auto w-[var(--container)]">
-        <div className="mx-auto flex max-w-[58rem] flex-col items-center text-center">
-          {label && <p className="font-body text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
-          <TerminalTitleSweep
-            text={title}
-            className="mt-[clamp(0.75rem,1.4vw,1.25rem)] max-w-[16em] text-balance text-[length:var(--text-h1)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+    <section id="services" aria-label={ariaLabel ?? title} className={cn("relative bg-deep text-white isolate", className)}>
+      <div ref={stageRef} className="relative min-h-[90vh] py-[var(--section-space)] flex flex-col justify-between overflow-hidden">
+        {/* Background Images with Crossfade */}
+        {services.map((item, i) => (
+          <MotionMedia
+            key={item.id || i}
+            src={item.imageSrc}
+            alt={i === active ? item.imageAlt : ""}
+            aria-hidden={i !== active}
+            loading="lazy"
+            decoding="async"
+            initial={false}
+            animate={{ opacity: i === active ? 1 : 0, scale: i === active ? 1 : 1.08 }}
+            transition={{
+              opacity: { duration: reduce ? 0 : 1.2, ease: EASE_IN_OUT },
+              scale: { duration: reduce ? 0 : 1.6, ease: EASE },
+            }}
+            className="absolute inset-0 size-full object-cover object-center"
           />
-          {description && (
-            <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.45] text-muted-foreground font-body">{description}</p>
-          )}
+        ))}
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.45),rgb(0_0_0/0.3)_45%,rgb(0_0_0/0.75))]" />
+
+        {/* Top Section Header */}
+        <div className="relative z-10 mx-auto w-[var(--container)]">
+          <div className="flex flex-col items-start gap-2">
+            <p className="font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+              {label}
+            </p>
+            <h2 className="font-heading text-[length:var(--text-h1)] uppercase leading-[0.92] tracking-tight text-white">
+              {title}
+            </h2>
+            {description && (
+              <p className="mt-3 max-w-[32rem] font-body text-[length:var(--text-body)] text-white/80 leading-relaxed">
+                {description}
+              </p>
+            )}
+          </div>
         </div>
 
-        <ul
-          onPointerLeave={() => window.clearTimeout(intent.current)}
-          style={{ "--n": count, "--g": grow } as CSSProperties}
-          className="@container mt-[clamp(3rem,6vw,5rem)] flex flex-col gap-[var(--gap)] lg:min-h-[clamp(30rem,40vw,36rem)] lg:flex-row lg:pt-[0.875rem]"
-        >
-          {services.map((item, index) => {
-            const open = !desktop || index === active;
-            return (
-              <motion.li
-                key={item.id}
-                initial={reduce ? false : { opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: index * 0.08 }}
-                onPointerEnter={desktop ? () => hoverOpen(index) : undefined}
-                style={{ flexGrow: desktop ? (open ? grow : 1) : undefined }}
-                className="relative min-w-0 transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(0.19,1,0.22,1)] lg:basis-0"
-              >
-                <div
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute bottom-[calc(100%-1px)] left-[14%] right-[14%] hidden h-[0.875rem] origin-bottom bg-card border-t border-x border-border transition-transform duration-[700ms] ease-[cubic-bezier(0.19,1,0.22,1)] [clip-path:polygon(0.875rem_0,calc(100%-0.875rem)_0,100%_100%,0_100%)] lg:block",
-                    open ? "scale-y-100 delay-200" : "scale-y-0",
-                  )}
-                />
-                <div
-                  className={cn(
-                    "relative isolate flex h-full flex-col overflow-hidden rounded-[calc(var(--radius-card)*0.85)] border border-border/80 transition-colors duration-500",
-                    open
-                      ? "bg-card text-card-foreground shadow-lg"
-                      : "bg-card/40 text-foreground hover:bg-card/70",
-                  )}
+        {/* Center / Right Stacked Interactive Service Titles */}
+        <div className="relative z-10 mx-auto w-[var(--container)] my-auto py-12">
+          <ul className="flex flex-col gap-4 lg:ml-auto lg:max-w-2xl">
+            {services.map((item, i) => (
+              <li key={item.id || i} className="overflow-hidden">
+                <motion.h3
+                  initial={reduce ? false : { y: "105%" }}
+                  animate={{ y: seen ? "0%" : "105%" }}
+                  transition={{ duration: reduce ? 0 : 1.2, ease: EASE, delay: reduce ? 0 : i * 0.08 }}
                 >
-                  {item.imageSrc && (
-                    <div
-                      aria-hidden="true"
-                      className={cn("absolute inset-0 -z-10 transition-opacity duration-700 ease-out", open ? "opacity-100" : "opacity-0")}
-                    >
-                      <Media
-                        src={item.imageSrc}
-                        alt={item.imageAlt}
-                        loading="lazy"
-                        decoding="async"
-                        className={cn(
-                          "size-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.19,1,0.22,1)]",
-                          open ? "scale-100" : "scale-110",
-                        )}
-                      />
-                      <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--card)_70%,transparent)_0%,color-mix(in_srgb,var(--card)_85%,transparent)_50%,var(--card)_100%)]" />
-                    </div>
-                  )}
-
-                  <div className="relative flex min-h-[18rem] grow flex-col p-[clamp(1.5rem,3.5vw,3rem)] lg:min-h-0 lg:w-[calc((100cqw-(var(--n)-1)*var(--gap))*var(--g)/(var(--g)+var(--n)-1))]">
-                    <div style={rise(open, 0)} className="font-body text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] text-accent">
-                      <p aria-hidden="true" className="inline">{pad(index + 1)}</p>
-                    </div>
-                    <h3
-                      style={rise(open, 1)}
-                      className="mt-3 text-balance text-[length:var(--text-h3)] leading-[1.15] tracking-[var(--heading-tracking)] text-foreground [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
-                    >
-                      {item.title}
-                    </h3>
-                    <p style={rise(open, 2)} className="mt-[clamp(1rem,2vw,1.5rem)] max-w-[36rem] font-body text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
-                      {item.description}
-                    </p>
-                    <div style={rise(open, 3)} className="mt-auto pt-[clamp(1.5rem,2.5vw,2.25rem)]">
-                      <a
-                        href="#contact"
-                        tabIndex={open ? undefined : -1}
-                        className="btn-secondary min-h-[2.75rem] px-5 font-body text-xs font-semibold"
-                      >
-                        <span className="btn-label">Inquire About {item.title}</span>
-                      </a>
-                    </div>
-                  </div>
-
                   <button
                     type="button"
-                    aria-expanded={open}
-                    aria-label={item.title}
-                    tabIndex={open ? -1 : undefined}
-                    onClick={() => setActive(index)}
-                    onFocus={() => setActive(index)}
+                    aria-pressed={i === active}
+                    onClick={() => select(i)}
                     className={cn(
-                      "group absolute inset-0 hidden cursor-pointer flex-col justify-between p-[clamp(1.25rem,2vw,2rem)] text-left transition-[opacity,display] transition-discrete focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
-                      open ? "pointer-events-none opacity-0 duration-200" : "opacity-100 delay-300 duration-500 starting:opacity-0 lg:flex",
+                      "relative block cursor-pointer whitespace-nowrap pb-3 text-left font-heading text-[length:clamp(1.75rem,1.2rem+2vw,3rem)] uppercase leading-none transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100",
+                      i === active ? "opacity-100 text-white font-bold" : "opacity-40 text-white/70",
                     )}
                   >
-                    <div className="flex w-full items-start justify-between gap-3">
-                      <p aria-hidden="true" className="font-body text-[length:var(--text-label)] font-semibold leading-[1.3] text-accent">{pad(index + 1)}</p>
-                      <div aria-hidden="true" className="relative size-[0.875rem] shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:rotate-90">
-                        <div className="absolute left-0 top-1/2 h-px w-full bg-current" />
-                        <div className="absolute left-1/2 top-0 h-full w-px bg-current" />
-                      </div>
-                    </div>
-                    <p className="max-h-full whitespace-nowrap text-[length:clamp(1.125rem,0.85rem+0.7vw,1.5rem)] leading-none tracking-[-0.01em] [font-family:var(--font-heading)] [writing-mode:vertical-rl] rotate-180 text-foreground">
-                      {item.title}
-                    </p>
+                    {item.title}
+                    {i === active && (
+                      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 block h-[2px] bg-white/20">
+                        <span
+                          ref={barRef}
+                          className="block h-full origin-left bg-accent"
+                          style={{ transform: reduce || count < 2 ? "scaleX(1)" : "scaleX(0)" }}
+                        />
+                      </span>
+                    )}
                   </button>
-                </div>
-              </motion.li>
-            );
-          })}
-        </ul>
+                </motion.h3>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Bottom Description & Interactive Ring CTA */}
+        <div className="relative z-10 mx-auto flex w-[var(--container)] flex-col items-start gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div aria-live="polite" className="min-h-[1px] max-w-[36rem]">
+            <AnimatePresence mode="wait" initial={false}>
+              {seen && current && (
+                <motion.div key={active} initial="enter" animate="show" exit="leave" className="flex flex-col gap-3">
+                  <div className="overflow-hidden">
+                    <motion.p variants={rise(0)} className="font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                      Discipline 0{active + 1} / {current.assetTag}
+                    </motion.p>
+                  </div>
+                  {words.length > 0 && (
+                    <div className="font-body text-[length:var(--text-body-lg)] leading-[1.6] text-white/90">
+                      <p className="sr-only">{current.description}</p>
+                      {words.map((word, i) => (
+                        <Fragment key={i}>
+                          <div aria-hidden="true" className="inline-block overflow-hidden pb-[0.06em] align-top">
+                            <motion.div variants={rise(0.08 + i * 0.02)} className="inline-block">
+                              {word}
+                            </motion.div>
+                          </div>
+                          {i < words.length - 1 && " "}
+                        </Fragment>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <a
+            href="#contact"
+            className="group relative flex size-[6.5rem] shrink-0 items-center justify-center rounded-full text-white/90"
+          >
+            <svg aria-hidden="true" viewBox="0 0 112 112" fill="none" className="absolute inset-0 size-full -rotate-90">
+              <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.35} strokeWidth={1} />
+              <circle
+                cx="56"
+                cy="56"
+                r="55"
+                stroke="currentColor"
+                strokeWidth={1}
+                pathLength={1}
+                strokeDasharray="1"
+                strokeDashoffset="1"
+                className="transition-[stroke-dashoffset] duration-[var(--dur-slow)] ease-[var(--ease-in-out)] group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
+              />
+            </svg>
+            <p className="relative max-w-[4.5rem] text-center font-label text-[10px] uppercase leading-[1.3] tracking-[var(--label-tracking)]">
+              Inquire Now
+            </p>
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -1,11 +1,13 @@
+"use client";
+
 import { useId, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import EraTitle from "@/components/kit/EraTitle";
+import EraArchWindow from "@/components/kit/EraArchWindow";
 import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
-import { Phone, Mail, MapPin, CheckCircle2, AlertCircle } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -16,230 +18,223 @@ type ContactLightFormProps = {
   phone?: string;
   email?: string;
   address?: string;
+  imageSrc?: string;
   ariaLabel?: string;
   className?: string;
 };
 
-const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
+const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
 export default function ContactLightForm({
-  label,
-  title = "Let's Build Together",
-  description = "Contact our office to discuss your residential or commercial project. We look forward to building with you.",
+  label = "Get In Touch",
+  title = "Let's Build Together.",
+  description = "Contact our Lakewood office to discuss your residential or commercial architectural project.",
   phone = "(732) 684-6969",
   email = "office@hoffmanbuilder.com",
   address = "1105 E County Line Rd, Suite 209, Lakewood, NJ 08701",
+  imageSrc = "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991861-ennkoyb2.jpg",
   ariaLabel,
   className,
 }: ContactLightFormProps) {
   const uid = useId();
   const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const form = useSiteForm();
+  const formRef = useRef<HTMLFormElement>(null);
+  const form = useSiteForm(() => formRef.current?.reset());
 
   return (
     <section
-      ref={sectionRef}
       id="contact"
       aria-label={ariaLabel ?? title}
-      className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}
+      className={cn("relative bg-background py-[var(--section-space)] text-foreground overflow-hidden", className)}
     >
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center">
-        {label && <p className="text-center font-body text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
-        <TerminalTitleSweep
-          text={title}
-          className={cn("max-w-[16em] text-balance text-center text-[length:var(--text-h1)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]", label && "mt-[clamp(0.75rem,1.4vw,1.25rem)]")}
-        />
+      <div className="mx-auto w-[var(--container)] flex flex-col items-center">
+        {label && (
+          <p className="mb-2 font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+            {label}
+          </p>
+        )}
+        <EraTitle text={title} script="hello" align="center" rule />
+
         {description && (
-          <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-center font-body text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{description}</p>
+          <p className="mt-4 max-w-[36rem] text-center font-body text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">
+            {description}
+          </p>
         )}
 
-        <div className="mt-[clamp(2.5rem,6vw,5rem)] grid w-full grid-cols-1 gap-x-[clamp(2rem,6vw,5rem)] gap-y-[clamp(2rem,6vw,4rem)] lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Direct Contact Info & Project Image */}
+        <div className="mt-[clamp(3rem,6vw,5rem)] grid w-full grid-cols-1 gap-[clamp(3rem,6vw,6rem)] lg:grid-cols-12 lg:items-start">
+          {/* Form Side */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: EXPO_OUT }}
-            className="flex flex-col gap-6 lg:col-span-5 lg:pt-2"
+            transition={{ duration: 0.8, ease: EASE_OUT }}
+            className="flex flex-col gap-6 lg:col-span-7"
           >
-            <div className="flex flex-col gap-4">
-              <a
-                href={`tel:${phone.replace(/\D/g, "")}`}
-                className="flex items-center gap-4 p-4 rounded-[calc(var(--radius-card)*0.5)] bg-card border border-border/80 hover:border-accent transition-colors shadow-xs"
-              >
-                <div className="flex size-10 items-center justify-center rounded-full bg-accent/10 text-accent shrink-0">
-                  <Phone className="size-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-body font-semibold uppercase tracking-wider text-muted-foreground block">Phone</span>
-                  <span className="font-heading text-lg text-foreground">{phone}</span>
-                </div>
-              </a>
-
-              <a
-                href={`mailto:${email}`}
-                className="flex items-center gap-4 p-4 rounded-[calc(var(--radius-card)*0.5)] bg-card border border-border/80 hover:border-accent transition-colors shadow-xs"
-              >
-                <div className="flex size-10 items-center justify-center rounded-full bg-accent/10 text-accent shrink-0">
-                  <Mail className="size-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-body font-semibold uppercase tracking-wider text-muted-foreground block">Email</span>
-                  <span className="font-heading text-lg text-foreground">{email}</span>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-4 p-4 rounded-[calc(var(--radius-card)*0.5)] bg-card border border-border/80 shadow-xs">
-                <div className="flex size-10 items-center justify-center rounded-full bg-accent/10 text-accent shrink-0">
-                  <MapPin className="size-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-body font-semibold uppercase tracking-wider text-muted-foreground block">Office Location</span>
-                  <span className="font-body text-sm font-medium text-foreground">{address}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-card)*0.6)] bg-card border border-border/80 p-2 shadow-xs hidden sm:block">
-              <div className="relative size-full overflow-hidden rounded-[calc(var(--radius-card)*0.4)] bg-muted">
-                <Media
-                  src="https://img.b2bpic.net/free-photo/business-building-downtown-concept_53876-42976.jpg"
-                  alt="Business Building Downtown Concept"
-                  loading="lazy"
-                  decoding="async"
-                  className="size-full object-cover"
-                />
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Terminal Form Card with Notch Tab */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: EXPO_OUT, delay: 0.15 }}
-            className="relative min-w-0 rounded-[calc(var(--radius-card)*0.85)] bg-card p-[clamp(1.5rem,3.5vw,3rem)] text-card-foreground border border-border/80 shadow-xl lg:col-span-7"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute bottom-[calc(100%-1px)] left-[16%] right-[16%] h-[0.875rem] bg-card border-t border-x border-border/80 [clip-path:polygon(0.875rem_0,calc(100%-0.875rem)_0,100%_100%,0_100%)]"
-            />
-
             {form.sent ? (
-              <div className="py-12 px-6 text-center flex flex-col items-center">
-                <div className="flex size-14 items-center justify-center rounded-full bg-accent/15 text-accent mb-4">
-                  <CheckCircle2 className="size-8" />
-                </div>
-                <h3 className="font-heading text-2xl font-normal text-foreground mb-2">Message Sent</h3>
-                <p className="text-sm font-body text-muted-foreground max-w-md">
-                  Thank you for reaching out to Hoffman Builder. Our team will review your inquiry and respond shortly.
+              <div className="p-8 border border-accent bg-card text-card-foreground flex flex-col items-center text-center">
+                <span className="font-label text-xs uppercase tracking-[var(--label-tracking)] text-accent font-semibold mb-2">Message Delivered</span>
+                <h3 className="font-heading text-2xl uppercase font-bold text-foreground mb-2">Thank You</h3>
+                <p className="font-body text-sm text-muted-foreground max-w-md leading-relaxed">
+                  We have received your project inquiry. A representative from Hoffman Builder will contact you shortly.
                 </p>
               </div>
             ) : (
-              <form onSubmit={form.onSubmit} className="flex flex-col gap-[clamp(1.25rem,2.4vw,2rem)]">
+              <form ref={formRef} onSubmit={form.onSubmit} className="flex flex-col gap-8">
                 {form.honeypot}
 
-                <div className="grid grid-cols-1 gap-[clamp(1.25rem,2.4vw,2rem)] sm:grid-cols-2">
-                  <div className="flex min-w-0 flex-col gap-1.5">
-                    <label htmlFor={`${uid}-name`} className="font-body text-xs font-semibold text-foreground uppercase tracking-wider">
+                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                  <label className="flex flex-col gap-2">
+                    <span className="font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground/75">
                       Full Name *
-                    </label>
+                    </span>
                     <input
                       id={`${uid}-name`}
                       name="name"
                       type="text"
                       required
                       placeholder="John Doe"
-                      disabled={form.sent}
-                      className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-2 pt-1 font-body text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-accent disabled:opacity-60"
+                      disabled={form.sent || form.sending}
+                      className="border-0 border-b border-border bg-transparent py-2 font-body text-sm text-foreground outline-none transition-colors focus:border-accent disabled:opacity-60"
                     />
-                  </div>
+                  </label>
 
-                  <div className="flex min-w-0 flex-col gap-1.5">
-                    <label htmlFor={`${uid}-email`} className="font-body text-xs font-semibold text-foreground uppercase tracking-wider">
+                  <label className="flex flex-col gap-2">
+                    <span className="font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground/75">
                       Email Address *
-                    </label>
+                    </span>
                     <input
                       id={`${uid}-email`}
                       name="email"
                       type="email"
                       required
-                      placeholder=""
-                      disabled={form.sent}
-                      className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-2 pt-1 font-body text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-accent disabled:opacity-60"
+                      autoComplete="email"
+                      placeholder="office@hoffmanbuilder.com"
+                      disabled={form.sent || form.sending}
+                      className="border-0 border-b border-border bg-transparent py-2 font-body text-sm text-foreground outline-none transition-colors focus:border-accent disabled:opacity-60"
                     />
-                  </div>
+                  </label>
                 </div>
 
-                <div className="grid grid-cols-1 gap-[clamp(1.25rem,2.4vw,2rem)] sm:grid-cols-2">
-                  <div className="flex min-w-0 flex-col gap-1.5">
-                    <label htmlFor={`${uid}-phone`} className="font-body text-xs font-semibold text-foreground uppercase tracking-wider">
+                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                  <label className="flex flex-col gap-2">
+                    <span className="font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground/75">
                       Phone Number *
-                    </label>
+                    </span>
                     <input
                       id={`${uid}-phone`}
                       name="phone"
                       type="tel"
                       required
                       placeholder="(732) 684-6969"
-                      disabled={form.sent}
-                      className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-2 pt-1 font-body text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-accent disabled:opacity-60"
+                      disabled={form.sent || form.sending}
+                      className="border-0 border-b border-border bg-transparent py-2 font-body text-sm text-foreground outline-none transition-colors focus:border-accent disabled:opacity-60"
                     />
-                  </div>
+                  </label>
 
-                  <div className="flex min-w-0 flex-col gap-1.5">
-                    <label htmlFor={`${uid}-topic`} className="font-body text-xs font-semibold text-foreground uppercase tracking-wider">
+                  <label className="flex flex-col gap-2">
+                    <span className="font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground/75">
                       Project Type *
-                    </label>
+                    </span>
                     <select
                       id={`${uid}-topic`}
                       name="topic"
                       required
-                      disabled={form.sent}
-                      className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-2 pt-1 font-body text-sm text-foreground outline-none transition-colors duration-300 focus:border-accent disabled:opacity-60"
+                      defaultValue="Residential Construction"
+                      disabled={form.sent || form.sending}
+                      className="border-0 border-b border-border bg-transparent py-2 font-body text-sm text-foreground outline-none transition-colors focus:border-accent disabled:opacity-60"
                     >
                       <option value="Residential Construction">Residential Construction</option>
                       <option value="Commercial Construction">Commercial Construction</option>
-                      <option value="Custom Remodeling">Custom Remodeling</option>
+                      <option value="Custom Remodeling">Custom Remodeling & Millwork</option>
                     </select>
-                  </div>
+                  </label>
                 </div>
 
-                <div className="flex min-w-0 flex-col gap-1.5">
-                  <label htmlFor={`${uid}-message`} className="font-body text-xs font-semibold text-foreground uppercase tracking-wider">
+                <label className="flex flex-col gap-2">
+                  <span className="font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground/75">
                     Project Details *
-                  </label>
+                  </span>
                   <textarea
                     id={`${uid}-message`}
                     name="message"
                     required
                     rows={4}
-                    placeholder="Describe your project, timeline, or location..."
-                    disabled={form.sent}
-                    className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-2 pt-1 font-body text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-accent disabled:opacity-60 resize-none"
+                    placeholder="Describe your architectural vision, location, or project scope..."
+                    disabled={form.sent || form.sending}
+                    className="resize-none border-0 border-b border-border bg-transparent py-2 font-body text-sm text-foreground outline-none transition-colors focus:border-accent disabled:opacity-60"
                   />
-                </div>
+                </label>
 
                 {form.failed && (
-                  <div className="flex items-center gap-2 p-3 rounded-md bg-destructive/10 text-destructive text-xs font-body">
-                    <AlertCircle className="size-4 shrink-0" />
-                    <span>{form.error || "Submission failed. Please try again."}</span>
-                  </div>
+                  <p className="text-xs font-label uppercase tracking-wider text-destructive">
+                    {form.error || "Submission failed. Please try again."}
+                  </p>
                 )}
 
-                <div className="mt-2 flex justify-end">
+                <div className="flex items-center gap-6 pt-2">
                   <button
                     type="submit"
                     disabled={form.sending}
-                    className="btn-primary min-h-[3.25rem] w-full sm:w-auto px-8 font-body text-sm font-semibold"
+                    className="btn-primary min-h-[3.25rem] px-8 font-label text-xs uppercase tracking-[var(--label-tracking)]"
                   >
-                    <span className="btn-label">{form.sending ? "Sending..." : "Send Inquiry"}</span>
+                    <span className="btn-label">{form.sending ? "Sending..." : "Start Your Project"}</span>
                   </button>
                 </div>
               </form>
             )}
+          </motion.div>
+
+          {/* Details & Photo Side */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.15 }}
+            className="flex flex-col gap-8 lg:col-span-5"
+          >
+            {/* Framed Arch Photography */}
+            <div className="flex w-full flex-col border border-border p-2 bg-card">
+              <EraArchWindow className="aspect-[4/3] w-full bg-muted">
+                <Media
+                  src={imageSrc}
+                  alt="Hoffman Builder luxury primary bathroom suite with freestanding tub"
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-cover"
+                />
+              </EraArchWindow>
+              <p className="mt-2 text-center font-label text-[10px] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                16_hl7a5179 • Luxury Interior Craftsmanship
+              </p>
+            </div>
+
+            {/* Direct Contact Info */}
+            <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 pt-2 border-t border-border/80">
+              <div className="flex flex-col gap-1">
+                <dt className="font-label text-xs font-semibold uppercase tracking-[var(--label-tracking)] text-accent">Phone</dt>
+                <dd>
+                  <a href={`tel:${phone.replace(/\D/g, "")}`} className="font-heading text-lg font-bold text-foreground hover:text-accent transition-colors">
+                    {phone}
+                  </a>
+                </dd>
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <dt className="font-label text-xs font-semibold uppercase tracking-[var(--label-tracking)] text-accent">Email</dt>
+                <dd>
+                  <a href={`mailto:${email}`} className="btn-link font-body text-sm font-medium text-foreground hover:text-accent">
+                    {email}
+                  </a>
+                </dd>
+              </div>
+
+              <div className="col-span-1 sm:col-span-2 flex flex-col gap-1">
+                <dt className="font-label text-xs font-semibold uppercase tracking-[var(--label-tracking)] text-accent">Lakewood Office</dt>
+                <dd className="font-body text-sm leading-relaxed text-muted-foreground">
+                  {address}
+                </dd>
+              </div>
+            </dl>
           </motion.div>
         </div>
       </div>

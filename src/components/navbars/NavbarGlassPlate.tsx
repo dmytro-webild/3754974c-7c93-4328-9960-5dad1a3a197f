@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 
 type NavItem = { name: string; href: string };
@@ -18,19 +18,19 @@ type NavbarGlassPlateProps = {
 };
 
 const DEFAULT_NAV_ITEMS: NavItem[] = [
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+  { name: "About", href: "/#about" },
+  { name: "Services", href: "/#services" },
+  { name: "Projects", href: "/#projects" },
+  { name: "Contact", href: "/#contact" },
 ];
 
-const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
+const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
 export default function NavbarGlassPlate({
   brand = "Hoffman Builder",
   logoSrc = "https://hoffmanbuilder.com/wp-content/uploads/2023/09/H_B_logo_2-removebg-preview.png",
   navItems = DEFAULT_NAV_ITEMS,
-  primaryButton = { text: "Start Your Project", href: "#contact" },
+  primaryButton = { text: "Start Your Project", href: "/#contact" },
   secondaryButton,
   menuText = "Menu",
   closeText = "Close",
@@ -38,84 +38,95 @@ export default function NavbarGlassPlate({
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll();
+  const percent = useTransform(scrollYProgress, (v) => String(Math.round(v * 100)).padStart(2, "0"));
   useMenuDialog(open, panelRef, () => setOpen(false));
 
   return (
     <>
       <motion.nav
         aria-label="Main navigation"
-        initial={reduce ? false : { opacity: 0, y: -12 }}
+        initial={reduce ? false : { opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: EXPO_OUT, delay: 0.2 }}
-        className="fixed inset-x-0 top-[1.25rem] z-50 flex justify-center px-[var(--gutter)] lg:top-[2rem]"
+        transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.1 }}
+        className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[var(--gutter)] pt-[clamp(1rem,2.5vh,1.75rem)] pb-3 pointer-events-none"
       >
-        <div className="flex w-full max-w-[62rem] items-center justify-between gap-[clamp(0.75rem,1.6vw,1.5rem)] rounded-[var(--radius)] bg-card/90 border border-border/80 p-[0.5rem] pl-[1rem] text-foreground backdrop-blur-[30px] shadow-sm lg:p-[0.875rem] lg:pl-[1.25rem]">
-          <a href="#" className="flex min-w-0 shrink-0 items-center gap-[0.5rem]">
+        {/* Brand Logo / Seal */}
+        <div className="pointer-events-auto flex items-center gap-3">
+          <a href="#" aria-label={brand} className="relative block h-[3.25rem] w-auto max-w-[190px] flex items-center">
             {logoSrc ? (
               <img
                 src={logoSrc}
                 alt={brand}
                 loading="eager"
                 decoding="async"
-                className="h-[2rem] w-[140px] max-w-[140px] object-contain"
+                className="h-full w-auto object-contain drop-shadow-sm transition-transform duration-300 hover:scale-[1.02]"
               />
             ) : (
-              <p className="truncate text-[length:var(--text-body-lg)] font-heading leading-none tracking-tight">{brand}</p>
+              <span className="font-heading text-xl font-bold tracking-tight uppercase text-foreground">{brand}</span>
             )}
           </a>
+        </div>
 
-          {navItems.length > 0 && (
-            <ul className="hidden min-w-0 items-center gap-[clamp(1rem,1.8vw,1.75rem)] lg:flex">
-              {navItems.map((item, i) => (
-                <li key={`${i}-${item.href}`}>
-                  <a
-                    href={item.href}
-                    className="whitespace-nowrap font-body text-[length:var(--text-small)] font-medium text-foreground/80 transition-colors duration-300 hover:text-accent"
-                  >
-                    {item.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+        {/* Center Desktop Navigation Links */}
+        {navItems.length > 0 && (
+          <div className="pointer-events-auto hidden items-center gap-[clamp(1.5rem,2.5vw,2.5rem)] rounded-full border border-border/80 bg-background/85 px-7 py-2.5 backdrop-blur-md shadow-xs lg:flex">
+            {navItems.map((item, i) => (
+              <a
+                key={`${i}-${item.href}`}
+                href={item.href}
+                className="whitespace-nowrap font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground/80 transition-colors duration-300 hover:text-accent"
+              >
+                {item.name}
+              </a>
+            ))}
+          </div>
+        )}
+
+        {/* Right CTA & Mobile Toggle */}
+        <div className="pointer-events-auto flex items-center gap-3">
+          {primaryButton && (
+            <a
+              href={primaryButton.href}
+              className="btn-primary hidden min-h-[2.625rem] px-6 sm:inline-flex text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]"
+            >
+              <span className="btn-label">{primaryButton.text}</span>
+            </a>
+          )}
+          {secondaryButton && (
+            <a
+              href={secondaryButton.href}
+              className="btn-secondary hidden min-h-[2.625rem] px-6 lg:inline-flex text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]"
+            >
+              <span className="btn-label">{secondaryButton.text}</span>
+            </a>
           )}
 
-          <div className="flex shrink-0 items-center gap-[0.5rem]">
-            {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary hidden min-h-[2.625rem] px-[1.25rem] sm:inline-flex">
-                <span className="btn-label">{primaryButton.text}</span>
-              </a>
-            )}
-            {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary hidden min-h-[2.625rem] bg-background px-[1.25rem] lg:inline-flex">
-                <span className="btn-label">{secondaryButton.text}</span>
-              </a>
-            )}
+          {navItems.length > 0 && (
             <button
               type="button"
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
-              onClick={() => setOpen((value) => !value)}
-              className="flex size-[2.625rem] flex-col items-center justify-center gap-[0.3rem] rounded-[var(--radius)] bg-muted/60 text-foreground lg:hidden"
+              onClick={() => setOpen((v) => !v)}
+              className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.35rem] rounded-full border border-border bg-background text-foreground shadow-xs lg:hidden"
             >
-              <div aria-hidden="true" className={`h-px w-[1.1rem] bg-current transition-transform duration-300 ${open ? "translate-y-[calc(0.15rem+0.5px)] rotate-45" : ""}`} />
-              <div aria-hidden="true" className={`h-px w-[1.1rem] bg-current transition-transform duration-300 ${open ? "-translate-y-[calc(0.15rem+0.5px)] -rotate-45" : ""}`} />
+              <div aria-hidden="true" className={`h-px w-[1.1rem] bg-current transition-transform duration-300 ${open ? "translate-y-[calc(0.2rem+0.5px)] rotate-45" : ""}`} />
+              <div aria-hidden="true" className={`h-px w-[1.1rem] bg-current transition-transform duration-300 ${open ? "-translate-y-[calc(0.2rem+0.5px)] -rotate-45" : ""}`} />
             </button>
+          )}
+        </div>
+
+        {/* Left Scroll Indicator Line (Desktop) */}
+        <div className="pointer-events-none fixed left-[calc(var(--gutter)/2)] top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 xl:flex">
+          <div className="relative h-[6rem] w-px bg-foreground/20">
+            <motion.div style={{ scaleY: scrollYProgress }} className="absolute inset-0 origin-top bg-accent" />
           </div>
+          <motion.p aria-hidden="true" className="font-mono text-[10px] tabular-nums tracking-widest text-muted-foreground"><motion.span>{percent}</motion.span>%</motion.p>
         </div>
       </motion.nav>
 
+      {/* Mobile Drawer Panel */}
       <AnimatePresence>
-        {open && (
-          <motion.div
-            key="overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 z-[60] bg-foreground/20 backdrop-blur-xs lg:hidden"
-          />
-        )}
         {open && (
           <motion.div
             key="panel"
@@ -123,23 +134,23 @@ export default function NavbarGlassPlate({
             role="dialog"
             aria-modal="true"
             aria-label={menuText}
-            initial={reduce ? { opacity: 0 } : { x: "100%" }}
-            animate={reduce ? { opacity: 1 } : { x: "0%" }}
-            exit={reduce ? { opacity: 0 } : { x: "100%" }}
-            transition={{ duration: 0.6, ease: EXPO_OUT }}
-            className="fixed inset-y-0 right-0 z-[70] flex w-[min(100%,24rem)] flex-col bg-card p-[var(--gutter)] pt-[1.5rem] text-card-foreground shadow-2xl backdrop-blur-[30px] lg:hidden"
+            initial={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0% round 0 0 50vw 50vw)" }}
+            animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0% round 0 0 0vw 0vw)" }}
+            exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0% round 0 0 50vw 50vw)" }}
+            transition={{ duration: 0.8, ease: [0.75, 0, 0.25, 1] }}
+            className="fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(1.5rem,3vh,2.5rem)] text-deep-foreground lg:hidden"
           >
-            <div className="flex justify-between items-center pb-4 border-b border-border">
+            <div className="flex items-center justify-between pb-6 border-b border-deep-foreground/20">
               {logoSrc ? (
-                <img src={logoSrc} alt={brand} className="h-[1.75rem] w-[120px] object-contain" />
+                <img src={logoSrc} alt={brand} className="h-[2.25rem] w-auto max-w-[140px] object-contain invert brightness-200" />
               ) : (
-                <p className="font-heading text-lg">{brand}</p>
+                <span className="font-heading text-lg font-bold">{brand}</span>
               )}
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={closeText}
-                className="flex size-[2.5rem] items-center justify-center rounded-[var(--radius)] bg-muted"
+                className="flex size-[2.75rem] items-center justify-center rounded-full border border-deep-foreground/30 text-deep-foreground"
               >
                 <div aria-hidden="true" className="relative size-[1rem]">
                   <div className="absolute left-0 top-1/2 h-px w-full rotate-45 bg-current" />
@@ -147,30 +158,30 @@ export default function NavbarGlassPlate({
                 </div>
               </button>
             </div>
-            <ul className="mt-8 flex flex-col gap-5">
+
+            <ul className="mt-[clamp(2.5rem,8vh,5rem)] flex flex-col items-center gap-6 text-center">
               {navItems.map((item, i) => (
-                <motion.li
-                  key={`${i}-${item.href}`}
-                  initial={reduce ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: EXPO_OUT, delay: 0.1 + i * 0.05 }}
-                >
-                  <a
+                <li key={`${i}-${item.href}`} className="overflow-hidden">
+                  <motion.a
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block font-heading text-[length:var(--text-h3)] leading-[1.2] text-foreground hover:text-accent transition-colors"
+                    initial={reduce ? false : { y: "105%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.2 + i * 0.06 }}
+                    className="block font-heading text-[length:var(--text-h2)] uppercase tracking-tight text-deep-foreground hover:text-accent transition-colors"
                   >
                     {item.name}
-                  </a>
-                </motion.li>
+                  </motion.a>
+                </li>
               ))}
             </ul>
+
             {primaryButton && (
-              <div className="mt-auto pt-6">
+              <div className="mt-auto flex justify-center pt-8">
                 <a
                   href={primaryButton.href}
                   onClick={() => setOpen(false)}
-                  className="btn-primary min-h-[3.25rem] w-full text-center font-body text-sm font-semibold"
+                  className="btn-primary w-full max-w-xs min-h-[3.25rem] font-label text-xs uppercase tracking-[var(--label-tracking)]"
                 >
                   <span className="btn-label">{primaryButton.text}</span>
                 </a>

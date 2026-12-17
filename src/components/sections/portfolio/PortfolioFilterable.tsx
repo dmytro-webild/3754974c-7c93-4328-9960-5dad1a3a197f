@@ -1,12 +1,18 @@
-import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { X } from "lucide-react";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import useEmblaCarousel from "embla-carousel-react";
+import type { EmblaCarouselType } from "embla-carousel";
+import { X, ArrowRight, Camera } from "lucide-react";
+import EraArchWindow from "@/components/kit/EraArchWindow";
 import Media from "@/components/kit/Media";
+import EraTitle from "@/components/kit/EraTitle";
 
 type ProjectPhoto = {
   src: string;
   caption: string;
+  tag: string;
 };
 
 type PropertyGroup = {
@@ -17,6 +23,7 @@ type PropertyGroup = {
   mainImageSrc: string;
   photos: ProjectPhoto[];
   caption: string;
+  specs: string;
 };
 
 type PortfolioFilterableProps = {
@@ -28,41 +35,32 @@ type PortfolioFilterableProps = {
 const PROPERTIES: PropertyGroup[] = [
   {
     id: "17-rodeo",
-    propertyName: "17 Rodeo",
+    propertyName: "17 Rodeo Residence",
     category: "Residential Construction",
     location: "Lakewood, NJ",
-    mainImageSrc: "https://img.b2bpic.net/free-photo/team-multi-ethnic-architects-designing-blueprint-plan_482257-12295.jpg",
-    caption: "Custom residential build featuring precision framing, exterior masonry, and refined interior detailing.",
+    mainImageSrc: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991862-xk3fbz1s.jpg",
+    specs: "Custom Luxury Estate • Gourmet Kitchen & Primary Suite",
+    caption: "A comprehensive custom luxury residential build featuring precision architectural framing, custom coffered ceilings, marble waterfall kitchen island, and bespoke interior millwork.",
     photos: [
-      { src: "https://img.b2bpic.net/free-photo/comitted-team-engineers-partners-discussing-construction-plans-standing-desk-modern-architectural-office-team-two-women-architects-designing-blueprints-real-estate-housing-project_482257-33576.jpg", caption: "17 Rodeo — Project Photo 1" },
-      { src: "https://img.b2bpic.net/free-photo/happy-workers-construction-site-young-civil-engineer-manager-architects-handshaking-construction-site-looking-construction-phase-cooperation-teamwork-concept_640221-293.jpg", caption: "17 Rodeo — Project Photo 3" },
-      { src: "https://img.b2bpic.net/free-photo/close-up-portrait-smiling-construction-worker_23-2148233742.jpg", caption: "17 Rodeo — Project Photo 8" },
-      { src: "https://img.b2bpic.net/free-photo/cheerful-female-engineer-with-drafts_23-2147771738.jpg", caption: "17 Rodeo — Project Photo 10" },
-      { src: "https://img.b2bpic.net/free-photo/side-view-people-with-helmets_23-2148269322.jpg", caption: "17 Rodeo — Project Photo 12" },
-      { src: "https://img.b2bpic.net/free-photo/skilled-carpenter-is-using-power-sander-as-tool-polish-his-furniture_23-2147944857.jpg", caption: "17 Rodeo — Project Photo 16" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991862-xk3fbz1s.jpg", caption: "Gourmet Kitchen with Waterfall Marble Island", tag: "10_hl7a5161" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991860-ne5qx51j.jpg", caption: "Dining Room & Custom Wet Bar Area", tag: "1_hl7a5134" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991858-s4yvsx62.jpg", caption: "Executive Office with Coffered Ceiling", tag: "8_hl7a5152" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991861-ennkoyb2.jpg", caption: "Luxury Spa Primary Bathroom with Tub & Double Vanity", tag: "16_hl7a5179" },
+      { src: "https://img.b2bpic.net/free-photo/3d-rendering-loft-luxury-living-room-with-design-chandelier_105762-2226.jpg", caption: "Main Living Area & Architectural Details", tag: "3_hl7a5140" },
+      { src: "https://img.b2bpic.net/free-photo/vertical-shot-wooden-pillars_181624-4569.jpg", caption: "Custom Trimwork & Architectural Features", tag: "12_hl7a5167" },
     ],
   },
   {
     id: "163-skyline",
-    propertyName: "163 Skyline",
+    propertyName: "163 Skyline Estate",
     category: "Residential Construction",
     location: "Lakewood, NJ",
-    mainImageSrc: "https://img.b2bpic.net/free-photo/beautiful-sunset-landscape_1417-1685.jpg",
-    caption: "Modern residential estate construction engineered for structural durability and architectural elegance.",
+    mainImageSrc: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg",
+    specs: "Architectural Residence • Modern Exterior & Framing",
+    caption: "Modern residential estate construction engineered for structural durability, seamless indoor-outdoor flow, and refined architectural proportions.",
     photos: [
-      { src: "https://img.b2bpic.net/free-photo/business-skyscapers-buildings-bottom-up-shot_53876-14164.jpg", caption: "163 Skyline — Still 086" },
-      { src: "https://img.b2bpic.net/free-photo/front-view-front-doors-with-blue-orange-wall_23-2149360641.jpg", caption: "163 Skyline — Still 003" },
-    ],
-  },
-  {
-    id: "commercial-builds",
-    propertyName: "Commercial Projects",
-    category: "Commercial Construction",
-    location: "Lakewood, NJ",
-    mainImageSrc: "https://img.b2bpic.net/free-photo/empty-square-modern-architecture_1359-395.jpg",
-    caption: "Commercial facilities built for operational efficiency and structural compliance.",
-    photos: [
-      { src: "https://img.b2bpic.net/free-photo/tall-glass-business-building-urban-city_181624-3791.jpg", caption: "Commercial Facility — Exterior View (Placeholder)" },
+      { src: "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991863-jozlr9w8.jpg", caption: "Custom Estate Architectural Build", tag: "Still086" },
+      { src: "https://img.b2bpic.net/free-photo/low-angle-building-with-many-windows_23-2148252801.jpg", caption: "Front Elevation & Architectural Entryway", tag: "Still003" },
     ],
   },
 ];
@@ -70,76 +68,140 @@ const PROPERTIES: PropertyGroup[] = [
 const pad = (v: number) => String(v).padStart(2, "0");
 
 export default function PortfolioFilterable({
-  label,
-  title = "Our Projects",
-  description,
+  label = "Portfolio",
+  title = "Featured Projects",
+  description = "A curated showcase of Hoffman Builder's residential and commercial architectural achievements.",
 }: PortfolioFilterableProps) {
-  const reduce = Boolean(useReducedMotion());
   const [selectedProperty, setSelectedProperty] = useState<PropertyGroup | null>(null);
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center" });
+  const [active, setActive] = useState(0);
+
+  const onSelect = useCallback((api: EmblaCarouselType) => setActive(api.selectedScrollSnap()), []);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect(emblaApi);
+    emblaApi.on("select", onSelect).on("reInit", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect).off("reInit", onSelect);
+    };
+  }, [emblaApi, onSelect]);
 
   return (
-    <section id="projects" className="relative bg-background py-[var(--section-space)] text-foreground">
-      <div className="mx-auto w-[var(--container)]">
-        {/* Section Heading */}
-        <div className="mx-auto flex max-w-[58rem] flex-col items-center text-center">
-          {label && <p className="font-body text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
-          <TerminalTitleSweep
-            text={title}
-            className="mt-[clamp(0.75rem,1.4vw,1.25rem)] max-w-[16em] text-balance text-[length:var(--text-h1)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
-          />
-          {description && (
-            <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.45] text-muted-foreground font-body">{description}</p>
+    <section id="projects" className="relative bg-background py-[var(--section-space)] text-foreground overflow-hidden">
+      <div className="mx-auto w-[var(--container)] flex flex-col items-center">
+        {/* Header with EraTitle styling */}
+        {label && (
+          <p className="mb-2 font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+            {label}
+          </p>
+        )}
+        <EraTitle text={title} script="portfolio" align="center" rule />
+
+        {description && (
+          <p className="mt-4 max-w-[36rem] text-center font-body text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">
+            {description}
+          </p>
+        )}
+
+        {/* Arch-Framed Editorial Carousel Slider */}
+        <div className="mt-[clamp(3rem,6vw,5rem)] w-full">
+          <div ref={emblaRef} className="overflow-hidden">
+            <ul className="flex">
+              {PROPERTIES.map((prop, index) => (
+                <li
+                  key={prop.id}
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${PROPERTIES.length}`}
+                  className="min-w-0 shrink-0 grow-0 basis-full px-[calc(var(--gap)/2)] lg:basis-[82%]"
+                >
+                  <div
+                    onClick={() => setSelectedProperty(prop)}
+                    className="group cursor-pointer relative overflow-hidden rounded-[var(--radius-card)] bg-card border border-border/80 p-4 sm:p-6 shadow-sm transition-all duration-500 hover:border-accent hover:shadow-xl"
+                  >
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                      <div className="lg:col-span-7">
+                        <EraArchWindow className="aspect-[16/10] w-full rounded-[var(--radius-image)] bg-muted">
+                          <Media
+                            src={prop.mainImageSrc}
+                            alt={prop.propertyName}
+                            loading="lazy"
+                            decoding="async"
+                            draggable={false}
+                            className="size-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                          />
+                        </EraArchWindow>
+                      </div>
+
+                      <div className="lg:col-span-5 flex flex-col justify-between h-full py-2">
+                        <div>
+                          <div className="flex items-center justify-between font-label text-xs uppercase tracking-[var(--label-tracking)] text-accent mb-2">
+                            <span>{pad(index + 1)} / Property</span>
+                            <span>{prop.location}</span>
+                          </div>
+
+                          <h3 className="font-heading text-[length:var(--text-h2)] font-bold text-foreground leading-[0.98] uppercase tracking-tight transition-colors group-hover:text-accent">
+                            {prop.propertyName}
+                          </h3>
+                          <p className="font-label text-xs font-semibold text-accent/90 mt-2 uppercase tracking-wider">
+                            {prop.specs}
+                          </p>
+                          <p className="font-body text-[length:var(--text-body)] text-muted-foreground mt-3 leading-[1.55]">
+                            {prop.caption}
+                          </p>
+                        </div>
+
+                        <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between">
+                          <span className="font-label text-xs font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center gap-1.5">
+                            <Camera className="size-3.5 text-accent" />
+                            {prop.photos.length} Photographs
+                          </span>
+                          <span className="btn-link font-label text-xs uppercase tracking-[var(--label-tracking)] text-accent group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                            Explore Gallery <ArrowRight className="size-3.5" />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Slider Pagination Controls */}
+          {PROPERTIES.length > 1 && (
+            <div className="mt-[clamp(1.5rem,3vw,2.5rem)] flex items-center justify-center gap-6">
+              <button
+                type="button"
+                aria-label="Previous property"
+                onClick={() => emblaApi?.scrollPrev()}
+                className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-foreground/40 text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M10 3L5 8L10 13" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <div className="flex items-center gap-4 font-label text-xs font-semibold tabular-nums uppercase tracking-[var(--label-tracking)]">
+                <p aria-hidden="true">{active + 1}</p>
+                <div aria-hidden="true" className="h-px w-16 bg-current opacity-40" />
+                <p aria-hidden="true">{PROPERTIES.length}</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Next property"
+                onClick={() => emblaApi?.scrollNext()}
+                className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-foreground/40 text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M6 3L11 8L6 13" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
           )}
-        </div>
-
-        {/* Property Grid in Reference Style */}
-        <div className="mt-[clamp(3rem,6vw,4.5rem)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[var(--gap)]">
-          {PROPERTIES.map((prop, index) => (
-            <motion.div
-              key={prop.id}
-              initial={reduce ? false : { opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: index * 0.1 }}
-              onClick={() => setSelectedProperty(prop)}
-              className="group cursor-pointer relative isolate flex flex-col overflow-hidden rounded-[calc(var(--radius-card)*0.85)] bg-card border border-border/80 p-[clamp(1.25rem,2.5vw,2rem)] transition-all duration-500 hover:border-accent hover:shadow-lg"
-            >
-              <div className="flex justify-between items-center mb-4">
-                <span className="font-body text-[length:var(--text-label)] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-accent">
-                  {pad(index + 1)} / {prop.category}
-                </span>
-                <span className="font-body text-xs text-muted-foreground">{prop.location}</span>
-              </div>
-
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius-card)*0.6)] bg-muted mb-5">
-                <Media
-                  src={prop.mainImageSrc}
-                  alt={prop.propertyName}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </div>
-
-              <div className="flex flex-col grow">
-                <h3 className="font-heading text-[length:var(--text-h3)] font-normal text-foreground leading-[1.2] group-hover:text-accent transition-colors">
-                  {prop.propertyName}
-                </h3>
-                <p className="font-body text-[length:var(--text-body)] text-muted-foreground mt-2 line-clamp-2 leading-[1.45]">
-                  {prop.caption}
-                </p>
-                <div className="mt-auto pt-5 flex items-center justify-between">
-                  <span className="btn-link font-body text-xs font-semibold text-foreground">
-                    View Property Gallery ({prop.photos.length}) →
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          ))}
         </div>
       </div>
 
-      {/* Lightbox Modal for Property Gallery */}
+      {/* Lightbox Gallery Modal */}
       <AnimatePresence>
         {selectedProperty && (
           <motion.div
@@ -147,43 +209,54 @@ export default function PortfolioFilterable({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProperty(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-foreground/40 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-deep/80 backdrop-blur-md overflow-y-auto text-deep-foreground"
           >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 16 }}
+              initial={{ scale: 0.96, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 16 }}
-              transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
+              exit={{ scale: 0.96, opacity: 0, y: 20 }}
+              transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl max-h-[88vh] overflow-y-auto bg-card border border-border p-6 sm:p-8 rounded-[var(--radius-card)] shadow-2xl text-card-foreground"
+              className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-deep border border-deep-foreground/20 p-6 sm:p-10 rounded-[var(--radius-card)] shadow-2xl"
             >
               <button
                 onClick={() => setSelectedProperty(null)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-muted/60 text-foreground hover:bg-muted transition-colors"
+                className="absolute top-6 right-6 flex size-10 items-center justify-center rounded-full border border-deep-foreground/30 text-deep-foreground hover:border-accent transition-colors"
                 aria-label="Close modal"
               >
                 <X className="size-5" />
               </button>
 
-              <div className="mb-6 pr-10">
-                <span className="font-body text-xs font-semibold uppercase text-accent tracking-wider">
-                  {selectedProperty.category} • {selectedProperty.location}
-                </span>
-                <h3 className="font-heading text-3xl font-normal text-foreground mt-1">
+              <div className="mb-8 pr-12">
+                <div className="flex items-center gap-2 mb-2 font-label text-xs uppercase tracking-[var(--label-tracking)] text-accent">
+                  <span>{selectedProperty.category}</span>
+                  <span>•</span>
+                  <span>{selectedProperty.location}</span>
+                </div>
+                <h3 className="font-heading text-3xl sm:text-4xl uppercase font-bold text-white">
                   {selectedProperty.propertyName}
                 </h3>
-                <p className="font-body text-sm text-muted-foreground mt-2 leading-relaxed">
+                <p className="font-body text-sm text-deep-foreground/80 mt-2 max-w-2xl leading-relaxed">
                   {selectedProperty.caption}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {selectedProperty.photos.map((photo, i) => (
-                  <div key={i} className="flex flex-col bg-background border border-border/80 p-3 rounded-[calc(var(--radius-card)*0.6)]">
-                    <div className="aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius-card)*0.5)] bg-muted">
-                      <Media src={photo.src} alt={photo.caption} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                  <div key={i} className="flex flex-col bg-deep-foreground/5 border border-deep-foreground/15 p-3 rounded-none shadow-xs">
+                    <EraArchWindow className="aspect-[4/3] w-full bg-muted">
+                      <Media
+                        src={photo.src}
+                        alt={photo.caption}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    </EraArchWindow>
+                    <div className="mt-3 flex items-center justify-between px-1 font-label text-xs uppercase tracking-[var(--label-tracking)]">
+                      <span className="text-deep-foreground">{photo.caption}</span>
+                      <span className="text-accent">{photo.tag}</span>
                     </div>
-                    <p className="mt-3 text-xs font-body text-muted-foreground px-1">{photo.caption}</p>
                   </div>
                 ))}
               </div>

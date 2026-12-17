@@ -1,7 +1,8 @@
-import { useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import Media from "@/components/kit/Media";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+"use client";
+
+import { useRef, useState, type MouseEvent } from "react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { MotionMedia } from "@/components/kit/Media";
 
 type Button = { text: string; href: string };
 
@@ -15,111 +16,182 @@ type HeroSplitProps = {
   imageAlt?: string;
 };
 
-const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
+const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
+const EASE_RISE: [number, number, number, number] = [0.75, 0, 0.25, 1];
 
 export default function HeroSplit({
   label = "Hoffman Builder • Lakewood, NJ",
   title = "Built with Purpose.",
   description = "Residential and commercial construction, built on quality and trust.",
-  primaryButton = { text: "Start Your Project", href: "#contact" },
-  secondaryButton = { text: "Our Projects", href: "#projects" },
-  imageSrc = "https://img.b2bpic.net/free-photo/front-view-young-wondering-unsure-male-construction-worker-warning-vest-with-safety-helmet-showing-blank-gray-wall_140725-149378.jpg",
-  imageAlt = "Front view of young wondering unsure male construction worker in warning vest with safety helmet and showing blank on gr",
+  primaryButton = { text: "Explore Our Work", href: "#projects" },
+  secondaryButton = { text: "Start Your Project", href: "#contact" },
+  imageSrc = "https://storage.googleapis.com/webild/users/user_3NbhUmegfysYHSAGDGycR1xkEyJ/uploaded-1797525991862-xk3fbz1s.jpg",
+  imageAlt = "Hoffman Builder custom gourmet kitchen with waterfall marble island",
 }: HeroSplitProps) {
-  const reduce = Boolean(useReducedMotion());
-  const sectionRef = useRef<HTMLElement>(null);
-  const hasButtons = Boolean(primaryButton || secondaryButton);
+  const reduce = useReducedMotion();
+  const trackRef = useRef<HTMLElement>(null);
+  const { scrollY } = useScroll();
+
+  const [geo] = useState(() => {
+    const H = typeof window === "undefined" ? 900 : window.innerHeight;
+    return { H };
+  });
+
+  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / (geo.H || 1))));
+  const imageY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-8%"]);
+  const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-40vh"]);
+
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 180, damping: 18 });
+  const sy = useSpring(my, { stiffness: 180, damping: 18 });
+
+  const pull = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left - r.width / 2) * 0.3);
+    my.set((e.clientY - r.top - r.height / 2) * 0.3);
+  };
+
+  const release = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  const cta = primaryButton || secondaryButton;
 
   return (
     <section
-      ref={sectionRef}
+      ref={trackRef}
       aria-label={title}
-      className="relative z-[1] min-h-[90vh] bg-background py-[var(--section-space)] pt-[clamp(6rem,14vh,9rem)] text-foreground"
+      className="relative z-10 min-h-svh bg-deep text-deep-foreground overflow-hidden flex flex-col justify-between"
     >
-      <div className="mx-auto flex h-full w-[var(--container)] flex-col justify-center lg:grid lg:grid-cols-12 lg:items-center lg:gap-[clamp(2rem,4vw,4rem)]">
-        {/* Text Content */}
-        <div className="flex flex-col items-start text-left lg:col-span-6">
+      {/* Background Architectural Poster Image */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <MotionMedia
+          src={imageSrc}
+          alt={imageAlt}
+          loading="eager"
+          decoding="async"
+          style={reduce ? undefined : { y: imageY }}
+          className="size-full object-cover object-center brightness-90"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/40 to-black/30" />
+      </div>
+
+      {/* Hero Header & Architectural Poster Details */}
+      <div className="relative z-10 mx-auto flex w-[var(--container)] grow flex-col justify-center pt-[clamp(7rem,16vh,10rem)] pb-[clamp(4rem,10vh,7rem)] text-center">
+        <motion.div
+          style={reduce ? undefined : { y: titleY }}
+          className="flex flex-col items-center"
+        >
           {label && (
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EXPO_OUT, delay: 0.2 }}
-              className="mb-[clamp(0.75rem,1.4vw,1.25rem)] flex items-center gap-[0.625rem]"
+              transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.2 }}
+              className="mb-4 flex items-center gap-3"
             >
-              <div aria-hidden="true" className="size-[0.5rem] shrink-0 bg-accent rounded-full" />
-              <p className="font-body text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] text-muted-foreground">
+              <div aria-hidden="true" className="h-[2px] w-6 bg-accent" />
+              <p className="font-label text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
                 {label}
               </p>
+              <div aria-hidden="true" className="h-[2px] w-6 bg-accent" />
             </motion.div>
           )}
 
-          <TerminalTitleSweep
-            text={title}
-            className="max-w-[min(100%,12em)] text-[length:var(--text-display)] leading-[1.02] tracking-[var(--heading-tracking)] text-foreground [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
-          />
+          {/* Headline in Manrope Bold Editorial Case */}
+          <motion.h1
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.3 }}
+            className="max-w-[16em] text-balance font-heading text-[length:var(--text-display)] font-bold leading-[0.92] tracking-tight uppercase text-white"
+          >
+            {title}
+          </motion.h1>
+
+          {/* Script Accent line */}
+          <motion.p
+            initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: EASE_RISE, delay: 0.45 }}
+            className="mt-2 font-script text-[length:clamp(2.5rem,5vw,4.5rem)] text-accent/90 -rotate-3"
+          >
+            Hoffman Craftsmanship
+          </motion.p>
 
           {description && (
             <motion.p
-              initial={reduce ? false : { opacity: 0, y: 12 }}
+              initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: EXPO_OUT, delay: 0.4 }}
-              className="mt-[clamp(1rem,2vw,1.75rem)] max-w-[32rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.45] text-muted-foreground font-body"
+              transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.55 }}
+              className="mt-6 max-w-[34rem] font-body text-[length:var(--text-body-lg)] leading-[1.6] text-white/85 text-pretty"
             >
               {description}
             </motion.p>
           )}
 
-          {hasButtons && (
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: EXPO_OUT, delay: 0.55 }}
-              className="mt-[clamp(1.5rem,2.8vw,2.5rem)] flex w-full flex-col items-stretch gap-[0.75rem] sm:w-auto sm:flex-row sm:items-center"
-            >
-              {primaryButton && (
-                <a
-                  href={primaryButton.href}
-                  className="btn-primary min-h-[3.25rem] px-[clamp(1.5rem,3vw,2.5rem)] font-body text-sm font-semibold tracking-wide"
-                >
-                  <span className="btn-label">{primaryButton.text}</span>
-                </a>
-              )}
-              {secondaryButton && (
-                <a
-                  href={secondaryButton.href}
-                  className="btn-secondary min-h-[3.25rem] bg-card px-[clamp(1.5rem,3vw,2.5rem)] font-body text-sm font-semibold tracking-wide"
-                >
-                  <span className="btn-label">{secondaryButton.text}</span>
-                </a>
-              )}
-            </motion.div>
-          )}
-        </div>
-
-        {/* Media Frame in Reference Card Style */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, ease: EXPO_OUT, delay: 0.3 }}
-          className="mt-[clamp(2rem,4vw,3.5rem)] lg:mt-0 lg:col-span-6"
-        >
-          <div className="relative overflow-hidden rounded-[calc(var(--radius-card)*0.85)] bg-card p-3 border border-border/80 shadow-lg">
-            <div className="relative aspect-[4/3] lg:aspect-[1/1] w-full overflow-hidden rounded-[calc(var(--radius-card)*0.7)] bg-muted">
-              <Media
-                src={imageSrc}
-                alt={imageAlt}
-                loading="eager"
-                decoding="async"
-                className="size-full object-cover"
-              />
-            </div>
-            <div className="px-3 pt-3 pb-1 flex items-center justify-between gap-4">
-              <p className="font-body text-xs text-muted-foreground font-medium">Residential Project • Lakewood, NJ</p>
-              <div className="size-[0.375rem] rounded-full bg-accent" />
-            </div>
-          </div>
+          {/* Action Buttons */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.65 }}
+            className="mt-8 flex flex-col sm:flex-row items-center gap-4"
+          >
+            {primaryButton && (
+              <a
+                href={primaryButton.href}
+                className="btn-primary min-h-[3.25rem] px-8 bg-accent border-accent text-white hover:bg-white hover:text-deep transition-colors"
+              >
+                <span className="btn-label">{primaryButton.text}</span>
+              </a>
+            )}
+            {secondaryButton && (
+              <a
+                href={secondaryButton.href}
+                className="btn-secondary min-h-[3.25rem] px-8 border-white/60 text-white hover:border-white hover:bg-white/10"
+              >
+                <span className="btn-label">{secondaryButton.text}</span>
+              </a>
+            )}
+          </motion.div>
         </motion.div>
       </div>
+
+      {/* Floating Poster Ring Indicator at Bottom */}
+      {cta && (
+        <div className="relative z-10 pb-8 flex justify-center">
+          <motion.a
+            href={cta.href}
+            onMouseMove={pull}
+            onMouseLeave={release}
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.85 }}
+            style={{ x: sx, y: sy }}
+            className="group relative flex size-[6.5rem] items-center justify-center rounded-full text-white/90"
+          >
+            <svg viewBox="0 0 112 112" fill="none" className="absolute inset-0 size-full -rotate-90">
+              <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.35} strokeWidth={1} />
+              <circle
+                cx="56"
+                cy="56"
+                r="55"
+                stroke="currentColor"
+                strokeWidth={1}
+                pathLength={1}
+                strokeDasharray="1"
+                strokeDashoffset="1"
+                className="transition-[stroke-dashoffset] duration-[var(--dur-slow)] ease-[var(--ease-in-out)] group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
+              />
+            </svg>
+            <p className="relative max-w-[4.5rem] text-center font-label text-[10px] uppercase leading-[1.3] tracking-[var(--label-tracking)]">
+              {cta.text}
+            </p>
+          </motion.a>
+        </div>
+      )}
     </section>
   );
 }
