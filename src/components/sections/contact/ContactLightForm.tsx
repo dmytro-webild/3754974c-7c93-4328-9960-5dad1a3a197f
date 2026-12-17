@@ -104,8 +104,8 @@ export default function ContactLightForm({
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-card)*0.6)] bg-card border border-border/80 p-2 shadow-xs hidden sm:block">
               <div className="relative size-full overflow-hidden rounded-[calc(var(--radius-card)*0.4)] bg-muted">
                 <Media
-                  src="photo://163 Skyline residence project Still003"
-                  alt="Hoffman Builder Project Location"
+                  src="https://img.b2bpic.net/free-photo/business-building-downtown-concept_53876-42976.jpg"
+                  alt="Business Building Downtown Concept"
                   loading="lazy"
                   decoding="async"
                   className="size-full object-cover"
